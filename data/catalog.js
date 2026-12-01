@@ -1,0 +1,1267 @@
+// X1miyaStudio — Single Source of Truth for Website Projects, Roadmap, Trailers, Galleries & Links
+// Every released Minecraft map links to https://x1miyastudio.github.io
+// Run scripts/sync_releases.py (or GitHub Actions) to refresh live releases, downloads & YouTube RSS.
+
+window.X1MIYA_CATALOG = {
+  meta: {
+    studioName: "X1miyaStudio",
+    founded: "2023-03-23",
+    updated: "2026-12-01",
+    siteUrl: "https://x1miyastudio.github.io",
+    stats: {
+      downloads: "135K+",
+      projects: "24",
+      editions: "Java · Bedrock · MD2"
+    }
+  },
+
+  divisions: [
+    {
+      id: "devcore",
+      code: "01",
+      name: "DevCore",
+      color: "#00FF88",
+      role: { ru: "Код, датапаки, скорборд-математика, UE 5.6 и QA", en: "Code, data packs, scoreboard math, UE 5.6 & QA" }
+    },
+    {
+      id: "worldforge",
+      code: "02",
+      name: "WorldForge",
+      color: "#FFD700",
+      role: { ru: "Архитектура, симметрия, арены и атмосфера карт", en: "Architecture, symmetry, arenas & map worlds" }
+    },
+    {
+      id: "visuallab",
+      code: "03",
+      name: "VisualLab",
+      color: "#38BDF8",
+      role: { ru: "3D-модели без OptiFine, Animated Java и пиксель-арт", en: "No-OptiFine 3D models, Animated Java & pixel art" }
+    },
+    {
+      id: "soundcell",
+      code: "04",
+      name: "SoundCell",
+      color: "#C084FC",
+      role: { ru: "Озвучка персонажей, OST, микс и живой SFX-дизайн", en: "Voice acting, OST, mixing & reactive SFX design" }
+    }
+  ],
+
+  spotlightIds: [
+    "vdac",
+    "secret-hidden-buttons",
+    "guess-voice-1",
+    "lactose",
+    "bedrock-furnaces-id"
+  ],
+
+  socials: [
+    {
+      id: "yt-main",
+      icon: "youtube",
+      badge: "YouTube",
+      label: { ru: "@X1miya", en: "@X1miya" },
+      sub: { ru: "Основной канал · с 2017", en: "Founder's main channel · since 2017" },
+      url: "https://www.youtube.com/@X1miya",
+      accent: "yt"
+    },
+    {
+      id: "yt-studio",
+      icon: "youtube",
+      badge: "YouTube",
+      label: { ru: "@X1miyaStudio", en: "@X1miyaStudio" },
+      sub: { ru: "Трейлеры, StudioNews и сборники", en: "Trailers, StudioNews & showcases" },
+      url: "https://www.youtube.com/@X1miyaStudio",
+      accent: "yt"
+    },
+    {
+      id: "yt-chaotic",
+      icon: "youtube",
+      badge: "YouTube",
+      label: { ru: "@ChaoticX1miya", en: "@ChaoticX1miya" },
+      sub: { ru: "Экспериментальный и хаотичный контент", en: "Experimental & chaotic videos" },
+      url: "https://www.youtube.com/@ChaoticX1miya",
+      accent: "yt"
+    },
+    {
+      id: "tg-studio",
+      icon: "telegram",
+      badge: "Telegram",
+      label: { ru: "@X1miyaStudio", en: "@X1miyaStudio" },
+      sub: { ru: "Новости, дневники разработки и релизы", en: "Devlogs, announcements & releases" },
+      url: "https://t.me/X1miyaStudio",
+      accent: "tg"
+    },
+    {
+      id: "tg-lab",
+      icon: "telegram",
+      badge: "Telegram",
+      label: { ru: "@Chemistry_LaboratoryX", en: "@Chemistry_LaboratoryX" },
+      sub: { ru: "Личная лаборатория автора и закулисье", en: "Founder's personal lab & backstage" },
+      url: "https://t.me/Chemistry_LaboratoryX",
+      accent: "tg"
+    },
+    {
+      id: "discord",
+      icon: "discord",
+      badge: "Discord",
+      label: { ru: "Сервер X1miyaStudio", en: "X1miyaStudio Server" },
+      sub: { ru: "Сообщество, команда и баг-репорты", en: "Community hub, team & bug reports" },
+      url: "https://discord.gg/pwk6X8ecNJ",
+      accent: "discord"
+    },
+    {
+      id: "tiktok",
+      icon: "tiktok",
+      badge: "TikTok",
+      label: { ru: "@x1miyax", en: "@x1miyax" },
+      sub: { ru: "Короткие ролики, механики и тизеры", en: "Short clips, mechanics & teasers" },
+      url: "https://www.tiktok.com/@x1miyax",
+      accent: "tiktok"
+    }
+  ],
+
+  platforms: [
+    {
+      id: "modrinth",
+      icon: "modrinth",
+      name: "Modrinth",
+      tag: "DATA PACKS",
+      desc: { ru: "Официальная организация и все датапаки", en: "Official organization & all data packs" },
+      url: "https://modrinth.com/organization/x1miyastudio",
+      accent: "modrinth"
+    },
+    {
+      id: "curseforge",
+      icon: "curseforge",
+      name: "CurseForge",
+      tag: "WORLDS · PACKS · BEDROCK",
+      desc: { ru: "Карты, датапаки, Bedrock-аддоны и MD2", en: "Worlds, data packs, Bedrock & MD2" },
+      url: "https://curseforge.com/members/x1miyastudio/projects",
+      accent: "curseforge"
+    },
+    {
+      id: "pmc",
+      icon: "pmc",
+      name: "Planet Minecraft",
+      tag: "GLOBAL RELEASES",
+      desc: { ru: "Международная витрина карт и паков", en: "International showcase of maps & packs" },
+      url: "https://www.planetminecraft.com/member/x1miyastudio/",
+      accent: "pmc"
+    },
+    {
+      id: "mcinside",
+      icon: "mcinside",
+      name: "Minecraft Inside",
+      tag: "RU CATALOG · 135K+",
+      desc: { ru: "Все RU-карты, ресурспаки и датапаки", en: "All RU maps, resource & data packs" },
+      url: "https://minecraft-inside.ru/user/X1miyaStudio/",
+      accent: "mcinside"
+    },
+    {
+      id: "gh-studio",
+      icon: "github",
+      name: "GitHub · X1miyaStudio",
+      tag: "OPEN SOURCE & RELEASES",
+      desc: { ru: "Организация студии, сборки и релизы MD2", en: "Studio organization, builds & MD2 releases" },
+      url: "https://github.com/X1miyaStudio",
+      accent: "github"
+    },
+    {
+      id: "gh-x1miya",
+      icon: "github",
+      name: "GitHub · X1miya",
+      tag: "AUTHOR REPOS",
+      desc: { ru: "Личные проекты и архив исходников карт", en: "Personal projects & map source archive" },
+      url: "https://github.com/X1miya",
+      accent: "github"
+    }
+  ],
+
+  // ==================== IN DEVELOPMENT (HONEST ROADMAP) ====================
+  roadmap: [
+    {
+      id: "wip-twin-trials",
+      title: { ru: "Twin Trials: Гонка Испытаний", en: "Twin Trials: Trial Race" },
+      target: "Java 1.21.4",
+      progress: 95,
+      color: "#00FF88",
+      trailer: "yQ7F1EfObjA",
+      cover: "assets/covers/twin-trials.jpg",
+      trailer: "yQ7F1EfObjA",
+      status: { ru: "Финальное тестирование", en: "Final playtesting" },
+      desc: {
+        ru: "Соревновательная дуэльная карта-испытание на двоих игроков. Геометрия уровней и механики готовы.",
+        en: "Competitive 2-player duel trial map. Level geometry and core mechanics are complete."
+      }
+    },
+    {
+      id: "wip-flash-v2",
+      title: { ru: "Симулятор Флеша V2.0", en: "Flash Simulator V2.0" },
+      target: "Java 1.21+",
+      progress: 95,
+      color: "#FFD700",
+      icon: "assets/icons/flash.png",
+      cover: "assets/covers/flash-sim.jpg",
+      status: { ru: "Полировка и QA", en: "Polish & QA" },
+      desc: {
+        ru: "Полный перезапуск с суперскоростью, прокачкой, уровнями и обновлённой графикой. Тизер уже готов.",
+        en: "Full reboot with super-speed abilities, upgrades, progression, and cinematic teaser."
+      }
+    },
+    {
+      id: "wip-mandela-v2",
+      title: { ru: "Эффект Манделы V2.0", en: "Mandela Effect V2.0" },
+      target: "Java 1.21.11",
+      progress: 85,
+      color: "#C084FC",
+      icon: "assets/icons/mandela.png",
+      status: { ru: "Активная разработка (EN+RU)", en: "Active dev (EN+RU)" },
+      desc: {
+        ru: "12 комнат аномалий, 3 режима, зрительная труба-сканер, озвучка и полная двуязычность без командных блоков.",
+        en: "12 anomaly rooms, 3 game modes, spyglass scanner, voiceover, and full RU/EN data pack architecture."
+      }
+    },
+    {
+      id: "wip-ctf",
+      title: { ru: "Захват Флага (CTF)", en: "Capture The Flag" },
+      target: "Java 1.21.11",
+      progress: 80,
+      color: "#38BDF8",
+      icon: "assets/icons/ctf.png",
+      status: { ru: "v0.7.0 · Доводка к релизу", en: "v0.7.0 · Pre-release polish" },
+      desc: {
+        ru: "6 арен со спецсобытиями, 7 классов, 5 модификаторов матча, self-reset и интерактивное меню.",
+        en: "6 arenas with dynamic events, 7 classes, 5 match modifiers, self-reset & interactive menu."
+      }
+    },
+    {
+      id: "wip-lumberjack-v2",
+      title: { ru: "Симулятор лесоруба V2.0", en: "Lumberjack Simulator V2.0" },
+      target: "Java 1.21+",
+      progress: 80,
+      color: "#4ADE80",
+      cover: "assets/covers/lumberjack-v1.jpg",
+      status: { ru: "Перестройка и механики", en: "Rebuild & mechanics" },
+      desc: {
+        ru: "Обновлённая карта, экономика и прокачка топоров на современной версии Minecraft.",
+        en: "Rebuilt map, expanded economy, and axe progression ported to modern Minecraft."
+      }
+    },
+    {
+      id: "wip-ant-v2",
+      title: { ru: "Симулятор муравья V2.0", en: "Ant Simulator V2.0" },
+      target: "Java 1.21.11",
+      progress: 75,
+      color: "#FB923C",
+      cover: "assets/covers/ant-v1.jpg",
+      status: { ru: "Порт на 1.21.11 + 6 биомов", en: "1.21.11 port + 6 biomes" },
+      desc: {
+        ru: "6 уникальных локаций, роли муравьёв, рейды и полноценная эволюция колонии.",
+        en: "6 unique locations, ant roles, raids, and full colony evolution system."
+      }
+    }
+  ],
+
+  // ==================== RELEASED PROJECTS (ONLY LIVE RELEASES) ====================
+  projects: [
+    // ---------- JAVA MAPS ----------
+    {
+      id: "secret-hidden-buttons",
+      category: "maps",
+      featured: true,
+      version: "v2.2.0",
+      gameVersion: "Java 1.21.11",
+      languages: ["RU", "EN"],
+      players: { ru: "1–4 игрока", en: "1–4 Players" },
+      requirements: { ru: "Без модов · ресурспак встроен", en: "Vanilla · built-in resource pack" },
+      githubRepo: "X1miyaStudio/Secret-Hidden-Buttons",
+      trailer: "RQAVWrLbym0",
+      cover: {
+        ru: "assets/covers/shb.jpg",
+        en: "assets/covers/shb.jpg"
+      },
+      gallery: [
+        "assets/gallery/secret-hidden-buttons/01.jpg",
+        "assets/gallery/secret-hidden-buttons/02.jpg",
+        "assets/gallery/secret-hidden-buttons/03.jpg",
+        "assets/gallery/secret-hidden-buttons/04.jpg"
+      ],
+      title: {
+        ru: "Secret Hidden Buttons",
+        en: "Secret Hidden Buttons"
+      },
+      desc: {
+        ru: "Флагманская карта поиска скрытых кнопок: 5 паков Animated Java, механика зрительной трубы и интерактивные NPC.",
+        en: "Flagship Find-the-Button adventure featuring 5 Animated Java packs, Spyglass mechanics, and interactive NPC dialogues."
+      },
+      longDesc: {
+        ru: "Secret Hidden Buttons v2.2.0 — одна из самых проработанных карт X1miyaStudio в жанре «Найди кнопку». Каждая локация построена с вниманием к деталям, а поиск дополнен фирменной механикой зрительной трубы (Spyglass), с помощью которой нужно высматривать хитро спрятанные цели.\n\nВнутри карты работают сразу 5 кастомных 3D-паков анимаций Animated Java с живыми персонажами команды студии (X1miya, GALaX007 и др.), интерактивные диалоги, звуковое оформление и полная поддержка русского и английского языков.",
+        en: "Secret Hidden Buttons v2.2.0 is X1miyaStudio's flagship Find-the-Button adventure for Minecraft Java 1.21.11. Every arena blends handcrafted architecture with a unique Spyglass discovery mechanic that rewards sharp eyes and exploration.\n\nThe world ships with 5 custom Animated Java 3D character packs, interactive NPC dialogues, custom audio cues, and full bilingual EN + RU builds ready to play without mods."
+      },
+      highlights: {
+        ru: [
+          "5 отдельных паков 3D-анимаций и риггинга Animated Java",
+          "Уникальная механика поиска со зрительной трубой (Spyglass)",
+          "Интерактивные диалоги с NPC и полная поддержка RU + EN",
+          "Работает в одиночной игре и кооперативе без модов и OptiFine"
+        ],
+        en: [
+          "5 custom Animated Java rigging & 3D animation packs",
+          "Custom Spyglass discovery mechanic across handcrafted zones",
+          "Interactive NPC dialogues with full English & Russian support",
+          "Singleplayer & co-op ready with zero mods or OptiFine required"
+        ]
+      },
+      links: [
+        { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/worlds/secret-hidden-buttons" },
+        { platform: "pmc", label: "PMC", url: "https://www.planetminecraft.com/project/secret-hidden-buttons-1-20-4/" },
+        { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/maps/166663-find-the-button.html" },
+        { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/Secret-Hidden-Buttons" }
+      ]
+    },
+    {
+      id: "combination",
+      category: "maps",
+      featured: true,
+      version: "v1.2.1",
+      gameVersion: "Java 1.21.11",
+      languages: ["RU", "EN"],
+      players: { ru: "1+ игрок", en: "1+ Player" },
+      requirements: { ru: "Чистая ванилла 1.21.11", en: "Pure Vanilla 1.21.11" },
+      githubRepo: "X1miyaStudio/combination",
+      trailer: "5bh5HtW4fVM",
+      cover: {
+        ru: "assets/covers/combination.jpg",
+        en: "assets/covers/combination.jpg"
+      },
+      gallery: [
+        "assets/gallery/combination/01.jpg",
+        "assets/gallery/combination/02.jpg",
+        "assets/gallery/combination/03.jpg",
+        "assets/gallery/combination/04.jpg"
+      ],
+      title: {
+        ru: "Комбинация",
+        en: "Combination"
+      },
+      desc: {
+        ru: "Логическая мини-игра на запоминание последовательностей с чистой скорборд-математикой, анимациями и достижениями.",
+        en: "Logic & memory sequence puzzle powered by clean scoreboard math, smooth animations, scoring, and custom advancements."
+      },
+      longDesc: {
+        ru: "«Комбинация» — динамичная головоломка на память и скорость реакции. Перед тобой панель из 9 кнопок: с каждым раундом карта генерирует новую комбинацию и усложняет последовательность, которую нужно безошибочно повторить.\n\nВся игровая логика построена на чистой скорборд-математике DevCore без сторонних модов. В обновлении v1.2.1 карта перенесена на 1.21.11, получила обновлённый дизайн, систему рекордов и кастомные достижения.",
+        en: "Combination is a fast-paced memory and sequence puzzle map. Facing a 3×3 tactile button board, you must memorize and repeat increasingly demanding sequences without a single mistake.\n\nBuilt on pure DevCore scoreboard engineering, version v1.2.1 brings a refreshed design for Java 1.21.11, crisp audio-visual feedback, high-score tracking, and custom advancement branches in both EN and RU."
+      },
+      highlights: {
+        ru: [
+          "Чистая математика на скорбордах без единого стороннего мода",
+          "Плавные визуальные и звуковые подсказки последовательностей",
+          "Система очков, рекордов и ветки кастомных достижений (RU + EN)"
+        ],
+        en: [
+          "Pure vanilla scoreboard math with zero external mods required",
+          "Crisp visual & audio cues for sequence memorization",
+          "Scoring system, personal bests & custom advancements (EN + RU)"
+        ]
+      },
+      links: [
+        { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/worlds/combination" },
+        { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/maps/168088-kombinaciya.html" },
+        { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/combination" }
+      ]
+    },
+    {
+      id: "guess-voice-1",
+      category: "maps",
+      featured: true,
+      version: "v3.0",
+      gameVersion: "Java 1.21.11",
+      languages: ["RU"],
+      players: { ru: "1+ игрок · идеально для видео", en: "1+ Player · great for videos" },
+      requirements: { ru: "Без OptiFine · ресурспак встроен", en: "No OptiFine · built-in RP" },
+      githubRepo: "X1miyaStudio/Guess-Minecraft-By-Voice-Part-1",
+      trailer: "ruL_VBGQFyA",
+      cover: {
+        ru: "assets/covers/guess-voice-ru.jpg",
+        en: "assets/covers/guess-voice-en.jpg"
+      },
+      gallery: [
+        "assets/gallery/guess-voice-1/01.jpg",
+        "assets/gallery/guess-voice-1/02.jpg",
+        "assets/gallery/guess-voice-1/03.jpg"
+      ],
+      title: {
+        ru: "Угадай Майнкрафтера по голосу · Ч.1",
+        en: "Guess Minecrafter by Voice · Pt.1"
+      },
+      desc: {
+        ru: "Полный ремастер без OptiFine: 30 уровней, 90 русскоязычных ютуберов, 3D ретро-радио и 17 достижений.",
+        en: "Full no-OptiFine remaster with 30 levels, 90 Russian YouTubers, custom 3D retro radio player, and 17 advancements."
+      },
+      longDesc: {
+        ru: "Полностью пересобранный ремастер V3.0 культовой викторины «Угадай Майнкрафтера по голосу». Включает 30 проработанных уровней и 90 узнаваемых голосов русскоязычных майнкрафт-ютуберов.\n\nКарта работает на Minecraft 1.21.11 полностью без OptiFine благодаря кастомному 3D-проигрывателю ретро-радио на Item Display, обновлённому интерфейсу, системе статистики и 17 авторским достижениям.",
+        en: "A ground-up V3.0 remaster of the hit Minecraft YouTuber voice quiz. Features 30 redesigned levels and 90 recognizable Russian Minecraft creators.\n\nRuns natively on Java 1.21.11 without OptiFine, featuring a custom 3D retro radio player, modernized UI, run statistics, and 17 custom advancements."
+      },
+      highlights: {
+        ru: [
+          "30 уровней и 90 узнаваемых русскоязычных майнкрафт-ютуберов",
+          "Кастомный 3D-проигрыватель ретро-радио без OptiFine",
+          "17 достижений, обновлённые лобби и полная совместимость с 1.21.11"
+        ],
+        en: [
+          "30 handcrafted levels featuring 90 Russian Minecraft YouTubers",
+          "Custom 3D retro radio player working natively without OptiFine",
+          "17 custom advancements & modernized lobbies for Java 1.21.11"
+        ]
+      },
+      links: [
+        { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/maps/165529-ugadayu-maynkraftera-po-golosu.html" },
+        { platform: "pmc", label: "PMC", url: "https://www.planetminecraft.com/project/1-1-16-5-6166958/" },
+        { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/Guess-Minecraft-By-Voice-Part-1" }
+      ]
+    },
+    {
+      id: "guess-photo-1",
+      category: "maps",
+      featured: true,
+      version: "v3.0",
+      gameVersion: "Java 1.21.11",
+      languages: ["RU"],
+      players: { ru: "1+ игрок · сюжет и секреты", en: "1+ Player · story & secrets" },
+      requirements: { ru: "Без OptiFine · встроенный RP + голос", en: "No OptiFine · built-in RP & voice" },
+      githubRepo: "X1miya/Guess-Minecraft-By-Photo-Part-1",
+      trailer: "wIWXpFbdgL0",
+      cover: {
+        ru: "assets/covers/guess-photo-1.jpg",
+        en: "assets/covers/guess-photo-1.jpg"
+      },
+      gallery: [
+        "assets/gallery/guess-photo-1/01.jpg",
+        "assets/gallery/guess-photo-1/02.jpg",
+        "assets/gallery/guess-photo-1/03.jpg",
+        "assets/gallery/guess-photo-1/04.jpg"
+      ],
+      icon: "assets/icons/guess-photo.png",
+      title: {
+        ru: "Угадай Майнкрафтера по фото · Ч.1",
+        en: "Guess Minecrafter by Photo · Pt.1"
+      },
+      desc: {
+        ru: "Ремастер 30 уровней без OptiFine: новые лобби с 3D-декором, манекены авторов, 5 пасхалок, босс и 23 достижения.",
+        en: "30-level remaster without OptiFine: rebuilt lobbies with 3D decor, native mannequins, 5 Easter eggs, boss & 23 advancements."
+      },
+      longDesc: {
+        ru: "Масштабный ремастер V3.0 викторины «Угадай Майнкрафтера по фото» на 30 уровней. Стартовое и финальное лобби перестроены с нуля с кастомным 3D-декором, интерактивными голограммами и нативными манекенами X1miya и GALaX007.\n\nПомимо основной викторины в карте спрятаны 5 сюжетных пасхалок с озвученным диалогом ИИ-спутника, секретное хранилище и динамичный многофазный боссфайт с 3rd-person катсценой, плюс трекинг статистики (/trigger stats) и 23 достижения.",
+        en: "Major V3.0 remaster of Guess Minecrafter by Photo featuring 30 levels, completely rebuilt Start & Final lobbies with custom 3D decor, interactive holograms, and native mannequins of X1miya & GALaX007.\n\nBeyond the quiz, 5 hidden narrative Easter eggs unlock a voiced companion storyline, a secret vault, and a multi-phase boss encounter with a 3rd-person cutscene, full stats (/trigger stats), and 23 advancements."
+      },
+      highlights: {
+        ru: [
+          "Перестроенные с нуля Стартовое и Финальное лобби с 3D-терминалами",
+          "5 секретных пасхалок с сюжетной линией, озвучкой и многофазным боссом",
+          "Статистика забега (/trigger stats), рейтинг (/trigger rate) и 23 достижения"
+        ],
+        en: [
+          "Rebuilt Start & Final lobbies with custom 3D interactive terminals",
+          "5 hidden Easter eggs with voiceover narrative & multi-phase boss",
+          "Run telemetry (/trigger stats), rating system & 23 advancements"
+        ]
+      },
+      links: [
+        { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/maps/169045-ugaday-maynkraftera-po-foto-chast-1.html" },
+        { platform: "github", label: "GitHub", url: "https://github.com/X1miya/Guess-Minecraft-By-Photo-Part-1" }
+      ]
+    },
+    {
+      id: "mandela-effect",
+      category: "maps",
+      featured: false,
+      version: "v1.0",
+      gameVersion: "Java 1.20.2",
+      languages: ["RU"],
+      players: { ru: "1+ игрок", en: "1+ Player" },
+      requirements: { ru: "Ванилла Java 1.20.2", en: "Vanilla Java 1.20.2" },
+      trailer: "qGWTtfqGWNc",
+      cover: {
+        ru: "assets/covers/mandela-v1.jpg",
+        en: "assets/covers/mandela-v1.jpg"
+      },
+      gallery: [
+        "assets/gallery/mandela-effect/01.jpg",
+        "assets/gallery/mandela-effect/02.jpg",
+        "assets/gallery/mandela-effect/03.jpg",
+        "assets/gallery/mandela-effect/04.jpg"
+      ],
+      title: {
+        ru: "Эффект Манделы",
+        en: "Mandela Effect"
+      },
+      desc: {
+        ru: "Атмосферная карта на внимательность и проверку памяти: замечай тонкие сдвиги и аномалии в знакомых локациях.",
+        en: "Atmospheric memory & observation map challenging you to spot subtle shifts and anomalies in familiar rooms."
+      },
+      longDesc: {
+        ru: "«Эффект Манделы» проверяет, насколько точно работает твоя память. Внимательно осматривай знакомые сцены и постройки Minecraft, запоминай мелкие детали и определяй, что именно изменилось — или же всё осталось на своих местах.\n\nОригинальная версия v1.0 для Java 1.20.2. В данный момент студия также готовит масштабный ремастер V2.0 для 1.21.11 (см. блок «В разработке»).",
+        en: "Mandela Effect puts your memory and observation to the test. Study familiar Minecraft scenes carefully and determine which subtle detail shifted — or whether nothing changed at all.\n\nOriginal v1.0 release for Java 1.20.2. A full V2.0 remaster for 1.21.11 is currently in development (see Roadmap)."
+      },
+      links: [
+        { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/maps/171857-effekt-mandely.html" }
+      ]
+    },
+    {
+      id: "salvation-point",
+      category: "maps",
+      featured: false,
+      version: "v1.0",
+      gameVersion: "Java 1.20.1",
+      languages: ["RU"],
+      players: { ru: "1–2 игрока", en: "1–2 Players" },
+      requirements: { ru: "Ванилла Java 1.20.1", en: "Vanilla Java 1.20.1" },
+      cover: {
+        ru: "assets/covers/salvation-point.jpg",
+        en: "assets/covers/salvation-point.jpg"
+      },
+      gallery: [
+        "assets/gallery/salvation-point/01.jpg",
+        "assets/gallery/salvation-point/02.jpg",
+        "assets/gallery/salvation-point/03.jpg",
+        "assets/gallery/salvation-point/04.jpg"
+      ],
+      title: {
+        ru: "SalvationPoint",
+        en: "SalvationPoint"
+      },
+      desc: {
+        ru: "Сюжетная мистическая приключенческая карта с атмосферой исследования и загадками.",
+        en: "Story-driven mysterious adventure map focused on exploration and atmosphere."
+      },
+      longDesc: {
+        ru: "SalvationPoint — атмосферная приключенческая карта с акцентом на исследование мира, окружение и тайны заброшенной местности. Построена для спокойного и вдумчивого прохождения в одиночку или с другом.",
+        en: "SalvationPoint is an atmospheric exploration & mystery adventure map built around handcrafted terrain, environmental storytelling, and quiet discovery."
+      },
+      links: [
+        { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/maps/172397-salvationpoint.html" }
+      ]
+    },
+    {
+      id: "flash-simulator",
+      category: "maps",
+      featured: false,
+      version: "v1.0",
+      gameVersion: "Java 1.16.5",
+      languages: ["RU"],
+      players: { ru: "1+ игрок", en: "1+ Player" },
+      requirements: { ru: "Ванилла Java 1.16.5", en: "Vanilla Java 1.16.5" },
+      trailer: "Uf1FoA-wb9o",
+      cover: {
+        ru: "assets/covers/flash-v1.jpg",
+        en: "assets/covers/flash-v1.jpg"
+      },
+      gallery: [
+        "assets/gallery/flash-simulator/01.jpg",
+        "assets/gallery/flash-simulator/02.jpg",
+        "assets/gallery/flash-simulator/03.jpg",
+        "assets/gallery/flash-simulator/04.jpg"
+      ],
+      title: {
+        ru: "Симулятор Флеша",
+        en: "Flash Simulator"
+      },
+      desc: {
+        ru: "Классический симулятор суперскорости из серии «Симуляторы» с прокачкой и уровнями.",
+        en: "Classic super-speed progression map from the X1miyaStudio Simulator Series."
+      },
+      longDesc: {
+        ru: "Классический выпуск серии «Симуляторы»: разгоняйся, набирай энергию, открывай новые ступени скорости и проходи трассы на пределе возможностей. Ремастер V2.0 уже на финишной прямой.",
+        en: "Classic entry in the Simulator Series: build up kinetic speed, unlock faster tiers, and push your velocity to the limit. A full V2.0 reboot is nearing release."
+      },
+      links: [
+        { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/maps/167340-simulyator-flesha.html" }
+      ]
+    },
+    {
+      id: "lumberjack-simulator",
+      category: "maps",
+      featured: false,
+      version: "v1.5",
+      gameVersion: "Java 1.20.4",
+      languages: ["RU"],
+      players: { ru: "1+ игрок", en: "1+ Player" },
+      requirements: { ru: "Ванилла Java 1.20.4", en: "Vanilla Java 1.20.4" },
+      trailer: "AwKmbIXEE38",
+      cover: {
+        ru: "assets/covers/lumberjack-v1.jpg",
+        en: "assets/covers/lumberjack-v1.jpg"
+      },
+      gallery: [
+        "assets/gallery/lumberjack-simulator/01.jpg",
+        "assets/gallery/lumberjack-simulator/02.jpg",
+        "assets/gallery/lumberjack-simulator/03.jpg",
+        "assets/gallery/lumberjack-simulator/04.jpg"
+      ],
+      title: {
+        ru: "Симулятор лесоруба",
+        en: "Lumberjack Simulator"
+      },
+      desc: {
+        ru: "Экономический симулятор рубки леса с прокачкой топоров, локациями и развитием.",
+        en: "Woodcutting economy simulator featuring axe upgrades, progression, and custom areas."
+      },
+      longDesc: {
+        ru: "Добывай древесину, продавай ресурсы, прокачивай линейку топоров и открывай новые лесные зоны. Одна из самых популярных карт серии «Симуляторы» (более 5 800 скачиваний на Minecraft Inside).",
+        en: "Chop timber, sell logs, upgrade through axe tiers, and unlock new forest zones. One of the most downloaded titles in the Simulator Series."
+      },
+      links: [
+        { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/maps/166697-simulyator-lesoruba.html" }
+      ]
+    },
+    {
+      id: "miner-simulator",
+      category: "maps",
+      featured: false,
+      version: "v3.0",
+      gameVersion: "Java 1.20.4",
+      languages: ["RU"],
+      players: { ru: "1+ игрок", en: "1+ Player" },
+      requirements: { ru: "Ванилла Java 1.20.4", en: "Vanilla Java 1.20.4" },
+      trailer: "1p8WbffUH9k",
+      cover: {
+        ru: "assets/covers/miner-v1.jpg",
+        en: "assets/covers/miner-v1.jpg"
+      },
+      gallery: [
+        "assets/gallery/miner-simulator/01.jpg",
+        "assets/gallery/miner-simulator/02.jpg",
+        "assets/gallery/miner-simulator/03.jpg",
+        "assets/gallery/miner-simulator/04.jpg"
+      ],
+      title: {
+        ru: "Симулятор шахтёра",
+        en: "Miner Simulator"
+      },
+      desc: {
+        ru: "Классический симулятор добычи руд, прокачки кирок и экономики из серии «Симуляторы».",
+        en: "Classic ore-mining, pickaxe upgrade, and economy map from the Simulator Series."
+      },
+      longDesc: {
+        ru: "Хит серии «Симуляторы» с более чем 16 700 скачиваниями и 150 000+ просмотрами на Minecraft Inside! Копай обновляемые шахты, продавай руды, покупай всё более мощные кирки и доберись до самых редких слоёв.",
+        en: "The breakout hit of the Simulator Series with over 16,700 downloads! Mine regenerating ore shafts, trade resources, upgrade pickaxes, and unlock deeper tiers."
+      },
+      links: [
+        { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/maps/165901-simulyator-shahtera.html" }
+      ]
+    },
+    {
+      id: "ant-simulator",
+      category: "maps",
+      featured: false,
+      version: "v1.0",
+      gameVersion: "Java 1.16.5",
+      languages: ["RU"],
+      players: { ru: "1+ игрок", en: "1+ Player" },
+      requirements: { ru: "Ванилла Java 1.16.5", en: "Vanilla Java 1.16.5" },
+      cover: {
+        ru: "assets/covers/ant-v1.jpg",
+        en: "assets/covers/ant-v1.jpg"
+      },
+      gallery: [
+        "assets/gallery/ant-simulator/01.jpg",
+        "assets/gallery/ant-simulator/02.jpg",
+        "assets/gallery/ant-simulator/03.jpg"
+      ],
+      title: {
+        ru: "Симулятор муравья",
+        en: "Ant Simulator"
+      },
+      desc: {
+        ru: "Симулятор жизни муравья с добычей ресурсов и развитием колонии.",
+        en: "Ant life simulator focused on resource gathering and colony growth."
+      },
+      longDesc: {
+        ru: "Оригинальный выпуск «Симулятора муравья» для 1.16.5 — добывай ресурсы, прокачивай характеристики и расширяй муравейник. Сейчас студия переносит игру на 1.21.11 с 6 биомами и эволюцией колонии.",
+        en: "Original 1.16.5 Ant Simulator release focused on foraging, upgrades, and colony growth. A major 1.21.11 V2.0 overhaul with 6 biomes is currently underway."
+      },
+      links: [
+        { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/maps/166802-simulyator-muravya.html" }
+      ]
+    },
+    {
+      id: "guess-voice-2",
+      category: "maps",
+      featured: false,
+      version: "v1.0",
+      gameVersion: "Java 1.16.5",
+      languages: ["RU"],
+      players: { ru: "1+ игрок", en: "1+ Player" },
+      requirements: { ru: "Ванилла 1.16.5 · ресурспак встроен", en: "Vanilla 1.16.5 · built-in RP" },
+      trailer: "f0bM6_e_EDY",
+      cover: {
+        ru: "assets/covers/guess-voice-2.jpg",
+        en: "assets/covers/guess-voice-2.jpg"
+      },
+      gallery: [
+        "assets/gallery/guess-voice-2/01.jpg",
+        "assets/gallery/guess-voice-2/02.jpg",
+        "assets/gallery/guess-voice-2/03.jpg",
+        "assets/gallery/guess-voice-2/04.jpg"
+      ],
+      title: {
+        ru: "Угадай Майнкрафтера по голосу · Ч.2",
+        en: "Guess Minecrafter by Voice · Pt.2"
+      },
+      desc: {
+        ru: "Вторая часть голосовой викторины по русскоязычным майнкрафт-ютуберам.",
+        en: "Second installment of the Minecraft YouTuber voice quiz series."
+      },
+      longDesc: {
+        ru: "Продолжение голосовой викторины с новой подборкой популярных майнкрафт-ютуберов и свежими раундами (более 5 800 скачиваний на Minecraft Inside).",
+        en: "Second chapter of the Minecraft YouTuber voice quiz series with a brand-new lineup of creators and rounds."
+      },
+      links: [
+        { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/maps/166817-ugaday-maynkraftera-po-golosu.-chast-2.html" }
+      ]
+    },
+    {
+      id: "guess-voice-3",
+      category: "maps",
+      featured: false,
+      version: "v1.0",
+      gameVersion: "Java 1.19.2",
+      languages: ["RU"],
+      players: { ru: "1+ игрок", en: "1+ Player" },
+      requirements: { ru: "Ванилла 1.19.2 · ресурспак встроен", en: "Vanilla 1.19.2 · built-in RP" },
+      trailer: "pNMUrvi918k",
+      cover: {
+        ru: "assets/covers/guess-voice-3.jpg",
+        en: "assets/covers/guess-voice-3.jpg"
+      },
+      gallery: [
+        "assets/gallery/guess-voice-3/01.jpg",
+        "assets/gallery/guess-voice-3/02.jpg",
+        "assets/gallery/guess-voice-3/03.jpg",
+        "assets/gallery/guess-voice-3/04.jpg"
+      ],
+      title: {
+        ru: "Угадай Майнкрафтера по голосу · Ч.3",
+        en: "Guess Minecrafter by Voice · Pt.3"
+      },
+      desc: {
+        ru: "Третья часть викторины с расширенным пулом ютуберов и финальной босс-ареной.",
+        en: "Third chapter of the voice quiz series with an expanded roster and boss arena."
+      },
+      longDesc: {
+        ru: "Третья часть «Вселенной Угадай» для Java 1.19.2: ещё больше голосов, обновлённые испытания и финальная босс-арена в конце прохождения.",
+        en: "Third installment of the Guess Universe for Java 1.19.2 featuring an expanded creator roster and a climactic boss arena."
+      },
+      links: [
+        { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/maps/168990-ugaday-maynkraftera-po-golosu-chast-3.html" }
+      ]
+    },
+
+    // ---------- DATA PACKS ----------
+    {
+      id: "vdac",
+      category: "datapacks",
+      featured: true,
+      version: "v2.0.0",
+      gameVersion: "1.20.5–26.3+",
+      languages: ["RU", "EN"],
+      players: { ru: "Одиночка и серверы", en: "Singleplayer & Servers" },
+      requirements: { ru: "Без модов · нативные overlays", en: "Pure Vanilla · native overlays" },
+      githubRepo: "X1miyaStudio/Visual-Drops-and-Cosmetics",
+      modrinthSlug: "visual-drops-and-cosmetics",
+      cover: {
+        ru: "assets/covers/vdac-ru.jpg",
+        en: "assets/covers/vdac-en.jpg"
+      },
+      gallery: [
+        "assets/gallery/vdac/01.jpg",
+        "assets/gallery/vdac/02.jpg",
+        "assets/gallery/vdac/03.jpg"
+      ],
+      title: {
+        ru: "Visual Drops & Cosmetics (VDAC)",
+        en: "Visual Drops & Cosmetics (VDAC)"
+      },
+      desc: {
+        ru: "Объёмный 3D-дроп на Item Display с физикой падения, защитой от деспавна и ключом блокировки XS Lock Key.",
+        en: "Replaces vanilla item drops with 3D Item Displays featuring drop physics, anti-despawn protection, and XS Lock Key."
+      },
+      longDesc: {
+        ru: "Visual Drops & Cosmetics (VDAC) полностью преображает выброшенные предметы в ванильном Minecraft без модов. Вместо вращающихся плоских иконок предметы реалистично ложатся на блоки в виде 3D Item Display с сохранением всех зачарований, имён и NBT-компонентов.\n\nПоддерживает частичный подбор предметов, защиту ценного лута от деспавна и специальный ключ блокировки XS Lock Key, чтобы красиво выставлять оружие и артефакты как декор. Работает на всех версиях от 1.20.5 до 26.3+ за счёт нативных pack overlays.",
+        en: "Visual Drops & Cosmetics (VDAC) transforms vanilla item drops without requiring a single mod. Dropped gear rests realistically on surfaces as 3D Item Displays while preserving every enchantment, custom name, and item component.\n\nIncludes partial stack pickup, anti-despawn protection, and the XS Lock Key for turning weapons and relics into permanent display pieces. Ships as a single multi-version archive covering 1.20.5–26.3+ via native overlays."
+      },
+      highlights: {
+        ru: [
+          "Реалистичный 3D-дроп предметов с сохранением всех чар и NBT",
+          "Частичный подбор, физика падения и ключ защиты от деспавна (XS Lock)",
+          "Мультиверсионная поддержка 1.20.5–26.3+ через нативные overlays",
+          "Оптимизированная логика для выживания и многопользовательских серверов"
+        ],
+        en: [
+          "3D Item Display drops preserving full enchantments & item components",
+          "Drop physics, partial pickup & anti-despawn XS Lock Key",
+          "Multi-version support for 1.20.5–26.3+ via native pack overlays",
+          "Server-friendly performance built for survival worlds"
+        ]
+      },
+      links: [
+        { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/data-packs/visual-drops-cosmetics" },
+        { platform: "modrinth", label: "Modrinth", url: "https://modrinth.com/datapack/visual-drops-and-cosmetics" },
+        { platform: "pmc", label: "PMC", url: "https://www.planetminecraft.com/data-pack/visual-drops-amp-cosmetics-1-21-11/" },
+        { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/data-packs/194873-visual-drops-cosmetics.html" },
+        { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/Visual-Drops-and-Cosmetics" }
+      ]
+    },
+    {
+      id: "lactose",
+      category: "datapacks",
+      featured: true,
+      version: "v2.0.1",
+      gameVersion: "1.16.5–26.3+",
+      languages: ["RU", "EN"],
+      players: { ru: "Одиночка и серверы", en: "Singleplayer & Servers" },
+      requirements: { ru: "Java 1.20.5–26.3+ и Legacy 1.16.5–1.20.4", en: "Java 1.20.5–26.3+ & Legacy 1.16.5–1.20.4" },
+      githubRepo: "X1miyaStudio/Lactose",
+      modrinthSlug: "lactose-intolerance",
+      cover: {
+        ru: "assets/covers/lactose-ru.jpg",
+        en: "assets/covers/lactose-en.jpg"
+      },
+      gallery: [
+        "assets/gallery/lactose/01.jpg",
+        "assets/gallery/lactose/02.jpg",
+        "assets/gallery/lactose/03.jpg"
+      ],
+      title: {
+        ru: "Lactose (Непереносимость лактозы)",
+        en: "Lactose Intolerance"
+      },
+      desc: {
+        ru: "Биохимическая механика реакции на молоко, толерантность, безлактозные рецепты и достижения (ориг. Senior_Mixsily).",
+        en: "Biochemical milk digestion mechanics, tolerance progression, lactose-free recipes & advancements (orig. Senior_Mixsily)."
+      },
+      longDesc: {
+        ru: "Датапак добавляет в выживание биохимическую систему усвоения молока и молочных продуктов. У персонажа появляется динамический уровень толерантности, реакции организма на переизбыток лактозы, а также альтернативные безлактозные рецепты молока и тортов.\n\nОригинальный автор идеи — Senior_Mixsily; обновлён, расширен и поддерживается X1miyaStudio с официального разрешения автора для всех современных и legacy-версий Minecraft.",
+        en: "Introduces biochemical milk digestion mechanics into vanilla survival. Track your character's dynamic lactose tolerance, manage reactions from dairy overconsumption, and craft lactose-free milk and cakes.\n\nOriginal concept by Senior_Mixsily; modernized, expanded, and maintained by X1miyaStudio with author permission across both modern (1.20.5–26.3+) and legacy (1.16.5–1.20.4) builds."
+      },
+      highlights: {
+        ru: [
+          "Система толерантности организма и биохимических реакций на молоко",
+          "Безлактозные рецепты, торт, уникальные события и ветка достижений",
+          "Поддержка от 1.16.5 до 26.3+ (ориг. Senior_Mixsily · поддержка X1miyaStudio)"
+        ],
+        en: [
+          "Tolerance progression & biochemical reactions to milk products",
+          "Craftable lactose-free milk, cakes, custom events & advancements",
+          "Broad version support 1.16.5–26.3+ (orig. Senior_Mixsily · maintained by X1miyaStudio)"
+        ]
+      },
+      links: [
+        { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/data-packs/lactose-digestion-milk-survival-mechanics" },
+        { platform: "modrinth", label: "Modrinth", url: "https://modrinth.com/datapack/lactose-intolerance" },
+        { platform: "pmc", label: "PMC", url: "https://www.planetminecraft.com/data-pack/lactose-intolerance/" },
+        { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/abyss/197322-lactose.html" },
+        { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/Lactose" }
+      ]
+    },
+    {
+      id: "acid-rain",
+      category: "datapacks",
+      featured: true,
+      version: "v1.0.0",
+      gameVersion: "Java 1.21.11",
+      languages: ["RU", "EN"],
+      players: { ru: "Выживание · Одиночка / SMP", en: "Survival · Solo / SMP" },
+      requirements: { ru: "Ванилла Java 1.21.11", en: "Vanilla Java 1.21.11" },
+      githubRepo: "X1miyaStudio/Acid-Rain",
+      cover: {
+        ru: "assets/covers/acid-rain.jpg",
+        en: "assets/covers/acid-rain.jpg"
+      },
+      gallery: [
+        "assets/gallery/acid-rain/01.jpg",
+        "assets/gallery/acid-rain/02.jpg",
+        "assets/gallery/acid-rain/03.jpg",
+        "assets/gallery/acid-rain/04.jpg",
+        "assets/gallery/acid-rain/05.jpg",
+        "assets/gallery/acid-rain/06.jpg"
+      ],
+      title: {
+        ru: "Acid Rain (Кислотный дождь)",
+        en: "Acid Rain"
+      },
+      desc: {
+        ru: "Опасные кислотные осадки с коррозией брони, укрытиями и крафтовым комплектом химзащиты из 4 предметов.",
+        en: "Hazardous acid storms featuring armor corrosion, shelter mechanics, and a craftable 4-piece hazmat suit."
+      },
+      longDesc: {
+        ru: "Acid Rain превращает обычную непогоду в настоящее испытание на выживание. Во время кислотных ливней нахождение под открытым небом разъедает броню и наносит урон — приходится искать укрытия или собирать полный комплект химзащиты из 4 крафтовых предметов.\n\nДатапак идеально вписывается в ванильное выживание и хардкор-сборки, дополняя погоду атмосферными частицами и звуками без установки модов.",
+        en: "Acid Rain turns routine storms into a real survival hazard. Standing under open sky during acid showers corrodes armor durability and damages players, forcing you to build shelters or craft a full 4-piece hazmat suit.\n\nDesigned for vanilla survival and hardcore SMP servers with atmospheric particles, sound cues, and zero mod dependencies."
+      },
+      highlights: {
+        ru: [
+          "Опасные кислотные ливни с коррозией незащищённой брони",
+          "Полный крафтовый комплект химзащиты из 4 предметов",
+          "Механика укрытий и атмосферные эффекты без модов"
+        ],
+        en: [
+          "Dynamic acid storms that corrode exposed armor over time",
+          "Craftable 4-piece hazmat protection suit",
+          "Shelter detection & atmospheric effects in pure vanilla"
+        ]
+      },
+      links: [
+        { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/data-packs/acid-rain" },
+        { platform: "pmc", label: "PMC", url: "https://www.planetminecraft.com/data-pack/acid-rain-1-21-11/" },
+        { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/Acid-Rain" }
+      ]
+    },
+    {
+      id: "explosion-item",
+      category: "datapacks",
+      featured: false,
+      version: "v2.0.0",
+      gameVersion: "Java 1.21.11",
+      languages: ["RU", "EN"],
+      players: { ru: "Челлендж · Одиночка / Сервер", en: "Challenge · Solo / Server" },
+      requirements: { ru: "Ванилла Java 1.21.11", en: "Vanilla Java 1.21.11" },
+      githubRepo: "X1miyaStudio/Explosion-Item",
+      modrinthSlug: "explosion-item",
+      cover: {
+        ru: "assets/covers/explosion-item.jpg",
+        en: "assets/covers/explosion-item.jpg"
+      },
+      gallery: [
+        "assets/gallery/explosion-item/01.jpg",
+        "assets/gallery/explosion-item/02.jpg",
+        "assets/gallery/explosion-item/03.jpg",
+        "assets/gallery/explosion-item/04.jpg",
+        "assets/gallery/explosion-item/05.jpg"
+      ],
+      title: {
+        ru: "Explosion Item",
+        en: "Explosion Item"
+      },
+      desc: {
+        ru: "Выброшенные предметы взводят таймер и взрываются с мощностью по редкости и размеру стака + режим safe_world.",
+        en: "Dropped items arm a fuse and detonate based on item rarity & stack size, including an optional safe_world mode."
+      },
+      longDesc: {
+        ru: "Любой выброшенный на землю предмет превращается во взрывчатку с обратным отсчётом! Мощность взрыва и цепных реакций масштабируется в зависимости от редкости предмета и размера стака.\n\nВключает режим safe_world (защита построек от разрушения блоков). Оригинальный автор — Senior_Mixsily; обновлён и поддерживается X1miyaStudio.",
+        en: "Every item dropped on the ground arms a ticking fuse and detonates! Blast power and chain reactions scale with item rarity and stack size.\n\nIncludes a configurable safe_world toggle to protect builds from terrain damage. Original author: Senior_Mixsily; updated & maintained by X1miyaStudio."
+      },
+      links: [
+        { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/data-packs/explosion-item" },
+        { platform: "modrinth", label: "Modrinth", url: "https://modrinth.com/datapack/explosion-item" },
+        { platform: "pmc", label: "PMC", url: "https://www.planetminecraft.com/data-pack/explosion-item-v2-1-21-11/" },
+        { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/Explosion-Item" }
+      ]
+    },
+    {
+      id: "artisans-sockets",
+      category: "datapacks",
+      featured: false,
+      version: "v1.0.0",
+      gameVersion: "Java 1.21.11",
+      languages: ["RU", "EN"],
+      players: { ru: "Выживание · RPG", en: "Survival · RPG" },
+      requirements: { ru: "Ванилла Java 1.21.11", en: "Vanilla Java 1.21.11" },
+      githubRepo: "X1miyaStudio/Artisans-Sockets",
+      cover: {
+        ru: "assets/covers/artisans-sockets.jpg",
+        en: "assets/covers/artisans-sockets.jpg"
+      },
+      gallery: [
+        "assets/gallery/artisans-sockets/01.jpg",
+        "assets/gallery/artisans-sockets/02.jpg",
+        "assets/gallery/artisans-sockets/03.jpg",
+        "assets/gallery/artisans-sockets/04.jpg",
+        "assets/gallery/artisans-sockets/05.jpg"
+      ],
+      title: {
+        ru: "Artisan's Sockets",
+        en: "Artisan's Sockets"
+      },
+      desc: {
+        ru: "Постоянная инкрустация 5 самоцветов (кварц, аметист, алмаз, изумруд, лазурит) в инструменты и броню на наковальне.",
+        en: "Permanent socketing of 5 gems (quartz, amethyst, diamond, emerald, lapis) into tools & armor at an anvil."
+      },
+      longDesc: {
+        ru: "Artisan's Sockets расширяет кузнечную прогрессию в ванильном Minecraft: прямо на наковальне можно инкрустировать в броню, оружие и инструменты 5 видов самоцветов (кварц, аметист, алмаз, изумруд, лазурит), получая постоянные бонусы характеристик и аккуратные подсказки в описании предмета.",
+        en: "Artisan's Sockets expands vanilla smithing progression by letting you socket 5 gems (Quartz, Amethyst, Diamond, Emerald, Lapis) directly into tools, weapons, and armor at an anvil for permanent attribute bonuses and clean item tooltips."
+      },
+      links: [
+        { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/data-packs/artisans-sockets" },
+        { platform: "pmc", label: "PMC", url: "https://www.planetminecraft.com/data-pack/artisan-s-sockets-1-21-11/" },
+        { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/Artisans-Sockets" }
+      ]
+    },
+    {
+      id: "quickstack-plus",
+      category: "datapacks",
+      featured: false,
+      version: "v1.0.0",
+      gameVersion: "Java 1.21.11",
+      languages: ["RU", "EN"],
+      players: { ru: "Выживание · QoL / Серверы", en: "Survival · QoL / Servers" },
+      requirements: { ru: "Ванилла Java 1.21.11 · 0 лагов", en: "Vanilla Java 1.21.11 · zero lag" },
+      githubRepo: "X1miyaStudio/QuickStackPlus",
+      cover: {
+        ru: "assets/covers/quickstack.jpg",
+        en: "assets/covers/quickstack.jpg"
+      },
+      gallery: [
+        "assets/gallery/quickstack-plus/01.jpg",
+        "assets/gallery/quickstack-plus/02.jpg",
+        "assets/gallery/quickstack-plus/03.jpg",
+        "assets/gallery/quickstack-plus/04.jpg"
+      ],
+      title: {
+        ru: "QuickStack+",
+        en: "QuickStack+"
+      },
+      desc: {
+        ru: "Мгновенная сортировка совпадающих стаков по сундукам и бочкам в радиусе 16 блоков через Амулет сортировки без лагов.",
+        en: "Instant quick-stacking into nearby chests & barrels (16-block radius) via a craftable Charm with zero passive tick lag."
+      },
+      longDesc: {
+        ru: "Забудь про ручную раскладку лута после похода в шахту: скрафти Амулет сортировки и активируй его рядом со складом — QuickStack+ мгновенно разложит совпадающие стаки по ближайшим сундукам и бочкам в радиусе 16 блоков.\n\nПостроен по событийной архитектуре с нулевой пассивной тиковой нагрузкой, поэтому идеально подходит для больших SMP-серверов.",
+        en: "Stop sorting chests by hand after every mining trip: craft the Sorting Charm and activate it near your storage room to instantly stack matching items into all chests and barrels within a 16-block radius.\n\nEngineered with event-driven execution for zero passive tick overhead on multiplayer servers."
+      },
+      links: [
+        { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/data-packs/quickstack" },
+        { platform: "pmc", label: "PMC", url: "https://www.planetminecraft.com/data-pack/quickstack-1-21-11/" },
+        { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/QuickStackPlus" }
+      ]
+    },
+    {
+      id: "better-blast-furnace",
+      category: "datapacks",
+      featured: false,
+      version: "v2.0",
+      gameVersion: "Java 1.14–1.21+",
+      languages: ["RU", "EN"],
+      players: { ru: "Выживание · QoL", en: "Survival · QoL" },
+      requirements: { ru: "Ванилла Java 1.14–1.21+", en: "Vanilla Java 1.14–1.21+" },
+      githubRepo: "X1miyaStudio/Better-Blast-Furnuce",
+      modrinthSlug: "better-blast-furnace",
+      cover: {
+        ru: "assets/covers/bbf-ru.jpg",
+        en: "assets/covers/bbf-en.jpg"
+      },
+      title: {
+        ru: "Better Blast Furnace",
+        en: "Better Blast Furnace"
+      },
+      desc: {
+        ru: "46 логичных высокотемпературных рецептов плавки для ванильной плавильной печи (стекло, камень, кирпич и др.).",
+        en: "46 balanced high-temperature smelting recipes for the vanilla Blast Furnace (glass, stone, bricks & more)."
+      },
+      longDesc: {
+        ru: "Better Blast Furnace раскрывает потенциал ванильной плавильной печи, добавляя 46 логичных рецептов ускоренной ×2 плавки: песок в стекло, булыжник в камень, глину в кирпич, терракоту, незерак, сланец и многое другое — без единого тика нагрузки.",
+        en: "Unlocks the true utility of the vanilla Blast Furnace by adding 46 balanced 2×-speed high-temperature recipes: glass, stone, smooth stone, bricks, terracotta, deepslate, and more — 100% recipe-based with zero tick cost."
+      },
+      links: [
+        { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/data-packs/better-blast-furnace-x1miyastudio" },
+        { platform: "modrinth", label: "Modrinth", url: "https://modrinth.com/datapack/better-blast-furnace" },
+        { platform: "pmc", label: "PMC", url: "https://www.planetminecraft.com/data-pack/better-blast-furnace-6972464/" },
+        { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/data-packs/179066-better-blast-furnace.html" },
+        { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/Better-Blast-Furnuce" }
+      ]
+    },
+
+    // ---------- RESOURCE PACKS ----------
+    {
+      id: "pvp-colors-64",
+      category: "resourcepacks",
+      featured: false,
+      version: "64×64",
+      gameVersion: "Java 1.8.9",
+      languages: ["RU", "EN"],
+      players: { ru: "PvP · BedWars / SkyWars", en: "PvP · BedWars / SkyWars" },
+      requirements: { ru: "Java 1.8.9", en: "Java 1.8.9" },
+      trailer: "Q05EKc-gujA",
+      cover: {
+        ru: "assets/covers/pvp-colors.jpg",
+        en: "assets/covers/pvp-colors.jpg"
+      },
+      title: {
+        ru: "Ресурспаки всех цветов [64×64]",
+        en: "All-Color PvP Resource Packs [64×64]"
+      },
+      desc: {
+        ru: "Популярный набор PvP-ресурспаков в ярких цветовых палитрах (более 23 900 скачиваний).",
+        en: "Popular PvP resource pack collection in vibrant color themes (23,900+ downloads)."
+      },
+      longDesc: {
+        ru: "Крупнейший ресурспак-хит студии на Minecraft Inside (почти 24 000 скачиваний и 190 000+ просмотров): чёткие 64×64 текстуры, короткие мечи, читаемая броня и яркие цветовые палитры под любой стиль PvP.",
+        en: "X1miyaStudio's most downloaded resource pack series (nearly 24,000 downloads): crisp 64×64 PvP textures, clean short swords, readable armor, and vibrant color themes."
+      },
+      links: [
+        { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/resource-packs/166590-resurspak-red-64x64.html" }
+      ]
+    },
+    {
+      id: "warden-to-lukas",
+      category: "resourcepacks",
+      featured: false,
+      version: "v1.0",
+      gameVersion: "Java 1.19–1.19.4",
+      languages: ["RU", "EN"],
+      players: { ru: "Фан-ресурспак", en: "Fan Resource Pack" },
+      requirements: { ru: "Java 1.19–1.19.4", en: "Java 1.19–1.19.4" },
+      cover: {
+        ru: "assets/covers/warden-lukas.jpg",
+        en: "assets/covers/warden-lukas.jpg"
+      },
+      title: {
+        ru: "Warden to Lukas",
+        en: "Warden to Lukas"
+      },
+      desc: {
+        ru: "Авторская замена модели и текстуры Хранителя (Warden) на Лукаса (более 6 300 скачиваний).",
+        en: "Custom resource pack replacing the Warden with Lukas (6,300+ downloads)."
+      },
+      longDesc: {
+        ru: "Забавный авторский ресурспак, полностью заменяющий грозного Хранителя (Warden) из Глубинного мрака на Лукаса. Собрал свыше 6 300 скачиваний на Minecraft Inside.",
+        en: "Custom fan resource pack replacing the Deep Dark's Warden with Lukas — over 6,300 downloads on Minecraft Inside."
+      },
+      links: [
+        { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/resource-packs/168542-warden-to-lukas.html" }
+      ]
+    },
+
+    // ---------- BEDROCK ----------
+    {
+      id: "bedrock-furnaces-id",
+      category: "bedrock",
+      featured: true,
+      version: "v2.0.0",
+      gameVersion: "Bedrock 1.21+",
+      languages: ["RU", "EN"],
+      players: { ru: "Одиночка и Realms", en: "Solo & Realms" },
+      requirements: { ru: "Bedrock 1.21+ · .mcpack", en: "Bedrock 1.21+ · .mcpack" },
+      githubRepo: "X1miyaStudio/Better-Furnaces-Bedrock",
+      cover: {
+        ru: "assets/covers/bedrock-furnaces.jpg",
+        en: "assets/covers/bedrock-furnaces.jpg"
+      },
+      title: {
+        ru: "Better Furnaces (Bedrock)",
+        en: "Better Furnaces (Bedrock)"
+      },
+      desc: {
+        ru: "190 новых рецептов переплавки для плавильной печи (×2), обычной печи, коптильни и костров в формате .mcpack.",
+        en: "190 new smelting recipes for Blast Furnace (2× speed), Furnace, Smoker & Campfire packaged as a clean .mcpack add-on."
+      },
+      longDesc: {
+        ru: "Полноценный аддон для Minecraft Bedrock Edition, добавляющий 190 продуманных рецептов переплавки для плавильной печи (ускорение ×2), обычной печи, коптильни и костров.\n\nПоддерживает переплавку ненужной экипировки обратно в слитки, обжиг целых рудных блоков, переработку бетона и угля. Импортируется в игру одним кликом по файлу .mcpack без включения экспериментальных флагов.",
+        en: "A clean Minecraft Bedrock add-on expanding smelting with 190 balanced recipes across Blast Furnace (2× speed), Furnace, Smoker, and Campfire.\n\nSupports gear recycling, raw ore block smelting, charcoal, and concrete. Packaged as a 1-click .mcpack with no experimental toggles required."
+      },
+      highlights: {
+        ru: [
+          "190 сбалансированных рецептов для 4 видов печей и костров",
+          "Переплавка экипировки, рудных блоков, угля и бетона",
+          "Удобный формат .mcpack для мгновенного импорта в Bedrock 1.21+"
+        ],
+        en: [
+          "190 balanced smelting recipes across Blast Furnace, Furnace, Smoker & Campfire",
+          "Gear recycling, raw ore blocks, charcoal & concrete smelting",
+          "Clean .mcpack format for 1-click import into Bedrock 1.21+"
+        ]
+      },
+      links: [
+        { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft-bedrock/addons/better-furnaces-bedrock" },
+        { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/Better-Furnaces-Bedrock" }
+      ]
+    },
+
+    // ---------- MINECRAFT DUNGEONS II ----------
+    {
+      id: "md2-realtime-clock",
+      category: "md2",
+      featured: true,
+      version: "v1.0.0",
+      gameVersion: "Dungeons II · UE 5.6",
+      languages: ["EN"],
+      players: { ru: "Клиентский HUD-мод", en: "Client HUD Mod" },
+      requirements: { ru: "Unreal Engine 5.6 · Blueprint Loader 2.0+", en: "UE 5.6 · Blueprint Loader 2.0+" },
+      githubRepo: "X1miyaStudio/Realtime-Clock-MD2",
+      cover: {
+        ru: "assets/covers/md2-clock.jpg",
+        en: "assets/covers/md2-clock.jpg"
+      },
+      icon: "assets/icons/md2-clock.png",
+      title: {
+        ru: "Realtime Clock Overlay (MD2)",
+        en: "Realtime Clock Overlay (MD2)"
+      },
+      desc: {
+        ru: "Настраиваемый HUD-оверлей реального времени в стиле Minecraft Dungeons II (12ч/24ч, секунды, 5 позиций, F9).",
+        en: "Customizable real-time clock HUD styled natively for Minecraft Dungeons II (12h/24h, seconds, 5 positions, F9 menu)."
+      },
+      longDesc: {
+        ru: "Аккуратный HUD-оверлей реального времени, разработанный на C# → NeoRune специально под визуальный стиль Minecraft Dungeons II (Unreal Engine 5.6).\n\nПоддерживает 12- и 24-часовой формат, отображение секунд, выбор из 5 позиций на экране, настройку цвета и прозрачности прямо во время игры через меню на клавишу F9.",
+        en: "A sleek real-time clock overlay compiled via C# → NeoRune to match the native UI aesthetic of Minecraft Dungeons II (Unreal Engine 5.6).\n\nSupports 12h/24h formats, optional seconds, 5 screen anchors, and live color/opacity customization in-game via the F9 menu."
+      },
+      highlights: {
+        ru: [
+          "Нативный стиль интерфейса Minecraft Dungeons II (Unreal Engine 5.6 / NeoRune)",
+          "5 позиций на экране, формат 12ч/24ч, секунды, цвет и прозрачность",
+          "Быстрое меню настроек прямо в игре по клавише F9"
+        ],
+        en: [
+          "Styled natively for Minecraft Dungeons II (UE 5.6 / NeoRune)",
+          "5 screen anchor positions, 12h/24h format, seconds, color & opacity",
+          "Instant in-game configuration menu bound to F9"
+        ]
+      },
+      links: [
+        { platform: "github", label: "GitHub Releases", url: "https://github.com/X1miyaStudio/Realtime-Clock-MD2/releases/tag/v1.0.0" }
+      ]
+    },
+    {
+      id: "md2-sprint-momentum",
+      category: "md2",
+      featured: true,
+      version: "v1.0.0",
+      gameVersion: "Dungeons II · UE 5.6",
+      languages: ["EN"],
+      players: { ru: "Геймплейный мод", en: "Gameplay Mod" },
+      requirements: { ru: "Unreal Engine 5.6 · Blueprint Loader 2.0+", en: "UE 5.6 · Blueprint Loader 2.0+" },
+      githubRepo: "X1miyaStudio/Sprint-Momentum-MD2",
+      cover: {
+        ru: "assets/covers/md2-sprint.jpg",
+        en: "assets/covers/md2-sprint.jpg"
+      },
+      icon: "assets/icons/md2-sprint.png",
+      title: {
+        ru: "Sprint Momentum (MD2)",
+        en: "Sprint Momentum (MD2)"
+      },
+      desc: {
+        ru: "Мгновенный спринт (3 режима, 3 стиля), умная стамина без расхода у стен, таран врагов через GAS и сегментный HUD.",
+        en: "Instant sprint (3 activation modes & styles), smart wall-aware stamina, GAS enemy ramming, and segmented HUD."
+      },
+      longDesc: {
+        ru: "Sprint Momentum добавляет в Minecraft Dungeons II отзывчивую систему спринта с инерцией и боевым тараном. Доступны 3 режима активации и 3 стиля ускорения, умная стамина (не тратится впустую при упоре в стену), нанесение урона и отбрасывания врагов через Unreal GAS, а также собственный сегментный HUD-индикатор.",
+        en: "Sprint Momentum brings responsive momentum-based sprinting and combat ramming to Minecraft Dungeons II. Features 3 activation modes, 3 sprint styles, wall-aware smart stamina that stops draining when blocked, enemy ramming damage & knockback powered by Unreal GAS, and a crisp segmented HUD."
+      },
+      highlights: {
+        ru: [
+          "3 режима активации и 3 стиля спринта с плавным ускорением",
+          "Умная стамина — не расходуется при упоре в стены",
+          "Таран врагов с уроном и отбрасыванием через GAS + сегментный HUD"
+        ],
+        en: [
+          "3 activation modes & 3 sprint styles with responsive momentum",
+          "Smart wall-aware stamina that pauses drain when blocked",
+          "Enemy ramming damage & knockback via GAS + segmented stamina HUD"
+        ]
+      },
+      links: [
+        { platform: "github", label: "GitHub Releases", url: "https://github.com/X1miyaStudio/Sprint-Momentum-MD2/releases/tag/v1.0.0" }
+      ]
+    }
+  ]
+};

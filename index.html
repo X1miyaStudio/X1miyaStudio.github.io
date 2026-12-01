@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X1miyaStudio — Worlds · Systems · Stories</title>
+  <meta name="description" content="Official catalog of X1miyaStudio Minecraft Java maps, data packs, resource packs, Bedrock add-ons, and Minecraft Dungeons II mods." />
+  <meta property="og:title" content="X1miyaStudio — Official Projects & Socials" />
+  <meta property="og:description" content="Worlds with identity · Systems with purpose · Stories with atmosphere. All official Minecraft Java, Bedrock & Dungeons II releases." />
+  <meta property="og:image" content="https://x1miyastudio.github.io/assets/logo-xs.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://x1miyastudio.github.io" />
+  <meta name="theme-color" content="#060B0D" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Russo+One&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="brick-backdrop" aria-hidden="true"></div>
+  <canvas id="pixel-sparks" aria-hidden="true"></canvas>
+  <div class="ambient-light ambient-light--emerald" aria-hidden="true"></div>
+  <div class="ambient-light ambient-light--cyan" aria-hidden="true"></div>
+
+  <!-- Top Navigation HUD -->
+  <header class="hud-header">
+    <div class="container hud-inner">
+      <a class="brand" href="#top" aria-label="X1miyaStudio Home">
+        <div class="brand-emblem">
+          <img src="assets/logo-xs.png" alt="X1miyaStudio XS Logo" width="38" height="38" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">X1MIYA<span class="tx-emerald">STUDIO</span></span>
+          <span class="brand-sub">EST. 2023 · MINECRAFT LAB</span>
+        </div>
+      </a>
+
+      <nav class="hud-nav" aria-label="Primary navigation">
+        <a href="#projects" data-i18n="nav.projects">Проекты</a>
+        <a href="#videos" data-i18n="nav.videos">Трейлеры</a>
+        <a href="#roadmap" data-i18n="nav.roadmap">В разработке</a>
+        <a href="#divisions" data-i18n="nav.divisions">Студия</a>
+        <a href="#platforms" data-i18n="nav.platforms">Площадки</a>
+        <a href="#socials" data-i18n="nav.socials">Соцсети</a>
+      </nav>
+
+      <div class="hud-controls">
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn" data-lang="ru">RU</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Asymmetric Hero Command Deck -->
+    <section class="hero container">
+      <div class="hero-left">
+        <div class="status-chip">
+          <span class="pulse-dot"></span>
+          <span data-i18n="hero.badge">ЖИВОЙ КАТАЛОГ · JAVA · BEDROCK · DUNGEONS II</span>
+        </div>
+
+        <h1 class="hero-display">
+          <span class="display-top">X1MIYA</span>
+          <span class="display-bottom">STUDIO</span>
+        </h1>
+
+        <p class="hero-motto">
+          Worlds with identity <span class="dot">•</span> Systems with purpose <span class="dot">•</span> Stories with atmosphere
+        </p>
+
+        <p class="hero-desc" data-i18n="hero.subtitle">
+          Независимая авторская студия и креативная лаборатория Minecraft. Все актуальные карты, датапаки, ресурспаки, Bedrock-аддоны и моды Dungeons II — с живыми релизами, скриншотами и скачиванием в один клик.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#projects" class="mc-btn mc-btn--primary">
+            <span class="mc-btn__glyph">▸</span>
+            <span data-i18n="hero.ctaProjects">Открыть проекты</span>
+          </a>
+          <a href="#socials" class="mc-btn mc-btn--ghost">
+            <span class="mc-btn__glyph">✦</span>
+            <span data-i18n="hero.ctaSocials">Соцсети и ссылки</span>
+          </a>
+        </div>
+
+        <div class="telemetry-row">
+          <div class="telemetry-card">
+            <span class="telemetry-val tx-gold" id="stat-downloads">135K+</span>
+            <span class="telemetry-lbl" data-i18n="stats.downloads">Скачиваний</span>
+          </div>
+          <div class="telemetry-card">
+            <span class="telemetry-val tx-emerald" id="stat-projects">24</span>
+            <span class="telemetry-lbl" data-i18n="stats.projects">Релизов</span>
+          </div>
+          <div class="telemetry-card">
+            <span class="telemetry-val tx-sky">4</span>
+            <span class="telemetry-lbl" data-i18n="stats.divisions">Отдела студии</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Spotlight Deck -->
+      <div class="hero-right">
+        <div class="spotlight-frame" id="spotlight-frame">
+          <div class="corner corner--tl"></div>
+          <div class="corner corner--tr"></div>
+          <div class="corner corner--bl"></div>
+          <div class="corner corner--br"></div>
+
+          <div class="spotlight-top">
+            <span class="spotlight-tag">★ <span data-i18n="spotlight.label">ФЛАГМАН СТУДИИ</span></span>
+            <div class="spotlight-nav">
+              <button type="button" class="spot-arrow" id="spot-prev" aria-label="Previous">‹</button>
+              <span class="spot-counter" id="spot-counter">01 / 05</span>
+              <button type="button" class="spot-arrow" id="spot-next" aria-label="Next">›</button>
+            </div>
+          </div>
+
+          <div class="spotlight-media" id="spotlight-media"></div>
+
+          <div class="spotlight-body">
+            <div class="spotlight-meta" id="spotlight-meta"></div>
+            <h2 class="spotlight-title" id="spotlight-title"></h2>
+            <p class="spotlight-desc" id="spotlight-desc"></p>
+            <div class="spotlight-links" id="spotlight-links"></div>
+          </div>
+
+          <div class="spotlight-dots" id="spotlight-dots"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="scanline-divider container" aria-hidden="true"></div>
+
+    <!-- Released Projects Catalog -->
+    <section class="section container" id="projects">
+      <div class="section-head">
+        <div>
+          <div class="kicker"><span class="tx-emerald">✦</span> <span data-i18n="projects.kicker">ВЫШЕДШИЕ РЕЛИЗЫ</span></div>
+          <h2 class="section-title" data-i18n="projects.title">Каталог проектов</h2>
+        </div>
+
+        <div class="toolbar-right">
+          <div class="search-box">
+            <svg class="search-ico" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <input
+              type="search"
+              id="project-search"
+              class="search-input"
+              placeholder="Поиск проекта, версии..."
+              data-i18n-placeholder="projects.searchPlaceholder"
+              autocomplete="off"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-tabs" id="category-tabs" role="tablist" aria-label="Project categories"></div>
+        <label class="featured-pill">
+          <input type="checkbox" id="featured-only" />
+          <span class="pill-switch"></span>
+          <span data-i18n="projects.featuredOnly">Флагманы ★</span>
+        </label>
+      </div>
+
+      <div class="projects-grid" id="projects-grid"></div>
+
+      <div class="empty-state hidden" id="empty-state">
+        <p data-i18n="projects.empty">По этому фильтру ничего не найдено.</p>
+        <button type="button" class="mc-btn mc-btn--ghost mc-btn--sm" id="reset-filters" data-i18n="projects.reset">Сбросить фильтры</button>
+      </div>
+    </section>
+
+    <!-- Auto-Synced YouTube Trailers & Studio Videos -->
+    <section class="section container" id="videos">
+      <div class="section-head">
+        <div>
+          <div class="kicker"><span class="tx-coral">▶</span> <span data-i18n="videos.kicker">YOUTUBE · @X1MIYASTUDIO</span></div>
+          <h2 class="section-title" data-i18n="videos.title">Трейлеры и видео студии</h2>
+        </div>
+        <a href="https://www.youtube.com/@X1miyaStudio" target="_blank" rel="noopener noreferrer" class="roadmap-follow videos-follow">
+          <span data-i18n="videos.all">Все видео на YouTube ↗</span>
+        </a>
+      </div>
+      <div class="videos-grid" id="videos-grid"></div>
+    </section>
+
+    <!-- Honest In-Development Roadmap -->
+    <section class="section container" id="roadmap">
+      <div class="section-head">
+        <div>
+          <div class="kicker"><span class="tx-gold">⚡</span> <span data-i18n="roadmap.kicker">ДОРОЖНАЯ КАРТА · СКОРО</span></div>
+          <h2 class="section-title" data-i18n="roadmap.title">В разработке</h2>
+        </div>
+        <a href="https://t.me/X1miyaStudio" target="_blank" rel="noopener noreferrer" class="roadmap-follow">
+          <span data-i18n="roadmap.follow">Дневники разработки в Telegram ↗</span>
+        </a>
+      </div>
+      <div class="roadmap-grid" id="roadmap-grid"></div>
+    </section>
+
+    <!-- Studio Architecture / 4 Divisions -->
+    <section class="section container" id="divisions">
+      <div class="section-head">
+        <div>
+          <div class="kicker"><span class="tx-gold">◆</span> <span data-i18n="divisions.kicker">ПРОИЗВОДСТВЕННАЯ СИСТЕМА</span></div>
+          <h2 class="section-title" data-i18n="divisions.title">Как устроена X1miyaStudio</h2>
+        </div>
+        <div class="studio-seal">
+          <img src="assets/logo-xs.png" alt="XS" width="28" height="28" />
+          <span>X1MIYASTUDIO · CORE</span>
+        </div>
+      </div>
+
+      <div class="divisions-grid" id="divisions-grid"></div>
+    </section>
+
+    <!-- Platforms Bento -->
+    <section class="section container" id="platforms">
+      <div class="section-head">
+        <div>
+          <div class="kicker"><span class="tx-sky">✦</span> <span data-i18n="platforms.kicker">ОФИЦИАЛЬНЫЕ ПЛОЩАДКИ</span></div>
+          <h2 class="section-title" data-i18n="platforms.title">Где скачать и следить за кодом</h2>
+        </div>
+      </div>
+      <div class="platforms-grid" id="platforms-grid"></div>
+    </section>
+
+    <!-- Socials Command Hub -->
+    <section class="section container" id="socials">
+      <div class="section-head">
+        <div>
+          <div class="kicker"><span class="tx-emerald">✦</span> <span data-i18n="socials.kicker">МЕДИА И СООБЩЕСТВО</span></div>
+          <h2 class="section-title" data-i18n="socials.title">Все социальные сети</h2>
+        </div>
+      </div>
+
+      <div class="socials-grid" id="socials-grid"></div>
+
+      <div class="contact-terminal">
+        <div class="terminal-left">
+          <span class="terminal-prompt">XS://CONTACT</span>
+          <span class="terminal-text" data-i18n="contact.label">Сотрудничество и предложения:</span>
+          <code class="terminal-email" id="studio-email">x1miyastudio@gmail.com</code>
+        </div>
+        <button type="button" class="mc-btn mc-btn--ghost mc-btn--sm" id="copy-email" data-i18n="contact.copy">Скопировать Email</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-block">
+        <img src="assets/logo-xs.png" alt="XS" width="42" height="42" class="footer-logo" />
+        <div>
+          <div class="footer-title">X1MIYASTUDIO <span class="tx-dim">·</span> <span data-i18n="footer.since">Основана 23.03.2023</span></div>
+          <p class="footer-license" data-i18n="footer.license">
+            Лицензия Custom ARR: разрешено личное использование, серверы, бесплатные модпаки и видео/стримы с указанием X1miyaStudio. Перезалив и продажа запрещены.
+          </p>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <span class="footer-badge">X1MIYASTUDIO.GITHUB.IO</span>
+        <span class="footer-date"><span data-i18n="footer.synced">Синхронизация релизов:</span> <strong id="meta-updated">2026-12-01</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dedicated Interactive Project Page Overlay (?project=<id>) -->
+  <div class="project-overlay hidden" id="project-overlay" role="dialog" aria-modal="true" aria-labelledby="pd-title">
+    <div class="project-sheet" id="project-sheet">
+      <div class="pd-topbar">
+        <button type="button" class="pd-back-btn" id="pd-back">
+          <span>←</span> <span data-i18n="detail.back">Назад в каталог</span>
+        </button>
+        <div class="pd-topbar-actions">
+          <button type="button" class="pd-share-btn" id="pd-share" data-i18n="detail.copyLink">Скопировать ссылку</button>
+          <button type="button" class="pd-close-btn" id="pd-close" aria-label="Close">✕</button>
+        </div>
+      </div>
+
+      <div class="pd-scroll">
+        <div class="pd-hero">
+          <div class="pd-media-col">
+            <div class="pd-main-stage" id="pd-main-stage"></div>
+            <div class="pd-thumbs" id="pd-thumbs"></div>
+          </div>
+
+          <div class="pd-info-col">
+            <div class="pd-badges" id="pd-badges"></div>
+            <h2 class="pd-title" id="pd-title"></h2>
+            <p class="pd-desc" id="pd-desc"></p>
+
+            <!-- Hybrid Download Deck -->
+            <div class="pd-download-deck" id="pd-download-deck"></div>
+
+            <!-- Live Multi-Platform Download Breakdown -->
+            <div class="pd-stats-strip hidden" id="pd-stats-strip"></div>
+
+            <!-- All Platform Mirrors -->
+            <div class="pd-mirrors">
+              <div class="pd-subhead" data-i18n="detail.allLinks">Все площадки и страницы проекта</div>
+              <div class="pd-links-row" id="pd-links-row"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rich Description + Specs + Trailer + Install Guide -->
+        <div class="pd-details-grid">
+          <div class="pd-panel pd-about-panel">
+            <span class="kicker"><span class="tx-emerald">✦</span> <span data-i18n="detail.aboutKicker">ПОДРОБНО О ПРОЕКТЕ</span></span>
+            <div class="pd-longdesc" id="pd-longdesc"></div>
+            <ul class="pd-highlights" id="pd-highlights"></ul>
+          </div>
+
+          <div class="pd-side-panels">
+            <div class="pd-panel pd-trailer-panel hidden" id="pd-trailer-panel">
+              <span class="kicker"><span class="tx-coral">▶</span> <span data-i18n="detail.trailerKicker">ТРЕЙЛЕР / ОБЗОР</span></span>
+              <div class="pd-trailer-box" id="pd-trailer-box"></div>
+            </div>
+
+            <div class="pd-panel pd-specs-panel">
+              <span class="kicker"><span class="tx-gold">◆</span> <span data-i18n="detail.specsKicker">ХАРАКТЕРИСТИКИ И УСТАНОВКА</span></span>
+              <div class="pd-specs-list" id="pd-specs-list"></div>
+              <div class="pd-install-box" id="pd-install-box"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Changelog from GitHub / Modrinth -->
+        <div class="pd-changelog-section hidden" id="pd-changelog-section">
+          <div class="pd-changelog-head">
+            <div>
+              <span class="kicker"><span class="tx-emerald">✦</span> <span data-i18n="detail.changelogKicker">ПОСЛЕДНИЙ РЕЛИЗ</span></span>
+              <h3 class="pd-changelog-title" id="pd-changelog-title">Changelog</h3>
+            </div>
+            <button type="button" class="pd-refresh-btn" id="pd-refresh" data-i18n="detail.refresh">Обновить ↻</button>
+          </div>
+          <div class="pd-changelog-body" id="pd-changelog-body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Player Modal -->
+  <div class="video-modal hidden" id="video-modal" role="dialog" aria-modal="true">
+    <div class="video-modal-inner">
+      <div class="video-modal-head">
+        <span class="video-modal-title" id="video-modal-title"></span>
+        <button type="button" class="pd-close-btn" id="video-modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="video-modal-frame" id="video-modal-frame"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox for full cover / screenshot preview -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">✕</button>
+    <img src="" alt="" class="lightbox-img" id="lightbox-img" />
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+
+  <script src="data/catalog.js"></script>
+  <script src="data/live-releases.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
