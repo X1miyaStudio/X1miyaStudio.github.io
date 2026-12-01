@@ -1217,7 +1217,7 @@ window.X1MIYA_CATALOG = {
         ]
       },
       links: [
-        { platform: "github", label: "GitHub Releases", url: "https://github.com/X1miyaStudio/Realtime-Clock-MD2/releases/tag/v1.0.0" }
+        { platform: "github", label: "GitHub Releases", url: "https://github.com/X1miyaStudio/Realtime-Clock-MD2/releases/latest" }
       ]
     },
     {
@@ -1260,7 +1260,7 @@ window.X1MIYA_CATALOG = {
         ]
       },
       links: [
-        { platform: "github", label: "GitHub Releases", url: "https://github.com/X1miyaStudio/Sprint-Momentum-MD2/releases/tag/v1.0.0" }
+        { platform: "github", label: "GitHub Releases", url: "https://github.com/X1miyaStudio/Sprint-Momentum-MD2/releases/latest" }
       ]
     }
   ]

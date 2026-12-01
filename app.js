@@ -259,6 +259,21 @@
     .map((id) => catalog.projects.find((p) => p.id === id))
     .filter(Boolean);
 
+  function buildInitialLiveCache() {
+    const merged = { ...(liveRoot.projects || {}) };
+    const TTL = 6 * 60 * 60 * 1000; // keep user-refreshed release data for 6h across reloads
+    const staticSyncTs = liveRoot.syncedAt ? Date.parse(liveRoot.syncedAt) : 0;
+    for (const p of catalog.projects) {
+      try {
+        const cached = JSON.parse(localStorage.getItem(`x1miya_live_${p.id}`) || "null");
+        if (cached && cached.data && Date.now() - cached.ts < TTL && cached.ts >= staticSyncTs) {
+          merged[p.id] = { ...(merged[p.id] || {}), ...cached.data };
+        }
+      } catch {}
+    }
+    return merged;
+  }
+
   const state = {
     lang: detectInitialLang(),
     category: detectInitialCategory(),
@@ -266,7 +281,7 @@
     featuredOnly: false,
     spotIndex: 0,
     activeProjectId: detectInitialProject(),
-    liveCache: { ...(liveRoot.projects || {}) }
+    liveCache: buildInitialLiveCache()
   };
 
   const els = {
@@ -565,9 +580,11 @@
     els.overlay.classList.remove("hidden");
     document.body.style.overflow = "hidden";
 
-    if ((p.githubRepo || p.modrinthSlug) && !state.liveCache[p.id]) {
+    // Quietly check GitHub/Modrinth (uses 30-min localStorage cache) so newly published releases appear automatically
+    if (p.githubRepo || p.modrinthSlug) {
       lazyRefreshProject(p, false).then(() => {
         if (state.activeProjectId === pid) renderProjectOverlay(p);
+        renderProjects();
       });
     }
   }
