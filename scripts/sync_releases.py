@@ -385,6 +385,31 @@ def main():
     print(f"\nWrote {LIVE_OUT}")
     print("Live totals:", out["totals"])
 
+    # Auto-generate sitemap.xml for Google / Yandex / Bing SEO
+    write_sitemap(targets)
+
+
+def write_sitemap(targets):
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    urls = [
+        ("https://x1miyastudio.github.io/", "weekly", "1.0"),
+        ("https://x1miyastudio.github.io/?lang=en", "weekly", "0.9"),
+    ]
+    for t in targets:
+        urls.append((f"https://x1miyastudio.github.io/?project={t['id']}", "monthly", "0.8"))
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for loc, freq, prio in urls:
+        lines.append("  <url>")
+        lines.append(f"    <loc>{loc}</loc>")
+        lines.append(f"    <lastmod>{today}</lastmod>")
+        lines.append(f"    <changefreq>{freq}</changefreq>")
+        lines.append(f"    <priority>{prio}</priority>")
+        lines.append("  </url>")
+    lines.append("</urlset>\n")
+    sitemap_path = ROOT / "sitemap.xml"
+    sitemap_path.write_text("\n".join(lines), encoding="utf-8")
+    print(f"Wrote {sitemap_path} ({len(urls)} URLs)")
+
 
 if __name__ == "__main__":
     main()
