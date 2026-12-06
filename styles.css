@@ -2708,6 +2708,31 @@ a {
   color: var(--muted);
 }
 
+.comm-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 22px;
+}
+
+.pd-pt-more-btn {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px dashed rgba(0, 255, 136, 0.36);
+  background: rgba(0, 255, 136, 0.06);
+  color: var(--emerald);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.pd-pt-more-btn:hover {
+  background: rgba(0, 255, 136, 0.14);
+  border-color: var(--emerald);
+}
+
 .pd-rev-item {
   padding: 12px 14px;
   border-radius: 10px;

@@ -56,6 +56,8 @@
       "community.pdReviewsTitle": "Отзывы",
       "community.pdAddReview": "+ Оставить отзыв",
       "community.pdNoReviews": "Пока нет отзывов. Поделись впечатлениями и поставь оценку первым!",
+      "community.showMore": "Показать ещё",
+      "community.remaining": "осталось",
       "contact.writeBtn": "Написать нам",
       "modal.titleReview": "Оставить отзыв о проекте",
       "modal.titlePlaythrough": "Добавить прохождение (YouTube)",
@@ -177,6 +179,8 @@
       "community.pdReviewsTitle": "Reviews",
       "community.pdAddReview": "+ Write Review",
       "community.pdNoReviews": "No reviews yet. Be the first to rate and review this project!",
+      "community.showMore": "Show more",
+      "community.remaining": "more",
       "contact.writeBtn": "Message Us",
       "modal.titleReview": "Write a Project Review",
       "modal.titlePlaythrough": "Submit YouTube Playthrough",
@@ -396,6 +400,8 @@
     community: { reviews: [], playthroughs: [] },
     commTab: "playthroughs",
     commProjectFilter: "all",
+    commVisibleCount: 9,
+    pdPtVisibleCount: 6,
     modalMode: "review",
     modalRating: 5,
     modalOpenedAt: 0,
@@ -781,6 +787,7 @@
     const p = catalog.projects.find((item) => item.id === pid);
     if (!p) return;
     state.activeProjectId = pid;
+    state.pdPtVisibleCount = 6;
     if (pushUrl) syncUrlProject(pid);
     renderProjectOverlay(p);
     els.overlay.classList.remove("hidden");
@@ -1035,9 +1042,12 @@
       if (!pts.length) {
         els.pdPtList.innerHTML = `<div class="pd-mini-empty">${esc(dict["community.pdNoVideos"])}</div>`;
       } else {
-        els.pdPtList.innerHTML = pts
-          .map(
-            (v) => `
+        const visiblePts = pts.slice(0, state.pdPtVisibleCount);
+        const rem = pts.length - visiblePts.length;
+        els.pdPtList.innerHTML =
+          visiblePts
+            .map(
+              (v) => `
               <button type="button" class="pd-pt-item" data-vid="${esc(v.videoId)}" data-vtitle="${esc(v.title || v.channel || p.title[state.lang])}">
                 <div class="pd-pt-thumb">
                   <img src="https://i.ytimg.com/vi/${esc(v.videoId)}/hqdefault.jpg" alt="${esc(v.title || "Playthrough")}" loading="lazy" />
@@ -1049,12 +1059,19 @@
                 </div>
               </button>
             `
-          )
-          .join("");
+            )
+            .join("") +
+          (rem > 0
+            ? `<button type="button" class="pd-pt-more-btn" id="pd-pt-more">${esc(dict["community.showMore"])} (${rem} ${esc(dict["community.remaining"])})</button>`
+            : "");
         els.pdPtList.querySelectorAll("[data-vid]").forEach((btn) => {
           btn.addEventListener("click", () => {
             openVideoModal(btn.getAttribute("data-vid"), btn.getAttribute("data-vtitle"));
           });
+        });
+        document.getElementById("pd-pt-more")?.addEventListener("click", () => {
+          state.pdPtVisibleCount += 12;
+          renderProjectCommunity(p);
         });
       }
     }
@@ -1425,9 +1442,12 @@
           </div>
         `;
       } else {
-        els.commContent.innerHTML = `<div class="community-grid">${items
-          .map(
-            (v) => `
+        const visible = items.slice(0, state.commVisibleCount);
+        const rem = items.length - visible.length;
+        els.commContent.innerHTML =
+          `<div class="community-grid">${visible
+            .map(
+              (v) => `
               <button type="button" class="video-card" data-vid="${esc(v.videoId)}" data-vtitle="${esc(v.title || getProjectTitle(v.projectId))}">
                 <div class="video-thumb">
                   <img src="https://i.ytimg.com/vi/${esc(v.videoId)}/hqdefault.jpg" alt="${esc(v.title || "Playthrough")}" loading="lazy" />
@@ -1443,13 +1463,20 @@
                 </div>
               </button>
             `
-          )
-          .join("")}</div>`;
+            )
+            .join("")}</div>` +
+          (rem > 0
+            ? `<div class="comm-more-wrap"><button type="button" class="mc-btn mc-btn--ghost" id="comm-show-more">${esc(dict["community.showMore"])} (${rem} ${esc(dict["community.remaining"])}) ↓</button></div>`
+            : "");
 
         els.commContent.querySelectorAll("[data-vid]").forEach((btn) => {
           btn.addEventListener("click", () => {
             openVideoModal(btn.getAttribute("data-vid"), btn.getAttribute("data-vtitle"));
           });
+        });
+        document.getElementById("comm-show-more")?.addEventListener("click", () => {
+          state.commVisibleCount += 12;
+          renderCommunity();
         });
       }
     } else {
@@ -1947,12 +1974,14 @@
   els.commTabs.forEach((btn) => {
     btn.addEventListener("click", () => {
       state.commTab = btn.dataset.commTab;
+      state.commVisibleCount = 9;
       renderCommunity();
     });
   });
 
   els.commFilter?.addEventListener("change", (e) => {
     state.commProjectFilter = e.target.value;
+    state.commVisibleCount = 9;
     renderCommunity();
   });
 
