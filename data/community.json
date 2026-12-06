@@ -1,5 +1,14 @@
 {
-  "updatedAt": "2026-12-06T19:30:00Z",
+  "updatedAt": "2026-12-06T19:59:44Z",
   "reviews": [],
-  "playthroughs": []
+  "playthroughs": [
+    {
+      "id": "pt_mxc9m17e",
+      "projectId": "guess-photo-1",
+      "videoId": "Ys9UACvUdDo",
+      "title": "УГАДАЙ MINECRAFT ИГРОКА ПО ФОТО: ТЕСТ ДЛЯ ПРО",
+      "channel": "OrnateWaiter",
+      "createdAt": "2026-12-06"
+    }
+  ]
 }
