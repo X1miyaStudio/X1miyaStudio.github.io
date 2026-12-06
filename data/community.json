@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T20:48:00Z",
+  "updatedAt": "2026-12-06T21:00:00Z",
   "reviews": [
     {
       "id": "rev_mxca4vze",
@@ -90,6 +90,22 @@
       "title": "Угадай ютубера ПО ГОЛОСУ! Я плохо знаю ЮТУБЕРОВ...",
       "channel": "RomaBro",
       "createdAt": "2023-11-18"
+    },
+    {
+      "id": "pt_u01_ONRErD",
+      "projectId": "flash-simulator",
+      "videoId": "ONRErDgP2E8",
+      "title": "МАЙНКРАФТ, НО МНЕ НАПИСАЛА @X1miyaStudio (Тест: Симулятор Флеша V2.0)",
+      "channel": "РЕЙНДЖЕР 194",
+      "createdAt": "2026-11-30"
+    },
+    {
+      "id": "pt_u02_Ryyfpi",
+      "projectId": "miner-simulator",
+      "videoId": "RyyfpiBDO70",
+      "title": "Майнкрафт, но Я стал НАСТОЯЩИМ шахтёром",
+      "channel": "MrOxide",
+      "createdAt": "2023-05-30"
     },
     {
       "id": "pt_d02_1mAQEC",

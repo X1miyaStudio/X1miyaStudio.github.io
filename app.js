@@ -58,6 +58,19 @@
       "community.pdNoReviews": "Пока нет отзывов. Поделись впечатлениями и поставь оценку первым!",
       "community.showMore": "Показать ещё",
       "community.remaining": "осталось",
+      "community.rulesBadge": "ПРАВИЛА",
+      "community.rulesShort": "Прохождения принимаются только со ссылкой на проект и упоминанием X1miyaStudio в описании видео. В отзывах и обращениях — уважительное общение без оскорблений, токсичности и спама.",
+      "modal.rulesReviewTitle": "Правила публикации отзывов",
+      "modal.rulesReview1": "Пишите честно и по делу — конструктивная критика помогает делать карты и датапаки лучше.",
+      "modal.rulesReview2": "Запрещены оскорбления, неуважение к авторам или игрокам, токсичность, спам и реклама.",
+      "modal.rulesReview3": "Все отзывы проходят модерацию перед публикацией на сайте.",
+      "modal.rulesPtTitle": "Правила добавления прохождений",
+      "modal.rulesPt1": "В описании видео на YouTube обязательны ссылка на карту/проект (или наш сайт) и упоминание X1miyaStudio / @X1miyaStudio — без этого заявки не принимаются.",
+      "modal.rulesPt2": "Видео должно быть в открытом доступе и действительно относиться к выбранному проекту.",
+      "modal.rulesPt3": "Запрещены оскорбления, спам и неуважительный контент — заявки проверяются модератором.",
+      "modal.rulesContactTitle": "Правила обращения в студию",
+      "modal.rulesContact1": "Опишите вопрос, баг или предложение чётко и укажите рабочий контакт для ответа.",
+      "modal.rulesContact2": "Уважительное общение обязательно: сообщения с оскорблениями, неуважением, флудом или спамом игнорируются.",
       "contact.writeBtn": "Написать нам",
       "modal.titleReview": "Оставить отзыв о проекте",
       "modal.titlePlaythrough": "Добавить прохождение (YouTube)",
@@ -181,6 +194,19 @@
       "community.pdNoReviews": "No reviews yet. Be the first to rate and review this project!",
       "community.showMore": "Show more",
       "community.remaining": "more",
+      "community.rulesBadge": "RULES",
+      "community.rulesShort": "Playthroughs are only accepted with a link to the project and X1miyaStudio credit in the YouTube description. Reviews & messages must stay respectful — no insults, toxicity, or spam.",
+      "modal.rulesReviewTitle": "Review Guidelines",
+      "modal.rulesReview1": "Keep reviews honest and constructive — helpful feedback improves future updates.",
+      "modal.rulesReview2": "No insults, disrespect toward creators or players, toxicity, spam, or self-promotion.",
+      "modal.rulesReview3": "All reviews are moderated before appearing on the site.",
+      "modal.rulesPtTitle": "Playthrough Submission Rules",
+      "modal.rulesPt1": "Your YouTube description must include a link to the map/project (or our website) and credit X1miyaStudio / @X1miyaStudio — videos without this will be declined.",
+      "modal.rulesPt2": "The video must be public and actually feature the selected project.",
+      "modal.rulesPt3": "Respectful content only — no spam or harassment. All submissions are reviewed by a moderator.",
+      "modal.rulesContactTitle": "Contact Guidelines",
+      "modal.rulesContact1": "Describe your bug report, question, or collab idea clearly and include a working contact handle.",
+      "modal.rulesContact2": "Stay respectful: messages containing insults, disrespect, flood, or spam will be ignored.",
       "contact.writeBtn": "Message Us",
       "modal.titleReview": "Write a Project Review",
       "modal.titlePlaythrough": "Submit YouTube Playthrough",
@@ -479,6 +505,8 @@
     pdAddRev: document.getElementById("pd-add-review"),
     commModal: document.getElementById("community-modal"),
     cmTitle: document.getElementById("cm-title"),
+    cmRulesTitle: document.getElementById("cm-rules-title"),
+    cmRulesList: document.getElementById("cm-rules-list"),
     cmClose: document.getElementById("cm-close"),
     cmCancel: document.getElementById("cm-cancel"),
     cmForm: document.getElementById("community-form"),
@@ -1559,6 +1587,12 @@
       els.cmModNote.textContent = dict["modal.modNote"];
       els.cmMessage.maxLength = 600;
       els.cmMessage.rows = 4;
+      if (els.cmRulesTitle) els.cmRulesTitle.textContent = dict["modal.rulesReviewTitle"];
+      if (els.cmRulesList) {
+        els.cmRulesList.innerHTML = [dict["modal.rulesReview1"], dict["modal.rulesReview2"], dict["modal.rulesReview3"]]
+          .map((t) => `<li>${esc(t)}</li>`)
+          .join("");
+      }
     } else if (mode === "playthrough") {
       els.cmTitle.textContent = dict["modal.titlePlaythrough"];
       els.cmAuthorLabel.textContent = dict["modal.channelLabel"];
@@ -1566,6 +1600,12 @@
       els.cmModNote.textContent = dict["modal.modNote"];
       els.cmMessage.maxLength = 250;
       els.cmMessage.rows = 2;
+      if (els.cmRulesTitle) els.cmRulesTitle.textContent = dict["modal.rulesPtTitle"];
+      if (els.cmRulesList) {
+        els.cmRulesList.innerHTML = [dict["modal.rulesPt1"], dict["modal.rulesPt2"], dict["modal.rulesPt3"]]
+          .map((t) => `<li>${esc(t)}</li>`)
+          .join("");
+      }
     } else {
       els.cmTitle.textContent = dict["modal.titleContact"];
       els.cmAuthorLabel.textContent = dict["modal.authorLabel"];
@@ -1573,6 +1613,12 @@
       els.cmModNote.textContent = dict["modal.contactNote"];
       els.cmMessage.maxLength = 1500;
       els.cmMessage.rows = 4;
+      if (els.cmRulesTitle) els.cmRulesTitle.textContent = dict["modal.rulesContactTitle"];
+      if (els.cmRulesList) {
+        els.cmRulesList.innerHTML = [dict["modal.rulesContact1"], dict["modal.rulesContact2"]]
+          .map((t) => `<li>${esc(t)}</li>`)
+          .join("");
+      }
     }
     updateCharCounter();
   }
