@@ -2790,6 +2790,122 @@ a {
   color: var(--text-soft);
 }
 
+.community-filter-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.video-official-pill {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(6, 14, 18, 0.88);
+  border: 1px solid rgba(255, 215, 0, 0.58);
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  backdrop-filter: blur(4px);
+}
+
+.roadmap-card--clickable {
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.roadmap-card--clickable:hover {
+  transform: translateY(-3px);
+  border-color: var(--rm-color, var(--emerald));
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+.roadmap-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.roadmap-details-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.roadmap-card--clickable:hover .roadmap-details-btn,
+.roadmap-details-btn:hover {
+  border-color: var(--rm-color, var(--emerald));
+  color: var(--rm-color, var(--emerald));
+  background: rgba(0, 255, 136, 0.08);
+}
+
+.vbadge--wip {
+  background: rgba(255, 215, 0, 0.14);
+  border: 1px solid rgba(255, 215, 0, 0.45);
+  color: var(--gold);
+}
+
+.pd-roadmap-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pd-roadmap-note {
+  margin: 2px 0 4px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+
+.pd-stage-emblem {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.06), rgba(4, 10, 14, 0.96) 72%);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 24px;
+  text-align: center;
+}
+
+.pd-stage-emblem img {
+  width: 86px;
+  height: 86px;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.pd-stage-emblem span {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--text);
+}
+
+.pd-stage-glyph {
+  font-size: 3rem;
+  color: var(--rm-color, var(--gold));
+}
+
 .pd-rev-item {
   padding: 12px 14px;
   border-radius: 10px;

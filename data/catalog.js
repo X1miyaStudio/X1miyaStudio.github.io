@@ -190,25 +190,96 @@ window.X1MIYA_CATALOG = {
       color: "#00FF88",
       cover: "assets/covers/twin-trials.jpg",
       trailer: "yQ7F1EfObjA",
+      players: { ru: "2 игрока (дуэль)", en: "2 Players (Duel)" },
+      requirements: { ru: "Ванилла Java 1.21.4 · без модов", en: "Vanilla Java 1.21.4 · no mods" },
       status: { ru: "Финальное тестирование", en: "Final playtesting" },
       desc: {
         ru: "Соревновательная дуэльная карта-испытание на двоих игроков. Геометрия уровней и механики готовы.",
         en: "Competitive 2-player duel trial map. Level geometry and core mechanics are complete."
+      },
+      longDesc: {
+        ru: "Twin Trials: Гонка Испытаний — напряжённая дуэльная карта для двоих игроков. Участники параллельно проходят серию динамичных испытаний на скорость, паркур, реакцию и смекалку — побеждает тот, кто первым дойдёт до финиша.\n\nВся геометрия локаций и датапак-логика уже завершены; сейчас команда проводит финальные парные плейтесты и балансировку этапов перед релизом.",
+        en: "Twin Trials: Trial Race is a head-to-head competitive duel map for 2 players. Both challengers race through parallel skill stages combining parkour, reaction, and puzzle trials — first to the finish wins.\n\nLevel geometry and core data pack systems are complete; final 2-player playtesting and pacing polish are underway before release."
+      },
+      highlights: {
+        ru: [
+          "Параллельные зеркальные трассы для честной дуэли 1 на 1",
+          "Собственный датапак на чистой ванилле Java 1.21.4 без модов",
+          "Таймеры забега, система этапов и визуальная обратная связь"
+        ],
+        en: [
+          "Parallel mirrored tracks designed for fair 1v1 races",
+          "Pure vanilla Java 1.21.4 data pack with zero mod requirements",
+          "Live race timers, stage checkpoints & crisp visual cues"
+        ]
       }
     },
     {
       id: "wip-flash-v2",
       slug: "flash",
       title: { ru: "Симулятор Флеша V2.0", en: "Flash Simulator V2.0" },
-      target: "Java 1.21+",
+      target: "Java 1.21.11",
       progress: 95,
       color: "#FFD700",
       icon: "assets/icons/flash.png",
       cover: "assets/covers/flash-sim.jpg",
+      players: { ru: "Соло / Гонка / Кооп", en: "Solo / Race / Co-op" },
+      requirements: { ru: "Ванилла Java 1.21.11 · без модов", en: "Vanilla Java 1.21.11 · no mods" },
       status: { ru: "Полировка и QA", en: "Polish & QA" },
       desc: {
-        ru: "Полный перезапуск с суперскоростью, прокачкой, уровнями и обновлённой графикой. Тизер уже готов.",
-        en: "Full reboot with super-speed abilities, upgrades, progression, and cinematic teaser."
+        ru: "Полный перезапуск с суперскоростью, прокачкой, уровнями и обновлённой графикой. Идут финальные тесты.",
+        en: "Full reboot with super-speed abilities, upgrades, progression, and modernized visuals. In final testing."
+      },
+      longDesc: {
+        ru: "Симулятор Флеша V2.0 — масштабный перезапуск классической карты серии «Симуляторы» для современного Minecraft Java 1.21.11. Игрок накапливает кинетическую энергию, прокачивает ступени суперскорости, открывает новые локации и проходит скоростные испытания.\n\nСобран тестовый билд и записан тизер — сейчас идёт финальная полировка баланса и QA-проверка перед публикацией.",
+        en: "Flash Simulator V2.0 is a complete modernization of X1miyaStudio's speed simulator for Java 1.21.11. Build kinetic energy, unlock higher velocity tiers, progress across rebuilt zones, and challenge high-speed tracks.\n\nTest builds are already being playtested; final balance polish and QA are wrapping up ahead of launch."
+      },
+      highlights: {
+        ru: [
+          "Полностью переписанная на датапаке механика суперскорости и прокачки",
+          "Поддержка одиночной игры, гонок и кооператива без модов",
+          "Обновлённая архитектура локаций и эффектов под Java 1.21.11"
+        ],
+        en: [
+          "Rebuilt pure data pack super-speed progression & upgrade loop",
+          "Supports Solo, Race, and Co-op play without any mods",
+          "Modernized tracks, visual effects & HUD for Java 1.21.11"
+        ]
+      }
+    },
+    {
+      id: "wip-guess-photo-v3",
+      slug: "guess-photo-v3",
+      title: { ru: "Угадай по фото · Ч.1 (V3.0)", en: "Guess by Photo · Pt.1 (V3.0)" },
+      target: "Java 1.21.11",
+      progress: 90,
+      color: "#F472B6",
+      icon: "assets/icons/guess-photo.png",
+      cover: "assets/covers/guess-photo-1.jpg",
+      players: { ru: "1+ игрок · сюжет и секреты", en: "1+ Player · story & secrets" },
+      requirements: { ru: "Без OptiFine · встроенный RP + озвучка", en: "No OptiFine · built-in RP & voice" },
+      status: { ru: "Финальная полировка (без OptiFine)", en: "Final polish (no OptiFine)" },
+      desc: {
+        ru: "Ремастер 30 уровней без OptiFine: новые лобби с 3D-декором, манекены авторов, 5 пасхалок с озвучкой, босс и 23 достижения.",
+        en: "30-level remaster without OptiFine: rebuilt 3D lobbies, native mannequins, 5 voiced Easter eggs, boss fight & 23 advancements."
+      },
+      longDesc: {
+        ru: "Готовится масштабный ремастер V3.0 викторины «Угадай Майнкрафтера по фото — Часть 1» для Java 1.21.11 (сейчас на сайте доступна классическая версия v2.0 для 1.20.4).\n\nВ V3.0 полностью убрана зависимость от OptiFine, расширен пул до 30 уровней, с нуля перестроены Стартовое и Финальное лобби с кастомным 3D-декором и нативными манекенами X1miya и GALaX007, а также добавлены 5 сюжетных пасхалок с озвучкой, многофазный боссфайт, телеметрия забега (/trigger stats) и 23 достижения.",
+        en: "A ground-up V3.0 remaster of Guess Minecrafter by Photo (Part 1) is nearing release for Java 1.21.11 (the classic 1.20.4 v2.0 edition remains available in the catalog).\n\nV3.0 drops OptiFine completely, expands to 30 levels, rebuilds Start & Final lobbies with custom 3D decor and native mannequins of X1miya & GALaX007, and adds 5 voiced narrative Easter eggs, a multi-phase boss fight, run stats (/trigger stats), and 23 advancements."
+      },
+      highlights: {
+        ru: [
+          "30 уровней и полная работа на Java 1.21.11 без OptiFine",
+          "Перестроенные с нуля Стартовое и Финальное лобби с 3D-терминалами и манекенами",
+          "5 секретных пасхалок с озвученной сюжеткой и многофазным боссом",
+          "Статистика забега (/trigger stats), рейтинг (/trigger rate) и 23 достижения"
+        ],
+        en: [
+          "30 levels running natively on Java 1.21.11 with zero OptiFine needed",
+          "Rebuilt Start & Final lobbies with 3D terminals & native mannequins",
+          "5 hidden Easter eggs unlocking a voiced storyline & multi-phase boss",
+          "Run telemetry (/trigger stats), rating system & 23 custom advancements"
+        ]
       }
     },
     {
@@ -219,10 +290,28 @@ window.X1MIYA_CATALOG = {
       progress: 85,
       color: "#C084FC",
       icon: "assets/icons/mandela.png",
+      players: { ru: "1+ игрок · 3 режима", en: "1+ Player · 3 modes" },
+      requirements: { ru: "Ванилла Java 1.21.11 · EN + RU", en: "Vanilla Java 1.21.11 · EN + RU" },
       status: { ru: "Активная разработка (EN+RU)", en: "Active dev (EN+RU)" },
       desc: {
         ru: "12 комнат аномалий, 3 режима, зрительная труба-сканер, озвучка и полная двуязычность без командных блоков.",
         en: "12 anomaly rooms, 3 game modes, spyglass scanner, voiceover, and full RU/EN data pack architecture."
+      },
+      longDesc: {
+        ru: "Эффект Манделы V2.0 — полная пересборка карты на внимательность и память по современным стандартам X1miyaStudio: вся логика переведена с командных блоков на чистый модульный датапак для Java 1.21.11.\n\nИгрока ждут 12 проработанных комнат с тонкими аномалиями, 3 режима сложности, фирменная механика зрительной трубы-сканера, обновлённый туториал, авторская озвучка и полноценная поддержка русского и английского языков.",
+        en: "Mandela Effect V2.0 completely rebuilds the memory & anomaly-hunting map to modern X1miyaStudio standards — migrating 100% of logic from command blocks into a clean modular Java 1.21.11 data pack.\n\nFeatures 12 handcrafted anomaly rooms, 3 game modes, a custom Spyglass scanner mechanic, revamped tutorial, voiceover, and native RU + EN localization."
+      },
+      highlights: {
+        ru: [
+          "12 детализированных комнат аномалий и 3 режима игры",
+          "Механика зрительной трубы-сканера и переработанный туториал",
+          "100% датапак без командных блоков, озвучка и полная локализация RU + EN"
+        ],
+        en: [
+          "12 detailed anomaly rooms & 3 distinct game modes",
+          "Custom Spyglass scanner mechanic & redesigned tutorial",
+          "100% data pack architecture (no command blocks), voiceover & RU + EN"
+        ]
       }
     },
     {
@@ -233,10 +322,28 @@ window.X1MIYA_CATALOG = {
       progress: 80,
       color: "#38BDF8",
       icon: "assets/icons/ctf.png",
+      players: { ru: "Командный PvP (2–16 игроков)", en: "Team PvP (2–16 Players)" },
+      requirements: { ru: "Ванилла Java 1.21.11 · self-reset", en: "Vanilla Java 1.21.11 · self-reset" },
       status: { ru: "v0.7.0 · Доводка к релизу", en: "v0.7.0 · Pre-release polish" },
       desc: {
         ru: "6 арен со спецсобытиями, 7 классов, 5 модификаторов матча, self-reset и интерактивное меню.",
         en: "6 arenas with dynamic events, 7 classes, 5 match modifiers, self-reset & interactive menu."
+      },
+      longDesc: {
+        ru: "Захват Флага (Capture The Flag) — динамичная командная PvP-карта для игры с друзьями и на серверах под Java 1.21.11. Включает 6 уникальных арен с динамическими спецсобытиями, 7 игровых классов с разной тактикой и 5 модификаторов матча.\n\nРеализована система автоматического полного сброса (self-reset) и кнопка «Играть снова», живые счётчики команд в лобби и кастомный ресурспак.",
+        en: "Capture The Flag is a fast-paced team PvP map for friends and servers on Java 1.21.11. Choose from 6 unique arenas with dynamic mid-match events, 7 tactical classes, and 5 match modifiers.\n\nBuilt with full automated self-reset, instant Play Again flow, live Team Room player counters, and a clean built-in resource pack."
+      },
+      highlights: {
+        ru: [
+          "6 разноплановых PvP-арен со спецсобытиями во время раунда",
+          "7 сбалансированных классов и 5 модификаторов матча",
+          "Автоматический сброс карты (self-reset), кнопка Play Again и live-счётчики команд"
+        ],
+        en: [
+          "6 handcrafted PvP arenas featuring dynamic mid-match events",
+          "7 tactical classes & 5 selectable match modifiers",
+          "Automated map self-reset, Play Again loop & live team counters"
+        ]
       }
     },
     {
@@ -247,10 +354,28 @@ window.X1MIYA_CATALOG = {
       progress: 80,
       color: "#4ADE80",
       cover: "assets/covers/lumberjack-v1.jpg",
+      players: { ru: "1+ игрок", en: "1+ Player" },
+      requirements: { ru: "Ванилла Java 1.21+ · без модов", en: "Vanilla Java 1.21+ · no mods" },
       status: { ru: "Перестройка и механики", en: "Rebuild & mechanics" },
       desc: {
         ru: "Обновлённая карта, экономика и прокачка топоров на современной версии Minecraft.",
         en: "Rebuilt map, expanded economy, and axe progression ported to modern Minecraft."
+      },
+      longDesc: {
+        ru: "Симулятор лесоруба V2.0 переносит один из самых популярных симуляторов студии на современную версию Minecraft Java 1.21+. Карта проходит глубокую перестройку локаций, обновление координат и расширение механик добычи и экономики.\n\nИгроков ждут обновлённые лесные зоны, переработанная линейка топоров вплоть до легендарных и чистая датапак-логика без лагов.",
+        en: "Lumberjack Simulator V2.0 brings one of X1miyaStudio's most popular simulator maps to modern Java 1.21+. The world is undergoing a major map rebuild alongside expanded woodcutting economy and axe upgrade tiers.\n\nExpect redesigned forest zones, smoother progression up to legendary axes, and lag-free data pack execution."
+      },
+      highlights: {
+        ru: [
+          "Перестроенная архитектура лесных зон под современный Minecraft 1.21+",
+          "Расширенная экономика, удача и линейка прокачки топоров",
+          "Обновлённый датапак без сторонних модов"
+        ],
+        en: [
+          "Rebuilt forest zones modernized for Java 1.21+",
+          "Expanded economy, fortune upgrades & full axe progression tree",
+          "Updated pure vanilla data pack with zero mods needed"
+        ]
       }
     },
     {
@@ -260,11 +385,29 @@ window.X1MIYA_CATALOG = {
       target: "Java 1.21.11",
       progress: 0,
       color: "#FB923C",
-      cover: "assets/covers/ant-v1.jpg",
+      cover: "assets/covers/ant-v2.jpg",
+      players: { ru: "1+ игрок", en: "1+ Player" },
+      requirements: { ru: "Ванилла Java 1.21.11 · без модов", en: "Vanilla Java 1.21.11 · no mods" },
       status: { ru: "В разработке", en: "In development" },
       desc: {
         ru: "Перезапуск почти с нуля под 1.21.11: 6 уникальных локаций, роли муравьёв, рейды и полноценная эволюция колонии.",
         en: "Ground-up reboot for 1.21.11: 6 unique locations, ant roles, raids, and full colony evolution."
+      },
+      longDesc: {
+        ru: "Симулятор муравья V2.0 создаётся практически с нуля под Minecraft Java 1.21.11, чтобы полностью уйти от сходства с «Симулятором шахтёра» и отказаться от необходимости установки Forge-модов.\n\nПо утверждённой концепции игрока ждут 6 уникальных локаций (Луг жизни, Корни Земли, Река света, Тёмный лес, Город людей, Вершина колонии), роли муравьёв, динамические рейды и полноценная эволюция муравейника.",
+        en: "Ant Simulator V2.0 is a ground-up reboot for Java 1.21.11 designed to stand completely apart from Miner Simulator while eliminating all Forge mod requirements.\n\nPlanned features include 6 distinct biomes (Meadow of Life, Earth Roots, River of Light, Dark Forest, Human City, Colony Summit), specialized ant roles, raids, and full colony evolution."
+      },
+      highlights: {
+        ru: [
+          "6 уникальных локаций: от Луга жизни и Корней Земли до Города людей и Вершины колонии",
+          "Система ролей муравьёв, защита колонии и рейды",
+          "Полный отказ от модов Forge — чистый датапак для Java 1.21.11"
+        ],
+        en: [
+          "6 unique locations from Meadow of Life to Human City & Colony Summit",
+          "Ant colony roles, raids & colony evolution progression",
+          "Pure Java 1.21.11 data pack — zero Forge mods required"
+        ]
       }
     }
   ],
@@ -431,12 +574,11 @@ window.X1MIYA_CATALOG = {
       id: "guess-photo-1",
       category: "maps",
       featured: true,
-      version: "v3.0",
-      gameVersion: "Java 1.21.11",
+      version: "v2.0",
+      gameVersion: "Java 1.20.4",
       languages: ["RU"],
-      players: { ru: "1+ игрок · сюжет и секреты", en: "1+ Player · story & secrets" },
-      requirements: { ru: "Без OptiFine · встроенный RP + голос", en: "No OptiFine · built-in RP & voice" },
-      githubRepo: "X1miya/Guess-Minecraft-By-Photo-Part-1",
+      players: { ru: "1 игрок · идеально для видео", en: "1 Player · great for videos" },
+      requirements: { ru: "Ванилла Java 1.20.4 · ресурспак встроен", en: "Vanilla Java 1.20.4 · built-in RP" },
       trailer: "wIWXpFbdgL0",
       cover: {
         ru: "assets/covers/guess-photo-1.jpg",
@@ -454,28 +596,27 @@ window.X1MIYA_CATALOG = {
         en: "Guess Minecrafter by Photo · Pt.1"
       },
       desc: {
-        ru: "Ремастер 30 уровней без OptiFine: новые лобби с 3D-декором, манекены авторов, 5 пасхалок, босс и 23 достижения.",
-        en: "30-level remaster without OptiFine: rebuilt lobbies with 3D decor, native mannequins, 5 Easter eggs, boss & 23 advancements."
+        ru: "Викторина по фото и аватаркам майнкрафт-ютуберов: 25 уровней и более 100 известных авторов.",
+        en: "Minecraft creator photo quiz featuring 25 handcrafted levels and over 100 recognizable YouTubers."
       },
       longDesc: {
-        ru: "Масштабный ремастер V3.0 викторины «Угадай Майнкрафтера по фото» на 30 уровней. Стартовое и финальное лобби перестроены с нуля с кастомным 3D-декором, интерактивными голограммами и нативными манекенами X1miya и GALaX007.\n\nПомимо основной викторины в карте спрятаны 5 сюжетных пасхалок с озвученным диалогом ИИ-спутника, секретное хранилище и динамичный многофазный боссфайт с 3rd-person катсценой, плюс трекинг статистики (/trigger stats) и 23 достижения.",
-        en: "Major V3.0 remaster of Guess Minecrafter by Photo featuring 30 levels, completely rebuilt Start & Final lobbies with custom 3D decor, interactive holograms, and native mannequins of X1miya & GALaX007.\n\nBeyond the quiz, 5 hidden narrative Easter eggs unlock a voiced companion storyline, a secret vault, and a multi-phase boss encounter with a 3rd-person cutscene, full stats (/trigger stats), and 23 advancements."
+        ru: "Популярная викторина «Угадай Майнкрафтера по фото — Часть 1» для Minecraft Java 1.20.4. Тебя ждут 25 разнообразных уровней и более 100 узнаваемых русскоязычных майнкрафт-ютуберов — проверь, насколько хорошо ты знаешь сообщество!\n\nКарта предназначена для одиночного прохождения и отлично подходит для записи видео. Сейчас студия также готовит масштабный ремастер V3.0 для Java 1.21.11 без OptiFine (подробности — в блоке «В разработке»).",
+        en: "Guess Minecrafter by Photo (Part 1) for Minecraft Java 1.20.4 challenges you across 25 themed levels featuring over 100 recognizable Russian Minecraft YouTubers.\n\nBuilt for singleplayer runs and YouTube challenges. A major V3.0 no-OptiFine remaster for Java 1.21.11 is currently in development (see Roadmap)."
       },
       highlights: {
         ru: [
-          "Перестроенные с нуля Стартовое и Финальное лобби с 3D-терминалами",
-          "5 секретных пасхалок с сюжетной линией, озвучкой и многофазным боссом",
-          "Статистика забега (/trigger stats), рейтинг (/trigger rate) и 23 достижения"
+          "25 проработанных уровней и более 100 популярных майнкрафт-ютуберов",
+          "Встроенный ресурспак с качественными портретами и оформлением",
+          "Крупный ремастер V3.0 (1.21.11, без OptiFine) уже на финальной полировке"
         ],
         en: [
-          "Rebuilt Start & Final lobbies with custom 3D interactive terminals",
-          "5 hidden Easter eggs with voiceover narrative & multi-phase boss",
-          "Run telemetry (/trigger stats), rating system & 23 advancements"
+          "25 handcrafted levels with over 100 recognizable Minecraft creators",
+          "Built-in resource pack with crisp creator portraits & room styling",
+          "Major V3.0 remaster (Java 1.21.11, no OptiFine) currently in final polish"
         ]
       },
       links: [
-        { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/maps/169045-ugaday-maynkraftera-po-foto-chast-1.html" },
-        { platform: "github", label: "GitHub", url: "https://github.com/X1miya/Guess-Minecraft-By-Photo-Part-1" }
+        { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/maps/169045-ugaday-maynkraftera-po-foto-chast-1.html" }
       ]
     },
     {
@@ -521,8 +662,8 @@ window.X1MIYA_CATALOG = {
       version: "v1.0",
       gameVersion: "Java 1.20.1",
       languages: ["RU"],
-      players: { ru: "1–2 игрока", en: "1–2 Players" },
-      requirements: { ru: "Ванилла Java 1.20.1", en: "Vanilla Java 1.20.1" },
+      players: { ru: "2+ игрока (мультиплеер)", en: "2+ Players (Multiplayer)" },
+      requirements: { ru: "Java 1.20.1 · ресурспак в архиве", en: "Java 1.20.1 · resource pack included" },
       cover: {
         ru: "assets/covers/salvation-point.jpg",
         en: "assets/covers/salvation-point.jpg"
@@ -538,12 +679,12 @@ window.X1MIYA_CATALOG = {
         en: "SalvationPoint"
       },
       desc: {
-        ru: "Сюжетная мистическая приключенческая карта с атмосферой исследования и загадками.",
-        en: "Story-driven mysterious adventure map focused on exploration and atmosphere."
+        ru: "Мультиплеерная мини-игра с двумя ролями: Охотник перехватывает путь, а Жертва пытается добраться до раздатчика.",
+        en: "Multiplayer cat-and-mouse mini-game with two roles: Hunter intercepts while Victim races to reach the dispenser."
       },
       longDesc: {
-        ru: "SalvationPoint — атмосферная приключенческая карта с акцентом на исследование мира, окружение и тайны заброшенной местности. Построена для спокойного и вдумчивого прохождения в одиночку или с другом.",
-        en: "SalvationPoint is an atmospheric exploration & mystery adventure map built around handcrafted terrain, environmental storytelling, and quiet discovery."
+        ru: "SalvationPoint — динамичная мультиплеерная мини-игра с двумя ролями: Охотник должен поймать Жертву и не подпустить её к раздатчику, а Жертва — прорваться к цели и не попасться.\n\nАвторы карты: VanOne, Хімія, lor_odik, sht_gerik. В архив входит собственный текстурпак для Java 1.20.1.",
+        en: "SalvationPoint is a tense multiplayer mini-game featuring two opposing roles: the Hunter must catch the Victim and guard the dispenser, while the Victim must outsmart the Hunter and reach the goal.\n\nCreated by VanOne, X1miya, lor_odik & sht_gerik for Java 1.20.1 with an included resource pack."
       },
       links: [
         { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/maps/172397-salvationpoint.html" }
@@ -665,7 +806,7 @@ window.X1MIYA_CATALOG = {
       gameVersion: "Java 1.16.5",
       languages: ["RU"],
       players: { ru: "1+ игрок", en: "1+ Player" },
-      requirements: { ru: "Ванилла Java 1.16.5", en: "Vanilla Java 1.16.5" },
+      requirements: { ru: "Java 1.16.5 Forge · моды в архиве", en: "Java 1.16.5 Forge · mods included" },
       cover: {
         ru: "assets/covers/ant-v1.jpg",
         en: "assets/covers/ant-v1.jpg"
@@ -680,12 +821,12 @@ window.X1MIYA_CATALOG = {
         en: "Ant Simulator"
       },
       desc: {
-        ru: "Симулятор жизни муравья с добычей ресурсов и развитием колонии.",
-        en: "Ant life simulator focused on resource gathering and colony growth."
+        ru: "Раскапывай муравейник в 5 локациях, закупай оружие и броню и защищай свою колонию от чужаков.",
+        en: "Dig out your anthill across 5 locations, buy gear and armor, and defend your colony from intruders."
       },
       longDesc: {
-        ru: "Оригинальный выпуск «Симулятора муравья» для 1.16.5 — добывай ресурсы, прокачивай характеристики и расширяй муравейник. Сейчас студия переносит игру на 1.21.11 с 6 биомами и эволюцией колонии.",
-        en: "Original 1.16.5 Ant Simulator release focused on foraging, upgrades, and colony growth. A major 1.21.11 V2.0 overhaul with 6 biomes is currently underway."
+        ru: "Оригинальный выпуск «Симулятора муравья» для Java 1.16.5 (Forge, моды входят в архив): стань настоящим муравьём, раскапывай муравейник через 5 разных локаций и в конце каждой зоны закупай оружие и броню для защиты колонии от чужаков.\n\nСейчас студия готовит перезапуск V2.0 с нуля под ванильный 1.21.11 без модов (см. «В разработке»).",
+        en: "Original Java 1.16.5 Ant Simulator release (Forge, mods bundled in archive): dig your anthill across 5 distinct locations and gear up with weapons & armor at the end of each zone to defend your colony from intruders.\n\nA ground-up vanilla 1.21.11 V2.0 reboot without mods is currently in development (see Roadmap)."
       },
       links: [
         { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/maps/166802-simulyator-muravya.html" }
@@ -1188,11 +1329,11 @@ window.X1MIYA_CATALOG = {
       id: "md2-realtime-clock",
       category: "md2",
       featured: true,
-      version: "v1.0.0",
+      version: "v1.0.1",
       gameVersion: "Dungeons II · UE 5.6",
       languages: ["EN"],
       players: { ru: "Клиентский HUD-мод", en: "Client HUD Mod" },
-      requirements: { ru: "Unreal Engine 5.6 · Blueprint Loader 2.0+", en: "UE 5.6 · Blueprint Loader 2.0+" },
+      requirements: { ru: "Unreal Engine 5.6 · Blueprint Loader 2.8+", en: "UE 5.6 · Blueprint Loader 2.8+" },
       githubRepo: "X1miyaStudio/Realtime-Clock-MD2",
       cover: {
         ru: "assets/covers/md2-clock.jpg",
@@ -1231,11 +1372,11 @@ window.X1MIYA_CATALOG = {
       id: "md2-sprint-momentum",
       category: "md2",
       featured: true,
-      version: "v1.0.0",
+      version: "v1.0.1",
       gameVersion: "Dungeons II · UE 5.6",
       languages: ["EN"],
       players: { ru: "Геймплейный мод", en: "Gameplay Mod" },
-      requirements: { ru: "Unreal Engine 5.6 · Blueprint Loader 2.0+", en: "UE 5.6 · Blueprint Loader 2.0+" },
+      requirements: { ru: "Unreal Engine 5.6 · Blueprint Loader 2.8+", en: "UE 5.6 · Blueprint Loader 2.8+" },
       githubRepo: "X1miyaStudio/Sprint-Momentum-MD2",
       cover: {
         ru: "assets/covers/md2-sprint.jpg",

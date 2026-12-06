@@ -37,6 +37,12 @@
       "roadmap.progress": "Готовность",
       "roadmap.watchTrailer": "▶ Смотреть трейлер",
       "roadmap.tasks": "задач",
+      "roadmap.details": "Подробнее →",
+      "roadmap.inDevBadge": "В РАЗРАБОТКЕ",
+      "roadmap.devlogBtn": "Дневники разработки в Telegram ↗",
+      "roadmap.discordBtn": "Обсудить в Discord ↗",
+      "roadmap.notReleasedNote": "Проект находится в разработке и ещё не опубликован. Следи за обновлениями и тестами в нашем Telegram!",
+      "roadmap.specStatus": "Статус",
       "community.kicker": "СООБЩЕСТВО · ПРОХОЖДЕНИЯ И ОТЗЫВЫ",
       "community.title": "Прохождения и отзывы",
       "community.btnPlaythrough": "Добавить прохождение",
@@ -58,6 +64,13 @@
       "community.pdNoReviews": "Пока нет отзывов. Поделись впечатлениями и поставь оценку первым!",
       "community.showMore": "Показать ещё",
       "community.remaining": "осталось",
+      "community.sortFeatured": "✦ Подборка (разные карты)",
+      "community.sortNewest": "↓ Сначала новые",
+      "community.sortOldest": "↑ Сначала старые",
+      "community.sortOfficial": "★ Видео автора и студии",
+      "community.sortChannel": "А–Я По каналу",
+      "community.sortRating": "★ Высокая оценка",
+      "community.authorBadge": "АВТОР",
       "community.rulesBadge": "ПРАВИЛА",
       "community.rulesShort": "Прохождения принимаются только со ссылкой на проект и упоминанием X1miyaStudio в описании видео. В отзывах и обращениях — уважительное общение без оскорблений, токсичности и спама.",
       "modal.rulesReviewTitle": "Правила публикации отзывов",
@@ -173,6 +186,12 @@
       "roadmap.progress": "Progress",
       "roadmap.watchTrailer": "▶ Watch Trailer",
       "roadmap.tasks": "tasks",
+      "roadmap.details": "Details →",
+      "roadmap.inDevBadge": "IN DEVELOPMENT",
+      "roadmap.devlogBtn": "Follow Devlogs on Telegram ↗",
+      "roadmap.discordBtn": "Join Discord ↗",
+      "roadmap.notReleasedNote": "This project is currently in development and not yet released. Follow progress and playtests on Telegram!",
+      "roadmap.specStatus": "Status",
       "community.kicker": "COMMUNITY · PLAYTHROUGHS & REVIEWS",
       "community.title": "Playthroughs & Reviews",
       "community.btnPlaythrough": "Submit Playthrough",
@@ -194,6 +213,13 @@
       "community.pdNoReviews": "No reviews yet. Be the first to rate and review this project!",
       "community.showMore": "Show more",
       "community.remaining": "more",
+      "community.sortFeatured": "✦ Featured (diverse)",
+      "community.sortNewest": "↓ Newest first",
+      "community.sortOldest": "↑ Oldest first",
+      "community.sortOfficial": "★ Author & Studio videos",
+      "community.sortChannel": "A–Z By channel",
+      "community.sortRating": "★ Highest rated",
+      "community.authorBadge": "AUTHOR",
       "community.rulesBadge": "RULES",
       "community.rulesShort": "Playthroughs are only accepted with a link to the project and X1miyaStudio credit in the YouTube description. Reviews & messages must stay respectful — no insults, toxicity, or spam.",
       "modal.rulesReviewTitle": "Review Guidelines",
@@ -421,11 +447,13 @@
     featuredOnly: false,
     spotIndex: 0,
     activeProjectId: detectInitialProject(),
+    activeRoadmapId: null,
     liveCache: buildInitialLiveCache(),
     roadmapLive: null,
     community: { reviews: [], playthroughs: [] },
     commTab: "playthroughs",
     commProjectFilter: "all",
+    commSort: "featured",
     commVisibleCount: 9,
     pdPtVisibleCount: 6,
     modalMode: "review",
@@ -494,9 +522,12 @@
     lightboxClose: document.getElementById("lightbox-close"),
     commContent: document.getElementById("community-content"),
     commFilter: document.getElementById("comm-project-filter"),
+    commSort: document.getElementById("comm-sort"),
     commCountPt: document.getElementById("comm-count-playthroughs"),
     commCountRev: document.getElementById("comm-count-reviews"),
     commTabs: document.querySelectorAll("[data-comm-tab]"),
+    pdCommGrid: document.getElementById("pd-community-grid"),
+    pdMirrors: document.querySelector(".pd-mirrors"),
     pdPtTitle: document.getElementById("pd-playthroughs-title"),
     pdPtList: document.getElementById("pd-playthroughs-list"),
     pdAddPt: document.getElementById("pd-add-playthrough"),
@@ -815,8 +846,13 @@
     const p = catalog.projects.find((item) => item.id === pid);
     if (!p) return;
     state.activeProjectId = pid;
+    state.activeRoadmapId = null;
     state.pdPtVisibleCount = 6;
     if (pushUrl) syncUrlProject(pid);
+    els.pdMirrors?.classList.remove("hidden");
+    els.pdInstallBox?.classList.remove("hidden");
+    els.pdCommGrid?.classList.remove("hidden");
+    els.pdShare?.classList.remove("hidden");
     renderProjectOverlay(p);
     els.overlay.classList.remove("hidden");
     document.body.style.overflow = "hidden";
@@ -830,8 +866,131 @@
     }
   }
 
+  function openRoadmapItem(rid) {
+    const r = (catalog.roadmap || []).find((item) => item.id === rid);
+    if (!r) return;
+    state.activeProjectId = null;
+    state.activeRoadmapId = rid;
+    renderRoadmapOverlay(r);
+    els.overlay.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  }
+
+  function renderRoadmapOverlay(r) {
+    const dict = I18N[state.lang];
+    const liveItem = state.roadmapLive?.items?.[r.id] || null;
+    const progress = liveItem && typeof liveItem.progress === "number" ? liveItem.progress : r.progress;
+    const statusText = (liveItem?.status && liveItem.status[state.lang]) || r.status[state.lang];
+
+    if (r.cover) {
+      els.pdStage.innerHTML = `<img src="${esc(r.cover)}" alt="${esc(r.title[state.lang])}" class="pd-stage-cover" />`;
+      els.pdStage.onclick = () => openLightbox(r.cover, r.title[state.lang]);
+    } else if (r.icon) {
+      els.pdStage.innerHTML = `
+        <div class="pd-stage-emblem" style="--rm-color:${esc(r.color)}">
+          <img src="${esc(r.icon)}" alt="${esc(r.title[state.lang])}" />
+          <span>${esc(r.title[state.lang])}</span>
+        </div>
+      `;
+      els.pdStage.onclick = null;
+    } else {
+      els.pdStage.innerHTML = `
+        <div class="pd-stage-emblem" style="--rm-color:${esc(r.color)}">
+          <div class="pd-stage-glyph">⚡</div>
+          <span>${esc(r.title[state.lang])}</span>
+        </div>
+      `;
+      els.pdStage.onclick = null;
+    }
+    els.pdThumbs.innerHTML = "";
+
+    els.pdBadges.innerHTML = `
+      <span class="vbadge vbadge--wip">⚡ ${esc(dict["roadmap.inDevBadge"])}</span>
+      <span class="pill pill--game">${esc(r.target)}</span>
+      <span class="pill">${esc(progress)}%</span>
+    `;
+    els.pdTitle.textContent = r.title[state.lang];
+    els.pdDesc.textContent = r.desc[state.lang];
+
+    const msHtml =
+      liveItem && liveItem.tasksTotal > 0
+        ? `<a class="roadmap-ms-chip" href="${esc(liveItem.milestoneUrl || "#roadmap")}" target="_blank" rel="noopener noreferrer">⚡ GitHub: ${liveItem.tasksDone}/${liveItem.tasksTotal} ${esc(dict["roadmap.tasks"])} ↗</a>`
+        : "";
+
+    els.pdDownloadDeck.innerHTML = `
+      <div class="pd-roadmap-deck" style="--rm-color:${esc(r.color)}">
+        <div class="roadmap-progress-top">
+          <span>${esc(dict["roadmap.progress"])} · ${esc(statusText)}</span>
+          <strong>${esc(progress)}%</strong>
+        </div>
+        <div class="roadmap-bar">
+          <div class="roadmap-bar-fill" style="width:${esc(Math.max(0, Math.min(100, progress)))}%"></div>
+        </div>
+        ${msHtml}
+        <p class="pd-roadmap-note">${esc(dict["roadmap.notReleasedNote"])}</p>
+        <div class="pd-dl-row">
+          <a class="pd-dl-primary pd-dl-primary--mcinside" href="https://t.me/X1miyaStudio" target="_blank" rel="noopener noreferrer">
+            <span class="pd-dl-primary__main">${esc(dict["roadmap.devlogBtn"])}</span>
+            <span class="pd-dl-primary__sub">@X1miyaStudio · Telegram</span>
+          </a>
+          <a class="pd-dl-direct" href="https://discord.gg/pwk6X8ecNJ" target="_blank" rel="noopener noreferrer">
+            <span class="pd-dl-direct__main">${esc(dict["roadmap.discordBtn"])}</span>
+            <span class="pd-dl-direct__sub">X1miyaStudio Server</span>
+          </a>
+        </div>
+      </div>
+    `;
+
+    els.pdStatsStrip.classList.add("hidden");
+    els.pdMirrors?.classList.add("hidden");
+    els.pdShare?.classList.add("hidden");
+    els.pdChangelogSection.classList.add("hidden");
+    els.pdRefresh.classList.add("hidden");
+    els.pdCommGrid?.classList.add("hidden");
+
+    const longText = r.longDesc?.[state.lang] || r.desc[state.lang];
+    els.pdLongDesc.innerHTML = longText
+      .split(/\n\n+/)
+      .map((para) => `<p>${esc(para)}</p>`)
+      .join("");
+
+    const hl = r.highlights?.[state.lang] || [];
+    els.pdHighlights.innerHTML = hl.map((item) => `<li>${esc(item)}</li>`).join("");
+    els.pdHighlights.classList.toggle("hidden", hl.length === 0);
+
+    if (r.trailer) {
+      els.pdTrailerPanel.classList.remove("hidden");
+      const thumbUrl = `https://i.ytimg.com/vi/${esc(r.trailer)}/maxresdefault.jpg`;
+      els.pdTrailerBox.innerHTML = `
+        <button type="button" class="pd-trailer-poster" id="pd-play-trailer" aria-label="Play trailer">
+          <img src="${esc(thumbUrl)}" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${esc(r.trailer)}/hqdefault.jpg'" alt="${esc(r.title[state.lang])} Trailer" loading="lazy" />
+          <span class="video-play-btn">▶</span>
+        </button>
+      `;
+      document.getElementById("pd-play-trailer")?.addEventListener("click", () => {
+        if (IS_FILE_PROTOCOL) {
+          window.open(`https://www.youtube.com/watch?v=${encodeURIComponent(r.trailer)}`, "_blank", "noopener,noreferrer");
+        } else {
+          els.pdTrailerBox.innerHTML = makeYtIframe(r.trailer);
+        }
+      });
+    } else {
+      els.pdTrailerPanel.classList.add("hidden");
+      els.pdTrailerBox.innerHTML = "";
+    }
+
+    els.pdSpecsList.innerHTML = `
+      <div class="pd-spec-item"><span class="pd-spec-k">${esc(dict["detail.specVersion"])}</span><span class="pd-spec-v">${esc(r.target)}</span></div>
+      <div class="pd-spec-item"><span class="pd-spec-k">${esc(dict["roadmap.specStatus"])}</span><span class="pd-spec-v">${esc(statusText)} (${esc(progress)}%)</span></div>
+      <div class="pd-spec-item"><span class="pd-spec-k">${esc(dict["detail.specPlayers"])}</span><span class="pd-spec-v">${esc(r.players?.[state.lang] || "1+ Player")}</span></div>
+      <div class="pd-spec-item"><span class="pd-spec-k">${esc(dict["detail.specReq"])}</span><span class="pd-spec-v">${esc(r.requirements?.[state.lang] || "Vanilla")}</span></div>
+    `;
+    els.pdInstallBox?.classList.add("hidden");
+  }
+
   function closeProject() {
     state.activeProjectId = null;
+    state.activeRoadmapId = null;
     els.pdTrailerBox.innerHTML = "";
     els.overlay.classList.add("hidden");
     document.body.style.overflow = "";
@@ -1375,7 +1534,7 @@
             : "";
 
         return `
-          <article class="roadmap-card" style="--rm-color: ${esc(r.color)}">
+          <article class="roadmap-card roadmap-card--clickable" style="--rm-color: ${esc(r.color)}" data-open-roadmap="${esc(r.id)}">
             ${coverHtml}
             <div class="roadmap-head">
               ${iconHtml}
@@ -1389,7 +1548,10 @@
               </div>
             </div>
             <p class="roadmap-desc">${esc(r.desc[state.lang])}</p>
-            ${trailerBtn}
+            <div class="roadmap-card-actions">
+              ${trailerBtn}
+              <button type="button" class="roadmap-details-btn" data-open-roadmap="${esc(r.id)}">${esc(dict["roadmap.details"])}</button>
+            </div>
             ${msHtml}
             <div class="roadmap-progress-wrap">
               <div class="roadmap-progress-top">
@@ -1406,8 +1568,17 @@
       .join("");
 
     els.roadmapGrid.querySelectorAll("[data-vid]").forEach((btn) => {
-      btn.addEventListener("click", () => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
         openVideoModal(btn.getAttribute("data-vid"), btn.getAttribute("data-vtitle"));
+      });
+    });
+
+    els.roadmapGrid.querySelectorAll("[data-open-roadmap]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        if (e.target.closest("a") || e.target.closest("[data-vid]")) return;
+        e.stopPropagation();
+        openRoadmapItem(el.getAttribute("data-open-roadmap"));
       });
     });
   }
@@ -1437,12 +1608,81 @@
     }
   }
 
+  function populateSortSelect() {
+    if (!els.commSort) return;
+    const dict = I18N[state.lang];
+    const opts =
+      state.commTab === "playthroughs"
+        ? [
+            { val: "featured", label: dict["community.sortFeatured"] },
+            { val: "newest", label: dict["community.sortNewest"] },
+            { val: "oldest", label: dict["community.sortOldest"] },
+            { val: "official", label: dict["community.sortOfficial"] },
+            { val: "channel", label: dict["community.sortChannel"] }
+          ]
+        : [
+            { val: "newest", label: dict["community.sortNewest"] },
+            { val: "oldest", label: dict["community.sortOldest"] },
+            { val: "rating_desc", label: dict["community.sortRating"] }
+          ];
+    if (!opts.some((o) => o.val === state.commSort)) {
+      state.commSort = opts[0].val;
+    }
+    els.commSort.innerHTML = opts.map((o) => `<option value="${esc(o.val)}">${esc(o.label)}</option>`).join("");
+    els.commSort.value = state.commSort;
+  }
+
+  function sortPlaythroughItems(list) {
+    const arr = [...list];
+    const dateKey = (x) => (x.createdAt ? String(x.createdAt).slice(0, 10) : "");
+    if (state.commSort === "newest") {
+      arr.sort((a, b) => {
+        const da = dateKey(a);
+        const db = dateKey(b);
+        if (da && !db) return -1;
+        if (!da && db) return 1;
+        if (da !== db) return db.localeCompare(da);
+        return (a.channel || "").localeCompare(b.channel || "");
+      });
+    } else if (state.commSort === "oldest") {
+      arr.sort((a, b) => {
+        const da = dateKey(a);
+        const db = dateKey(b);
+        if (da && !db) return -1;
+        if (!da && db) return 1;
+        if (da !== db) return da.localeCompare(db);
+        return (a.channel || "").localeCompare(b.channel || "");
+      });
+    } else if (state.commSort === "official") {
+      return arr
+        .filter((x) => x.official)
+        .sort((a, b) => dateKey(b).localeCompare(dateKey(a)));
+    } else if (state.commSort === "channel") {
+      arr.sort((a, b) => (a.channel || "").localeCompare(b.channel || "", "ru"));
+    }
+    return arr;
+  }
+
+  function sortReviewItems(list) {
+    const arr = [...list];
+    const dateKey = (x) => (x.createdAt ? String(x.createdAt).slice(0, 10) : "");
+    if (state.commSort === "oldest") {
+      arr.sort((a, b) => dateKey(a).localeCompare(dateKey(b)));
+    } else if (state.commSort === "rating_desc") {
+      arr.sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0) || dateKey(b).localeCompare(dateKey(a)));
+    } else {
+      arr.sort((a, b) => dateKey(b).localeCompare(dateKey(a)));
+    }
+    return arr;
+  }
+
   function renderCommunity() {
     if (!els.commContent) return;
     const dict = I18N[state.lang];
     const allPt = state.community?.playthroughs || [];
     const allRev = state.community?.reviews || [];
     const pid = state.commProjectFilter;
+    populateSortSelect();
 
     if (els.commCountPt) els.commCountPt.textContent = String(allPt.length);
     if (els.commCountRev) els.commCountRev.textContent = String(allRev.length);
@@ -1453,7 +1693,8 @@
     });
 
     if (state.commTab === "playthroughs") {
-      const items = pid === "all" ? allPt : allPt.filter((v) => v.projectId === pid);
+      const filtered = pid === "all" ? allPt : allPt.filter((v) => v.projectId === pid);
+      const items = sortPlaythroughItems(filtered);
       if (!items.length) {
         els.commContent.innerHTML = `
           <div class="comm-empty-card">
@@ -1480,6 +1721,7 @@
                 <div class="video-thumb">
                   <img src="https://i.ytimg.com/vi/${esc(v.videoId)}/hqdefault.jpg" alt="${esc(v.title || "Playthrough")}" loading="lazy" />
                   <span class="video-play-btn">▶</span>
+                  ${v.official ? `<span class="video-official-pill">★ ${esc(dict["community.authorBadge"])}</span>` : ""}
                   ${v.createdAt ? `<span class="video-date">${esc(String(v.createdAt).slice(0, 10))}</span>` : ""}
                 </div>
                 <div class="video-info">
@@ -1508,7 +1750,8 @@
         });
       }
     } else {
-      const items = pid === "all" ? allRev : allRev.filter((r) => r.projectId === pid);
+      const filtered = pid === "all" ? allRev : allRev.filter((r) => r.projectId === pid);
+      const items = sortReviewItems(filtered);
       if (!items.length) {
         els.commContent.innerHTML = `
           <div class="comm-empty-card">
@@ -1829,6 +2072,9 @@
     if (state.activeProjectId) {
       const p = catalog.projects.find((item) => item.id === state.activeProjectId);
       if (p) renderProjectOverlay(p);
+    } else if (state.activeRoadmapId) {
+      const r = (catalog.roadmap || []).find((item) => item.id === state.activeRoadmapId);
+      if (r) renderRoadmapOverlay(r);
     }
     if (els.commModal && !els.commModal.classList.contains("hidden")) {
       updateModalModeUI();
@@ -2031,6 +2277,12 @@
     renderCommunity();
   });
 
+  els.commSort?.addEventListener("change", (e) => {
+    state.commSort = e.target.value;
+    state.commVisibleCount = 9;
+    renderCommunity();
+  });
+
   els.pdAddPt?.addEventListener("click", () => openCommunityModal("playthrough", state.activeProjectId));
   els.pdAddRev?.addEventListener("click", () => openCommunityModal("review", state.activeProjectId));
 
@@ -2069,7 +2321,7 @@
       if (!els.lightbox.classList.contains("hidden")) closeLightbox();
       else if (!els.videoModal.classList.contains("hidden")) closeVideoModal();
       else if (els.commModal && !els.commModal.classList.contains("hidden")) closeCommunityModal();
-      else if (state.activeProjectId) closeProject();
+      else if (state.activeProjectId || state.activeRoadmapId) closeProject();
     }
   });
 

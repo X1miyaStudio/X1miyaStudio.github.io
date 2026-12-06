@@ -30,6 +30,20 @@
       "milestoneUrl": null,
       "updatedAt": "2026-12-06T19:30:00Z"
     },
+    "wip-guess-photo-v3": {
+      "slug": "guess-photo-v3",
+      "progress": 90,
+      "status": {
+        "ru": "Финальная полировка (без OptiFine)",
+        "en": "Final polish (no OptiFine)"
+      },
+      "mode": "auto",
+      "source": "catalog",
+      "tasksDone": null,
+      "tasksTotal": null,
+      "milestoneUrl": null,
+      "updatedAt": "2026-12-06T21:15:00Z"
+    },
     "wip-mandela-v2": {
       "slug": "mandela",
       "progress": 85,
