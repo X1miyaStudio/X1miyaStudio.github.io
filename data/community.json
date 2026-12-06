@@ -1,6 +1,15 @@
 {
-  "updatedAt": "2026-12-06T19:59:44Z",
-  "reviews": [],
+  "updatedAt": "2026-12-06T20:14:28Z",
+  "reviews": [
+    {
+      "id": "rev_mxca4vze",
+      "projectId": "mandela-effect",
+      "rating": 5,
+      "author": "@X1miya",
+      "text": "Мне нравится потенциал этой карты",
+      "createdAt": "2026-12-06"
+    }
+  ],
   "playthroughs": [
     {
       "id": "pt_mxc9m17e",
