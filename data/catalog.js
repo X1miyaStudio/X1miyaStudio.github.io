@@ -8,8 +8,8 @@ window.X1MIYA_CATALOG = {
     founded: "2023-03-23",
     updated: "2026-12-06",
     siteUrl: "https://x1miyastudio.github.io",
-    // Set this to your deployed Cloudflare Worker URL (e.g. "https://x1miya-site-api.<subdomain>.workers.dev")
-    apiBaseUrl: "",
+    // Cloudflare Worker endpoint for reviews, playthroughs, contact form & Telegram moderation
+    apiBaseUrl: "https://x1miya-site-api.x1miyastudio.workers.dev",
     stats: {
       downloads: "135K+",
       projects: "24",
