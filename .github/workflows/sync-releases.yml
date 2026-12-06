@@ -1,8 +1,12 @@
-name: Sync Live Releases
+name: Sync Live Releases & Roadmap
 
 on:
   schedule:
     - cron: "0 */6 * * *"
+  issues:
+    types: [opened, closed, reopened, milestoned, demilestoned]
+  milestone:
+    types: [created, closed, opened, edited, deleted]
   workflow_dispatch:
 
 permissions:
@@ -20,19 +24,19 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Sync GitHub & Modrinth releases
+      - name: Sync GitHub, Modrinth, YouTube & Roadmap Milestones
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/sync_releases.py
 
-      - name: Commit updated live-releases.js if changed
+      - name: Commit updated live data if changed
         run: |
           git config user.name "X1miyaStudio Bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/live-releases.js sitemap.xml
+          git add data/live-releases.js data/roadmap-live.json sitemap.xml
           if ! git diff --cached --quiet; then
-            git commit -m "chore: sync live releases from GitHub & Modrinth"
+            git commit -m "chore: sync live releases and roadmap progress"
             git push
           else
-            echo "No release changes detected."
+            echo "No release or roadmap changes detected."
           fi

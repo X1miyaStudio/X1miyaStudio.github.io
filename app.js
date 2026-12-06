@@ -8,6 +8,7 @@
       "nav.projects": "Проекты",
       "nav.videos": "Трейлеры",
       "nav.roadmap": "В разработке",
+      "nav.community": "Сообщество",
       "nav.divisions": "Студия",
       "nav.platforms": "Площадки",
       "nav.socials": "Соцсети",
@@ -35,6 +36,60 @@
       "roadmap.follow": "Дневники разработки в Telegram ↗",
       "roadmap.progress": "Готовность",
       "roadmap.watchTrailer": "▶ Смотреть трейлер",
+      "roadmap.tasks": "задач",
+      "community.kicker": "СООБЩЕСТВО · ПРОХОЖДЕНИЯ И ОТЗЫВЫ",
+      "community.title": "Прохождения и отзывы",
+      "community.btnPlaythrough": "Добавить прохождение",
+      "community.btnReview": "Написать отзыв",
+      "community.tabPlaythroughs": "🎬 Прохождения ютуберов",
+      "community.tabReviews": "★ Отзывы игроков",
+      "community.allProjects": "Все проекты",
+      "community.emptyPtTitle": "Снял прохождение нашей карты на YouTube?",
+      "community.emptyPtDesc": "Пришли ссылку на видео — после быстрой модерации оно появится здесь и прямо в карточке карты с указанием твоего канала!",
+      "community.emptyRevTitle": "Играл на наших картах или с датапаками?",
+      "community.emptyRevDesc": "Оставь первый честный отзыв и оценку — после модерации он появится в каталоге и поможет другим игрокам.",
+      "community.pdPlaythroughsKicker": "ПРОХОЖДЕНИЯ ЮТУБЕРОВ",
+      "community.pdPlaythroughsTitle": "Прохождения",
+      "community.pdAddVideo": "+ Добавить видео",
+      "community.pdNoVideos": "Пока нет добавленных прохождений. Снял видео по этому проекту? Пришли ссылку — добавим после модерации!",
+      "community.pdReviewsKicker": "ОТЗЫВЫ ИГРОКОВ",
+      "community.pdReviewsTitle": "Отзывы",
+      "community.pdAddReview": "+ Оставить отзыв",
+      "community.pdNoReviews": "Пока нет отзывов. Поделись впечатлениями и поставь оценку первым!",
+      "contact.writeBtn": "Написать нам",
+      "modal.titleReview": "Оставить отзыв о проекте",
+      "modal.titlePlaythrough": "Добавить прохождение (YouTube)",
+      "modal.titleContact": "Написать в X1miyaStudio",
+      "modal.tabReview": "★ Отзыв",
+      "modal.tabPlaythrough": "🎬 Прохождение",
+      "modal.tabContact": "✉ Написать нам",
+      "modal.projectLabel": "Проект",
+      "modal.ratingLabel": "Оценка",
+      "modal.topicLabel": "Тема обращения",
+      "modal.topicBug": "🐛 Баг-репорт / Проблема",
+      "modal.topicCollab": "🤝 Сотрудничество / YouTube",
+      "modal.topicJoin": "⚡ Вступить в студию",
+      "modal.topicOther": "💬 Предложение / Вопрос",
+      "modal.ytLabel": "Ссылка на YouTube-видео",
+      "modal.authorLabel": "Ваш ник",
+      "modal.channelLabel": "Название канала (необязательно — подтянется само)",
+      "modal.contactLabel": "Контакт для ответа (Telegram / Discord / Email)",
+      "modal.reviewLabel": "Ваш отзыв",
+      "modal.ptNoteLabel": "Короткий комментарий (необязательно)",
+      "modal.messageLabel": "Сообщение",
+      "modal.modNote": "Публикуется после быстрой проверки модератором.",
+      "modal.contactNote": "Сообщение придёт напрямую команде студии в Telegram.",
+      "modal.cancel": "Отмена",
+      "modal.submit": "Отправить",
+      "modal.sending": "Отправляем...",
+      "modal.errAuthor": "Укажите ваш ник (минимум 2 символа).",
+      "modal.errReview": "Напишите отзыв (минимум 10 символов).",
+      "modal.errYt": "Вставьте корректную ссылку на YouTube-видео (youtube.com или youtu.be).",
+      "modal.errContact": "Укажите контакт для ответа и текст сообщения (от 10 символов).",
+      "modal.errNoApi": "Сервер приёма заявок (Cloudflare Worker) ещё не подключён в catalog.js → apiBaseUrl. Пока можно написать напрямую в Telegram (@X1miyaStudio) или на x1miyastudio@gmail.com.",
+      "modal.okModeration": "Заявка отправлена на модерацию! После одобрения она автоматически появится на сайте.",
+      "modal.okContact": "Сообщение отправлено команде X1miyaStudio! Мы ответим по указанному контакту.",
+      "modal.errNetwork": "Не удалось отправить заявку. Проверь соединение и попробуй ещё раз.",
       "divisions.kicker": "ПРОИЗВОДСТВЕННАЯ СИСТЕМА",
       "divisions.title": "Как устроена X1miyaStudio",
       "platforms.kicker": "ОФИЦИАЛЬНЫЕ ПЛОЩАДКИ",
@@ -74,6 +129,7 @@
       "nav.projects": "Projects",
       "nav.videos": "Trailers",
       "nav.roadmap": "In Dev",
+      "nav.community": "Community",
       "nav.divisions": "Studio",
       "nav.platforms": "Platforms",
       "nav.socials": "Socials",
@@ -101,6 +157,60 @@
       "roadmap.follow": "Devlogs on Telegram ↗",
       "roadmap.progress": "Progress",
       "roadmap.watchTrailer": "▶ Watch Trailer",
+      "roadmap.tasks": "tasks",
+      "community.kicker": "COMMUNITY · PLAYTHROUGHS & REVIEWS",
+      "community.title": "Playthroughs & Reviews",
+      "community.btnPlaythrough": "Submit Playthrough",
+      "community.btnReview": "Write a Review",
+      "community.tabPlaythroughs": "🎬 YouTuber Playthroughs",
+      "community.tabReviews": "★ Player Reviews",
+      "community.allProjects": "All projects",
+      "community.emptyPtTitle": "Recorded a playthrough of our map on YouTube?",
+      "community.emptyPtDesc": "Submit your video link — after quick moderation it will appear right here and on the project's page with full channel credit!",
+      "community.emptyRevTitle": "Played our maps or data packs?",
+      "community.emptyRevDesc": "Be the first to leave a rating and review — once approved by a moderator it goes live in the catalog.",
+      "community.pdPlaythroughsKicker": "YOUTUBER PLAYTHROUGHS",
+      "community.pdPlaythroughsTitle": "Playthroughs",
+      "community.pdAddVideo": "+ Submit Video",
+      "community.pdNoVideos": "No playthroughs listed yet. Recorded a video on this project? Submit your link for moderation!",
+      "community.pdReviewsKicker": "PLAYER REVIEWS",
+      "community.pdReviewsTitle": "Reviews",
+      "community.pdAddReview": "+ Write Review",
+      "community.pdNoReviews": "No reviews yet. Be the first to rate and review this project!",
+      "contact.writeBtn": "Message Us",
+      "modal.titleReview": "Write a Project Review",
+      "modal.titlePlaythrough": "Submit YouTube Playthrough",
+      "modal.titleContact": "Contact X1miyaStudio",
+      "modal.tabReview": "★ Review",
+      "modal.tabPlaythrough": "🎬 Playthrough",
+      "modal.tabContact": "✉ Contact Us",
+      "modal.projectLabel": "Project",
+      "modal.ratingLabel": "Rating",
+      "modal.topicLabel": "Topic",
+      "modal.topicBug": "🐛 Bug Report / Issue",
+      "modal.topicCollab": "🤝 Collaboration / YouTube",
+      "modal.topicJoin": "⚡ Join the Studio",
+      "modal.topicOther": "💬 Suggestion / Question",
+      "modal.ytLabel": "YouTube Video URL",
+      "modal.authorLabel": "Your Nickname",
+      "modal.channelLabel": "Channel Name (optional — auto-detected)",
+      "modal.contactLabel": "Your Contact (Telegram / Discord / Email)",
+      "modal.reviewLabel": "Your Review",
+      "modal.ptNoteLabel": "Short Note (optional)",
+      "modal.messageLabel": "Message",
+      "modal.modNote": "Published automatically once approved by a moderator.",
+      "modal.contactNote": "Delivered directly to the studio team via Telegram.",
+      "modal.cancel": "Cancel",
+      "modal.submit": "Submit",
+      "modal.sending": "Sending...",
+      "modal.errAuthor": "Please enter your nickname (at least 2 characters).",
+      "modal.errReview": "Please write a review (at least 10 characters).",
+      "modal.errYt": "Please paste a valid YouTube video URL (youtube.com or youtu.be).",
+      "modal.errContact": "Please enter your contact handle and message (at least 10 characters).",
+      "modal.errNoApi": "The submission endpoint (Cloudflare Worker) is not yet configured in catalog.js → apiBaseUrl. You can reach us via Telegram (@X1miyaStudio) or x1miyastudio@gmail.com.",
+      "modal.okModeration": "Submitted for moderation! It will appear on the site right after approval.",
+      "modal.okContact": "Message sent to X1miyaStudio! We will reply via your provided contact.",
+      "modal.errNetwork": "Failed to send request. Please check your connection and try again.",
       "divisions.kicker": "PRODUCTION SYSTEM",
       "divisions.title": "Inside X1miyaStudio",
       "platforms.kicker": "OFFICIAL PROFILES",
@@ -281,7 +391,15 @@
     featuredOnly: false,
     spotIndex: 0,
     activeProjectId: detectInitialProject(),
-    liveCache: buildInitialLiveCache()
+    liveCache: buildInitialLiveCache(),
+    roadmapLive: null,
+    community: { reviews: [], playthroughs: [] },
+    commTab: "playthroughs",
+    commProjectFilter: "all",
+    modalMode: "review",
+    modalRating: 5,
+    modalOpenedAt: 0,
+    modalSubmitting: false
   };
 
   const els = {
@@ -341,7 +459,47 @@
     lightbox: document.getElementById("lightbox"),
     lightboxImg: document.getElementById("lightbox-img"),
     lightboxCaption: document.getElementById("lightbox-caption"),
-    lightboxClose: document.getElementById("lightbox-close")
+    lightboxClose: document.getElementById("lightbox-close"),
+    commContent: document.getElementById("community-content"),
+    commFilter: document.getElementById("comm-project-filter"),
+    commCountPt: document.getElementById("comm-count-playthroughs"),
+    commCountRev: document.getElementById("comm-count-reviews"),
+    commTabs: document.querySelectorAll("[data-comm-tab]"),
+    pdPtTitle: document.getElementById("pd-playthroughs-title"),
+    pdPtList: document.getElementById("pd-playthroughs-list"),
+    pdAddPt: document.getElementById("pd-add-playthrough"),
+    pdRevTitle: document.getElementById("pd-reviews-title"),
+    pdRevList: document.getElementById("pd-reviews-list"),
+    pdAddRev: document.getElementById("pd-add-review"),
+    commModal: document.getElementById("community-modal"),
+    cmTitle: document.getElementById("cm-title"),
+    cmClose: document.getElementById("cm-close"),
+    cmCancel: document.getElementById("cm-cancel"),
+    cmForm: document.getElementById("community-form"),
+    cmModeBtns: document.querySelectorAll("[data-cm-mode]"),
+    cmFieldProject: document.getElementById("cm-field-project"),
+    cmProject: document.getElementById("cm-project"),
+    cmFieldRating: document.getElementById("cm-field-rating"),
+    cmStarBtns: document.querySelectorAll("#cm-star-picker .star-btn"),
+    cmStarLabel: document.getElementById("cm-star-label"),
+    cmFieldTopic: document.getElementById("cm-field-topic"),
+    cmTopic: document.getElementById("cm-topic"),
+    cmFieldYt: document.getElementById("cm-field-youtube"),
+    cmYoutube: document.getElementById("cm-youtube"),
+    cmYtPreview: document.getElementById("cm-yt-preview"),
+    cmYtThumb: document.getElementById("cm-yt-thumb"),
+    cmYtId: document.getElementById("cm-yt-id"),
+    cmAuthorLabel: document.getElementById("cm-author-label"),
+    cmAuthor: document.getElementById("cm-author"),
+    cmFieldContact: document.getElementById("cm-field-contact"),
+    cmContact: document.getElementById("cm-contact"),
+    cmMessageLabel: document.getElementById("cm-message-label"),
+    cmMessage: document.getElementById("cm-message"),
+    cmModNote: document.getElementById("cm-mod-note"),
+    cmCharCount: document.getElementById("cm-char-count"),
+    cmAlert: document.getElementById("cm-alert"),
+    cmSubmit: document.getElementById("cm-submit"),
+    cmHp: document.getElementById("cm-hp")
   };
 
   function esc(str) {
@@ -378,6 +536,54 @@
     const live = getLive(pid);
     if (!live) return 0;
     return (live.mci?.downloads || 0) + (live.modrinth?.downloads || 0) + (live.github?.downloads || 0);
+  }
+
+  function getProjectReviews(pid) {
+    return (state.community?.reviews || []).filter((r) => r.projectId === pid);
+  }
+
+  function getProjectPlaythroughs(pid) {
+    return (state.community?.playthroughs || []).filter((v) => v.projectId === pid);
+  }
+
+  function getProjectRatingSummary(pid) {
+    const list = getProjectReviews(pid);
+    if (!list.length) return null;
+    const sum = list.reduce((acc, r) => acc + Math.min(5, Math.max(1, Number(r.rating) || 5)), 0);
+    return { avg: (sum / list.length).toFixed(1), count: list.length };
+  }
+
+  function renderStars(n) {
+    const k = Math.min(5, Math.max(1, Math.round(Number(n) || 5)));
+    return "★".repeat(k) + "☆".repeat(5 - k);
+  }
+
+  function extractYouTubeId(input) {
+    if (!input) return null;
+    const raw = String(input).trim();
+    if (/^[A-Za-z0-9_-]{11}$/.test(raw)) return raw;
+    try {
+      const u = new URL(raw.startsWith("http") ? raw : `https://${raw}`);
+      const host = u.hostname.replace(/^www\./, "").toLowerCase();
+      if (host === "youtu.be") {
+        const id = u.pathname.split("/").filter(Boolean)[0];
+        return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+      }
+      if (host === "youtube.com" || host === "m.youtube.com" || host === "music.youtube.com") {
+        const v = u.searchParams.get("v");
+        if (v && /^[A-Za-z0-9_-]{11}$/.test(v)) return v;
+        const parts = u.pathname.split("/").filter(Boolean);
+        if ((parts[0] === "shorts" || parts[0] === "embed" || parts[0] === "live") && parts[1] && /^[A-Za-z0-9_-]{11}$/.test(parts[1])) {
+          return parts[1];
+        }
+      }
+    } catch {}
+    return null;
+  }
+
+  function getProjectTitle(pid) {
+    const p = catalog.projects.find((x) => x.id === pid);
+    return p ? p.title[state.lang] : pid;
   }
 
   function getEffectiveVersion(p) {
@@ -650,6 +856,7 @@
 
     // Badges
     const totalDl = getTotalDownloads(p.id);
+    const ratingSum = getProjectRatingSummary(p.id);
     const pubDate = live?.github?.publishedAt || live?.modrinth?.latest?.publishedAt || "";
     els.pdBadges.innerHTML = `
       <span class="vbadge vbadge--cat">${esc(catLabel)}</span>
@@ -657,6 +864,7 @@
       <span class="pill">${live?.github ? '<span class="live-dot"></span>' : ""}${esc(ver)}</span>
       ${pubDate ? `<span class="pill">${esc(pubDate)}</span>` : ""}
       ${totalDl > 0 ? `<span class="card-dl-pill">↓ ${esc(totalDl.toLocaleString())} ${esc(dict["detail.liveDownloads"])}</span>` : ""}
+      ${ratingSum ? `<span class="card-rating-pill">★ ${esc(ratingSum.avg)} (${ratingSum.count})</span>` : ""}
     `;
 
     els.pdTitle.textContent = p.title[state.lang];
@@ -803,6 +1011,74 @@
     }
 
     els.pdRefresh.classList.toggle("hidden", !p.githubRepo && !p.modrinthSlug);
+
+    // Per-project Community Playthroughs & Reviews
+    renderProjectCommunity(p);
+  }
+
+  function renderProjectCommunity(p) {
+    const dict = I18N[state.lang];
+    const pts = getProjectPlaythroughs(p.id);
+    const revs = getProjectReviews(p.id);
+    const ratingSum = getProjectRatingSummary(p.id);
+
+    if (els.pdPtTitle) {
+      els.pdPtTitle.textContent = `${dict["community.pdPlaythroughsTitle"]} (${pts.length})`;
+    }
+    if (els.pdRevTitle) {
+      els.pdRevTitle.textContent = ratingSum
+        ? `${dict["community.pdReviewsTitle"]} · ★ ${ratingSum.avg} (${revs.length})`
+        : `${dict["community.pdReviewsTitle"]} (0)`;
+    }
+
+    if (els.pdPtList) {
+      if (!pts.length) {
+        els.pdPtList.innerHTML = `<div class="pd-mini-empty">${esc(dict["community.pdNoVideos"])}</div>`;
+      } else {
+        els.pdPtList.innerHTML = pts
+          .map(
+            (v) => `
+              <button type="button" class="pd-pt-item" data-vid="${esc(v.videoId)}" data-vtitle="${esc(v.title || v.channel || p.title[state.lang])}">
+                <div class="pd-pt-thumb">
+                  <img src="https://i.ytimg.com/vi/${esc(v.videoId)}/hqdefault.jpg" alt="${esc(v.title || "Playthrough")}" loading="lazy" />
+                  <span class="pd-pt-play">▶</span>
+                </div>
+                <div class="pd-pt-meta">
+                  <span class="pd-pt-title">${esc(v.title || p.title[state.lang])}</span>
+                  <span class="pd-pt-chan">${esc(v.channel || "YouTube")}${v.createdAt ? ` · ${esc(String(v.createdAt).slice(0, 10))}` : ""}</span>
+                </div>
+              </button>
+            `
+          )
+          .join("");
+        els.pdPtList.querySelectorAll("[data-vid]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            openVideoModal(btn.getAttribute("data-vid"), btn.getAttribute("data-vtitle"));
+          });
+        });
+      }
+    }
+
+    if (els.pdRevList) {
+      if (!revs.length) {
+        els.pdRevList.innerHTML = `<div class="pd-mini-empty">${esc(dict["community.pdNoReviews"])}</div>`;
+      } else {
+        els.pdRevList.innerHTML = revs
+          .map(
+            (r) => `
+              <div class="pd-rev-item">
+                <div class="review-head">
+                  <span class="review-author">${esc(r.author)}</span>
+                  <span class="review-stars" aria-label="${esc(r.rating)}/5">${renderStars(r.rating)}</span>
+                </div>
+                <p class="review-text">${esc(r.text)}</p>
+                ${r.createdAt ? `<span class="review-date">${esc(String(r.createdAt).slice(0, 10))}</span>` : ""}
+              </div>
+            `
+          )
+          .join("");
+      }
+    }
   }
 
   function applyStaticI18n() {
@@ -943,6 +1219,7 @@
         const direct = pickLocalizedAsset(p);
         const extLabel = direct?.name?.toLowerCase().endsWith(".mcpack") ? ".mcpack" : ".zip";
         const totalDl = getTotalDownloads(p.id);
+        const ratingSum = getProjectRatingSummary(p.id);
         const langPills = (p.languages || [])
           .map((l) => `<span class="pill">${esc(l)}</span>`)
           .join("");
@@ -976,6 +1253,7 @@
                 <span class="pill pill--game">${esc(p.gameVersion)}</span>
                 ${langPills}
                 ${totalDl > 0 ? `<span class="card-dl-pill">↓ ${esc(formatCompact(totalDl))}</span>` : ""}
+                ${ratingSum ? `<span class="card-rating-pill">★ ${esc(ratingSum.avg)}</span>` : ""}
               </div>
               <p class="card-desc">${esc(p.desc[state.lang])}</p>
               <div class="card-links">${actions}</div>
@@ -1030,8 +1308,13 @@
   }
 
   function renderRoadmap() {
+    const liveMap = state.roadmapLive?.items || {};
+    const dict = I18N[state.lang];
     els.roadmapGrid.innerHTML = (catalog.roadmap || [])
       .map((r) => {
+        const liveItem = liveMap[r.id] || null;
+        const progress = liveItem && typeof liveItem.progress === "number" ? liveItem.progress : r.progress;
+        const statusText = (liveItem?.status && liveItem.status[state.lang]) || r.status[state.lang];
         const iconHtml = r.icon
           ? `<img src="${esc(r.icon)}" alt="${esc(r.title[state.lang])}" class="roadmap-icon" loading="lazy" />`
           : `<div class="roadmap-icon roadmap-icon--glyph">⚡</div>`;
@@ -1039,8 +1322,12 @@
           ? `<div class="roadmap-cover"><img src="${esc(r.cover)}" alt="${esc(r.title[state.lang])}" loading="lazy" /></div>`
           : "";
         const trailerBtn = r.trailer
-          ? `<button type="button" class="roadmap-trailer-btn" data-vid="${esc(r.trailer)}" data-vtitle="${esc(r.title[state.lang])}">${esc(I18N[state.lang]["roadmap.watchTrailer"])}</button>`
+          ? `<button type="button" class="roadmap-trailer-btn" data-vid="${esc(r.trailer)}" data-vtitle="${esc(r.title[state.lang])}">${esc(dict["roadmap.watchTrailer"])}</button>`
           : "";
+        const msHtml =
+          liveItem && liveItem.tasksTotal > 0
+            ? `<a class="roadmap-ms-chip" href="${esc(liveItem.milestoneUrl || "#roadmap")}" target="_blank" rel="noopener noreferrer">⚡ GitHub: ${liveItem.tasksDone}/${liveItem.tasksTotal} ${esc(dict["roadmap.tasks"])} ↗</a>`
+            : "";
 
         return `
           <article class="roadmap-card" style="--rm-color: ${esc(r.color)}">
@@ -1052,19 +1339,20 @@
                 <div class="roadmap-meta">
                   <span>${esc(r.target)}</span>
                   <span>·</span>
-                  <span>${esc(r.status[state.lang])}</span>
+                  <span>${esc(statusText)}</span>
                 </div>
               </div>
             </div>
             <p class="roadmap-desc">${esc(r.desc[state.lang])}</p>
             ${trailerBtn}
+            ${msHtml}
             <div class="roadmap-progress-wrap">
               <div class="roadmap-progress-top">
-                <span>${esc(I18N[state.lang]["roadmap.progress"])}</span>
-                <span>${esc(r.progress)}%</span>
+                <span>${esc(dict["roadmap.progress"])}</span>
+                <span>${esc(progress)}%</span>
               </div>
               <div class="roadmap-bar">
-                <div class="roadmap-bar-fill" style="width:${esc(r.progress)}%"></div>
+                <div class="roadmap-bar-fill" style="width:${esc(Math.max(0, Math.min(100, progress)))}%"></div>
               </div>
             </div>
           </article>
@@ -1077,6 +1365,322 @@
         openVideoModal(btn.getAttribute("data-vid"), btn.getAttribute("data-vtitle"));
       });
     });
+  }
+
+  function populateProjectSelects() {
+    const dict = I18N[state.lang];
+    const sorted = [...catalog.projects].sort((a, b) => {
+      if (a.category === "maps" && b.category !== "maps") return -1;
+      if (a.category !== "maps" && b.category === "maps") return 1;
+      return 0;
+    });
+
+    if (els.commFilter) {
+      const prev = state.commProjectFilter;
+      els.commFilter.innerHTML =
+        `<option value="all">${esc(dict["community.allProjects"])}</option>` +
+        sorted.map((p) => `<option value="${esc(p.id)}">${esc(p.title[state.lang])}</option>`).join("");
+      els.commFilter.value = prev;
+    }
+
+    if (els.cmProject) {
+      const prev = els.cmProject.value || sorted[0]?.id || "";
+      els.cmProject.innerHTML = sorted
+        .map((p) => `<option value="${esc(p.id)}">${esc(p.title[state.lang])} (${esc(CAT_SHORT[p.category]?.[state.lang] || p.category)})</option>`)
+        .join("");
+      if (prev && sorted.some((p) => p.id === prev)) els.cmProject.value = prev;
+    }
+  }
+
+  function renderCommunity() {
+    if (!els.commContent) return;
+    const dict = I18N[state.lang];
+    const allPt = state.community?.playthroughs || [];
+    const allRev = state.community?.reviews || [];
+    const pid = state.commProjectFilter;
+
+    if (els.commCountPt) els.commCountPt.textContent = String(allPt.length);
+    if (els.commCountRev) els.commCountRev.textContent = String(allRev.length);
+    els.commTabs.forEach((btn) => {
+      const isAct = btn.dataset.commTab === state.commTab;
+      btn.classList.toggle("active", isAct);
+      btn.setAttribute("aria-selected", String(isAct));
+    });
+
+    if (state.commTab === "playthroughs") {
+      const items = pid === "all" ? allPt : allPt.filter((v) => v.projectId === pid);
+      if (!items.length) {
+        els.commContent.innerHTML = `
+          <div class="comm-empty-card">
+            <div class="comm-empty-left">
+              <div class="comm-empty-ico">🎬</div>
+              <div>
+                <h3 class="comm-empty-title">${esc(dict["community.emptyPtTitle"])}</h3>
+                <p class="comm-empty-desc">${esc(dict["community.emptyPtDesc"])}</p>
+              </div>
+            </div>
+            <button type="button" class="mc-btn mc-btn--primary mc-btn--sm" data-open-modal="playthrough">
+              <span>🎬</span> ${esc(dict["community.btnPlaythrough"])}
+            </button>
+          </div>
+        `;
+      } else {
+        els.commContent.innerHTML = `<div class="community-grid">${items
+          .map(
+            (v) => `
+              <button type="button" class="video-card" data-vid="${esc(v.videoId)}" data-vtitle="${esc(v.title || getProjectTitle(v.projectId))}">
+                <div class="video-thumb">
+                  <img src="https://i.ytimg.com/vi/${esc(v.videoId)}/hqdefault.jpg" alt="${esc(v.title || "Playthrough")}" loading="lazy" />
+                  <span class="video-play-btn">▶</span>
+                  ${v.createdAt ? `<span class="video-date">${esc(String(v.createdAt).slice(0, 10))}</span>` : ""}
+                </div>
+                <div class="video-info">
+                  <div class="playthrough-card-meta">
+                    <span class="video-channel">${esc(v.channel || "YouTube")}</span>
+                    <span class="playthrough-proj-pill">${esc(getProjectTitle(v.projectId))}</span>
+                  </div>
+                  <h3 class="video-title">${esc(v.title || getProjectTitle(v.projectId))}</h3>
+                </div>
+              </button>
+            `
+          )
+          .join("")}</div>`;
+
+        els.commContent.querySelectorAll("[data-vid]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            openVideoModal(btn.getAttribute("data-vid"), btn.getAttribute("data-vtitle"));
+          });
+        });
+      }
+    } else {
+      const items = pid === "all" ? allRev : allRev.filter((r) => r.projectId === pid);
+      if (!items.length) {
+        els.commContent.innerHTML = `
+          <div class="comm-empty-card">
+            <div class="comm-empty-left">
+              <div class="comm-empty-ico">★</div>
+              <div>
+                <h3 class="comm-empty-title">${esc(dict["community.emptyRevTitle"])}</h3>
+                <p class="comm-empty-desc">${esc(dict["community.emptyRevDesc"])}</p>
+              </div>
+            </div>
+            <button type="button" class="mc-btn mc-btn--primary mc-btn--sm" data-open-modal="review">
+              <span>★</span> ${esc(dict["community.btnReview"])}
+            </button>
+          </div>
+        `;
+      } else {
+        els.commContent.innerHTML = `<div class="community-grid">${items
+          .map(
+            (r) => `
+              <article class="review-card">
+                <div class="review-head">
+                  <span class="review-author">${esc(r.author)}</span>
+                  <span class="review-stars" aria-label="${esc(r.rating)}/5">${renderStars(r.rating)}</span>
+                </div>
+                <button type="button" class="review-proj-tag" data-open-proj="${esc(r.projectId)}">${esc(getProjectTitle(r.projectId))} →</button>
+                <p class="review-text">${esc(r.text)}</p>
+                ${r.createdAt ? `<span class="review-date">${esc(String(r.createdAt).slice(0, 10))}</span>` : ""}
+              </article>
+            `
+          )
+          .join("")}</div>`;
+
+        els.commContent.querySelectorAll("[data-open-proj]").forEach((btn) => {
+          btn.addEventListener("click", () => openProject(btn.getAttribute("data-open-proj")));
+        });
+      }
+    }
+
+    els.commContent.querySelectorAll("[data-open-modal]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const preProj = state.commProjectFilter !== "all" ? state.commProjectFilter : null;
+        openCommunityModal(btn.getAttribute("data-open-modal"), preProj);
+      });
+    });
+  }
+
+  function showModalAlert(type, msg) {
+    if (!els.cmAlert) return;
+    els.cmAlert.className = `cm-alert cm-alert--${type}`;
+    els.cmAlert.textContent = msg;
+    els.cmAlert.classList.remove("hidden");
+  }
+
+  function hideModalAlert() {
+    if (!els.cmAlert) return;
+    els.cmAlert.classList.add("hidden");
+    els.cmAlert.textContent = "";
+  }
+
+  function updateModalModeUI() {
+    const dict = I18N[state.lang];
+    const mode = state.modalMode;
+    hideModalAlert();
+
+    els.cmModeBtns.forEach((b) => b.classList.toggle("active", b.dataset.cmMode === mode));
+    els.cmFieldProject.classList.toggle("hidden", mode === "contact");
+    els.cmFieldRating.classList.toggle("hidden", mode !== "review");
+    els.cmFieldTopic.classList.toggle("hidden", mode !== "contact");
+    els.cmFieldYt.classList.toggle("hidden", mode !== "playthrough");
+    els.cmFieldContact.classList.toggle("hidden", mode !== "contact");
+
+    if (mode === "review") {
+      els.cmTitle.textContent = dict["modal.titleReview"];
+      els.cmAuthorLabel.textContent = dict["modal.authorLabel"];
+      els.cmMessageLabel.textContent = dict["modal.reviewLabel"];
+      els.cmModNote.textContent = dict["modal.modNote"];
+      els.cmMessage.maxLength = 600;
+      els.cmMessage.rows = 4;
+    } else if (mode === "playthrough") {
+      els.cmTitle.textContent = dict["modal.titlePlaythrough"];
+      els.cmAuthorLabel.textContent = dict["modal.channelLabel"];
+      els.cmMessageLabel.textContent = dict["modal.ptNoteLabel"];
+      els.cmModNote.textContent = dict["modal.modNote"];
+      els.cmMessage.maxLength = 250;
+      els.cmMessage.rows = 2;
+    } else {
+      els.cmTitle.textContent = dict["modal.titleContact"];
+      els.cmAuthorLabel.textContent = dict["modal.authorLabel"];
+      els.cmMessageLabel.textContent = dict["modal.messageLabel"];
+      els.cmModNote.textContent = dict["modal.contactNote"];
+      els.cmMessage.maxLength = 1500;
+      els.cmMessage.rows = 4;
+    }
+    updateCharCounter();
+  }
+
+  function updateStarPicker(val) {
+    state.modalRating = Math.min(5, Math.max(1, Number(val) || 5));
+    els.cmStarBtns.forEach((b) => {
+      b.classList.toggle("active", Number(b.dataset.star) <= state.modalRating);
+    });
+    if (els.cmStarLabel) els.cmStarLabel.textContent = `${state.modalRating} / 5`;
+  }
+
+  function updateCharCounter() {
+    if (!els.cmCharCount || !els.cmMessage) return;
+    els.cmCharCount.textContent = `${els.cmMessage.value.length} / ${els.cmMessage.maxLength}`;
+  }
+
+  function openCommunityModal(mode = "review", preselectProjectId = null) {
+    state.modalMode = mode;
+    state.modalOpenedAt = Date.now();
+    populateProjectSelects();
+    if (preselectProjectId && els.cmProject && catalog.projects.some((p) => p.id === preselectProjectId)) {
+      els.cmProject.value = preselectProjectId;
+    }
+    updateStarPicker(5);
+    updateModalModeUI();
+    els.commModal.classList.remove("hidden");
+  }
+
+  function closeCommunityModal() {
+    els.commModal.classList.add("hidden");
+    hideModalAlert();
+  }
+
+  async function handleCommunitySubmit(e) {
+    e.preventDefault();
+    if (state.modalSubmitting) return;
+    const dict = I18N[state.lang];
+    hideModalAlert();
+
+    const mode = state.modalMode;
+    const author = (els.cmAuthor.value || "").trim();
+    const message = (els.cmMessage.value || "").trim();
+    const hp = (els.cmHp.value || "").trim();
+    const projectId = els.cmProject.value;
+
+    let endpoint = "";
+    let payload = { hp, openedAt: state.modalOpenedAt, lang: state.lang };
+
+    if (mode === "review") {
+      if (author.length < 2) return showModalAlert("err", dict["modal.errAuthor"]);
+      if (message.length < 10) return showModalAlert("err", dict["modal.errReview"]);
+      endpoint = "/api/review";
+      payload = { ...payload, projectId, projectTitle: getProjectTitle(projectId), rating: state.modalRating, author, text: message };
+    } else if (mode === "playthrough") {
+      const ytUrl = (els.cmYoutube.value || "").trim();
+      const videoId = extractYouTubeId(ytUrl);
+      if (!videoId) return showModalAlert("err", dict["modal.errYt"]);
+      endpoint = "/api/playthrough";
+      payload = { ...payload, projectId, projectTitle: getProjectTitle(projectId), youtubeUrl: ytUrl, videoId, channel: author, note: message };
+    } else {
+      const contact = (els.cmContact.value || "").trim();
+      if (author.length < 2) return showModalAlert("err", dict["modal.errAuthor"]);
+      if (contact.length < 3 || message.length < 10) return showModalAlert("err", dict["modal.errContact"]);
+      endpoint = "/api/contact";
+      payload = { ...payload, topic: els.cmTopic.value, author, contact, message };
+    }
+
+    const apiBase = (catalog.meta.apiBaseUrl || "").trim().replace(/\/+$/, "");
+    if (!apiBase) {
+      return showModalAlert("info", dict["modal.errNoApi"]);
+    }
+
+    state.modalSubmitting = true;
+    els.cmSubmit.disabled = true;
+    els.cmSubmit.textContent = dict["modal.sending"];
+
+    try {
+      const resp = await fetch(`${apiBase}${endpoint}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || data.ok === false) {
+        showModalAlert("err", data.error || dict["modal.errNetwork"]);
+      } else {
+        showModalAlert("ok", mode === "contact" ? dict["modal.okContact"] : dict["modal.okModeration"]);
+        els.cmMessage.value = "";
+        els.cmYoutube.value = "";
+        els.cmYtPreview.classList.add("hidden");
+        updateCharCounter();
+      }
+    } catch {
+      showModalAlert("err", dict["modal.errNetwork"]);
+    } finally {
+      state.modalSubmitting = false;
+      els.cmSubmit.disabled = false;
+      els.cmSubmit.textContent = dict["modal.submit"];
+    }
+  }
+
+  async function loadDynamicJsonData() {
+    if (IS_FILE_PROTOCOL) return;
+    const bust = Date.now();
+    const [rmRes, commRes] = await Promise.all([
+      fetch(`data/roadmap-live.json?v=${bust}`, { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null),
+      fetch(`data/community.json?v=${bust}`, { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null)
+    ]);
+
+    let changed = false;
+    if (rmRes && rmRes.items) {
+      state.roadmapLive = rmRes;
+      changed = true;
+    }
+    if (commRes && (Array.isArray(commRes.reviews) || Array.isArray(commRes.playthroughs))) {
+      state.community = {
+        reviews: Array.isArray(commRes.reviews) ? commRes.reviews : [],
+        playthroughs: Array.isArray(commRes.playthroughs) ? commRes.playthroughs : []
+      };
+      changed = true;
+    }
+    if (changed) {
+      renderProjects();
+      renderRoadmap();
+      renderCommunity();
+      if (state.activeProjectId) {
+        const p = catalog.projects.find((item) => item.id === state.activeProjectId);
+        if (p) renderProjectOverlay(p);
+      }
+    }
   }
 
   function renderDivisions() {
@@ -1144,12 +1748,17 @@
     renderProjects();
     renderVideos();
     renderRoadmap();
+    populateProjectSelects();
+    renderCommunity();
     renderDivisions();
     renderPlatforms();
     renderSocials();
     if (state.activeProjectId) {
       const p = catalog.projects.find((item) => item.id === state.activeProjectId);
       if (p) renderProjectOverlay(p);
+    }
+    if (els.commModal && !els.commModal.classList.contains("hidden")) {
+      updateModalModeUI();
     }
   }
 
@@ -1327,15 +1936,70 @@
     if (e.target === els.lightbox) closeLightbox();
   });
 
+  // Community Hub & Submission Modal Events
+  document.querySelectorAll("[data-open-modal]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const preProj = state.commProjectFilter !== "all" ? state.commProjectFilter : null;
+      openCommunityModal(btn.getAttribute("data-open-modal"), preProj);
+    });
+  });
+
+  els.commTabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.commTab = btn.dataset.commTab;
+      renderCommunity();
+    });
+  });
+
+  els.commFilter?.addEventListener("change", (e) => {
+    state.commProjectFilter = e.target.value;
+    renderCommunity();
+  });
+
+  els.pdAddPt?.addEventListener("click", () => openCommunityModal("playthrough", state.activeProjectId));
+  els.pdAddRev?.addEventListener("click", () => openCommunityModal("review", state.activeProjectId));
+
+  els.cmModeBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.modalMode = btn.dataset.cmMode;
+      updateModalModeUI();
+    });
+  });
+
+  els.cmStarBtns.forEach((btn) => {
+    btn.addEventListener("click", () => updateStarPicker(btn.dataset.star));
+  });
+
+  els.cmYoutube?.addEventListener("input", (e) => {
+    const vid = extractYouTubeId(e.target.value);
+    if (vid) {
+      els.cmYtThumb.src = `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`;
+      els.cmYtId.textContent = `ID: ${vid}`;
+      els.cmYtPreview.classList.remove("hidden");
+    } else {
+      els.cmYtPreview.classList.add("hidden");
+    }
+  });
+
+  els.cmMessage?.addEventListener("input", updateCharCounter);
+  els.cmForm?.addEventListener("submit", handleCommunitySubmit);
+  els.cmClose?.addEventListener("click", closeCommunityModal);
+  els.cmCancel?.addEventListener("click", closeCommunityModal);
+  els.commModal?.addEventListener("click", (e) => {
+    if (e.target === els.commModal) closeCommunityModal();
+  });
+
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (!els.lightbox.classList.contains("hidden")) closeLightbox();
       else if (!els.videoModal.classList.contains("hidden")) closeVideoModal();
+      else if (els.commModal && !els.commModal.classList.contains("hidden")) closeCommunityModal();
       else if (state.activeProjectId) closeProject();
     }
   });
 
   renderAll();
+  loadDynamicJsonData();
   if (state.activeProjectId) {
     openProject(state.activeProjectId, false);
   }

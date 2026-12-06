@@ -21,6 +21,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG_JS = ROOT / "data" / "catalog.js"
 LIVE_OUT = ROOT / "data" / "live-releases.js"
+ROADMAP_OUT = ROOT / "data" / "roadmap-live.json"
+MILESTONE_REPO = os.environ.get("ROADMAP_MILESTONE_REPO", "X1miyaStudio/X1miyaStudio.github.io").strip()
 
 GH_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
 UA = "Mozilla/5.0 (compatible; X1miyaStudio-SiteSync/2.0; +https://x1miyastudio.github.io)"
@@ -385,8 +387,161 @@ def main():
     print(f"\nWrote {LIVE_OUT}")
     print("Live totals:", out["totals"])
 
+    # Sync GitHub Milestones -> data/roadmap-live.json (respecting manual Telegram /roadmap overrides)
+    sync_roadmap_milestones()
+
     # Auto-generate sitemap.xml for Google / Yandex / Bing SEO
     write_sitemap(targets)
+
+
+def parse_catalog_roadmap():
+    """Extract roadmap items (id, slug, progress, status, title) from data/catalog.js."""
+    text = CATALOG_JS.read_text(encoding="utf-8")
+    if "roadmap: [" not in text or "projects: [" not in text:
+        return []
+    rm_section = text.split("roadmap: [", 1)[1].split("projects: [", 1)[0]
+    items = []
+    chunks = re.split(r'(?=\bid\s*:\s*")', rm_section)
+    for ch in chunks:
+        m_id = re.search(r'\bid\s*:\s*"([^"]+)"', ch)
+        if not m_id:
+            continue
+        rid = m_id.group(1)
+        m_slug = re.search(r'\bslug\s*:\s*"([^"]+)"', ch)
+        m_prog = re.search(r'\bprogress\s*:\s*(\d+)', ch)
+        m_tru = re.search(r'title\s*:\s*\{[^}]*ru\s*:\s*"([^"]+)"', ch)
+        m_ten = re.search(r'title\s*:\s*\{[^}]*en\s*:\s*"([^"]+)"', ch)
+        m_sru = re.search(r'status\s*:\s*\{[^}]*ru\s*:\s*"([^"]+)"', ch)
+        m_sen = re.search(r'status\s*:\s*\{[^}]*en\s*:\s*"([^"]+)"', ch)
+        items.append({
+            "id": rid,
+            "slug": m_slug.group(1) if m_slug else rid.replace("wip-", ""),
+            "progress": int(m_prog.group(1)) if m_prog else 0,
+            "title": {
+                "ru": m_tru.group(1) if m_tru else rid,
+                "en": m_ten.group(1) if m_ten else rid,
+            },
+            "status": {
+                "ru": m_sru.group(1) if m_sru else "В разработке",
+                "en": m_sen.group(1) if m_sen else "In development",
+            },
+        })
+    return items
+
+
+def match_milestone(item, milestones):
+    """Match a GitHub Milestone by [slug], [id], or title substring."""
+    slug = item["slug"].lower()
+    rid = item["id"].lower()
+    t_ru = item["title"]["ru"].lower()
+    t_en = item["title"]["en"].lower()
+    for ms in milestones:
+        title = (ms.get("title") or "").lower()
+        desc = (ms.get("description") or "").lower()
+        hay = f"{title}\n{desc}"
+        if f"[{slug}]" in hay or f"[{rid}]" in hay or slug == title.strip():
+            return ms
+        if (t_ru and t_ru in title) or (t_en and t_en in title):
+            return ms
+    return None
+
+
+def sync_roadmap_milestones():
+    """Auto-calculate roadmap percentages from GitHub Milestones while preserving manual /roadmap overrides."""
+    rm_items = parse_catalog_roadmap()
+    if not rm_items:
+        return
+
+    existing = {"items": {}}
+    if ROADMAP_OUT.exists():
+        try:
+            existing = json.loads(ROADMAP_OUT.read_text(encoding="utf-8"))
+        except Exception:
+            existing = {"items": {}}
+    prev_items = existing.get("items") if isinstance(existing.get("items"), dict) else {}
+
+    milestones = []
+    try:
+        ms_data = fetch_json(
+            f"https://api.github.com/repos/{MILESTONE_REPO}/milestones?state=all&per_page=50",
+            gh=True,
+        )
+        if isinstance(ms_data, list):
+            milestones = ms_data
+            print(f"  [ROADMAP] Loaded {len(milestones)} GitHub Milestones from {MILESTONE_REPO}")
+    except Exception as e:
+        print(f"  [ROADMAP] Milestone fetch skipped ({e})")
+
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    merged_items = {}
+    for item in rm_items:
+        rid = item["id"]
+        prev = prev_items.get(rid) or {}
+        mode = prev.get("mode", "auto")
+
+        # Keep manual Telegram /roadmap override intact until switched back to "auto"
+        if mode == "manual":
+            merged_items[rid] = {
+                "slug": item["slug"],
+                "progress": int(prev.get("progress", item["progress"])),
+                "status": prev.get("status") or item["status"],
+                "mode": "manual",
+                "source": prev.get("source", "telegram"),
+                "tasksDone": prev.get("tasksDone"),
+                "tasksTotal": prev.get("tasksTotal"),
+                "milestoneUrl": prev.get("milestoneUrl"),
+                "updatedAt": prev.get("updatedAt") or now_iso,
+            }
+            continue
+
+        ms = match_milestone(item, milestones)
+        if ms:
+            open_cnt = int(ms.get("open_issues", 0) or 0)
+            closed_cnt = int(ms.get("closed_issues", 0) or 0)
+            total = open_cnt + closed_cnt
+            pct = round((closed_cnt / total) * 100) if total > 0 else item["progress"]
+
+            status_obj = dict(item["status"])
+            desc = ms.get("description") or ""
+            m_ru = re.search(r"status_ru\s*:\s*(.+)", desc)
+            m_en = re.search(r"status_en\s*:\s*(.+)", desc)
+            if m_ru:
+                status_obj["ru"] = m_ru.group(1).strip()
+            if m_en:
+                status_obj["en"] = m_en.group(1).strip()
+
+            merged_items[rid] = {
+                "slug": item["slug"],
+                "progress": pct,
+                "status": status_obj,
+                "mode": "auto",
+                "source": "github-milestone",
+                "tasksDone": closed_cnt,
+                "tasksTotal": total,
+                "milestoneUrl": ms.get("html_url"),
+                "updatedAt": (ms.get("updated_at") or now_iso),
+            }
+            print(f"  [ROADMAP] {rid} ({item['slug']}): {pct}% ({closed_cnt}/{total} tasks via Milestone)")
+        else:
+            merged_items[rid] = {
+                "slug": item["slug"],
+                "progress": item["progress"],
+                "status": item["status"],
+                "mode": "auto",
+                "source": "catalog",
+                "tasksDone": None,
+                "tasksTotal": None,
+                "milestoneUrl": None,
+                "updatedAt": prev.get("updatedAt") or now_iso,
+            }
+
+    payload = {
+        "updatedAt": now_iso,
+        "milestoneRepo": MILESTONE_REPO,
+        "items": merged_items,
+    }
+    ROADMAP_OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {ROADMAP_OUT} ({len(merged_items)} roadmap items)")
 
 
 def write_sitemap(targets):

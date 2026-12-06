@@ -87,6 +87,7 @@
         <a href="#projects" data-i18n="nav.projects">Проекты</a>
         <a href="#videos" data-i18n="nav.videos">Трейлеры</a>
         <a href="#roadmap" data-i18n="nav.roadmap">В разработке</a>
+        <a href="#community" data-i18n="nav.community">Сообщество</a>
         <a href="#divisions" data-i18n="nav.divisions">Студия</a>
         <a href="#platforms" data-i18n="nav.platforms">Площадки</a>
         <a href="#socials" data-i18n="nav.socials">Соцсети</a>
@@ -254,6 +255,43 @@
       <div class="roadmap-grid" id="roadmap-grid"></div>
     </section>
 
+    <!-- Community Hub: YouTuber Playthroughs & Player Reviews -->
+    <section class="section container" id="community">
+      <div class="section-head">
+        <div>
+          <div class="kicker"><span class="tx-emerald">✦</span> <span data-i18n="community.kicker">СООБЩЕСТВО · ПРОХОЖДЕНИЯ И ОТЗЫВЫ</span></div>
+          <h2 class="section-title" data-i18n="community.title">Прохождения и отзывы</h2>
+        </div>
+        <div class="community-head-actions">
+          <button type="button" class="mc-btn mc-btn--ghost mc-btn--sm" data-open-modal="playthrough">
+            <span>🎬</span> <span data-i18n="community.btnPlaythrough">Добавить прохождение</span>
+          </button>
+          <button type="button" class="mc-btn mc-btn--primary mc-btn--sm" data-open-modal="review">
+            <span>★</span> <span data-i18n="community.btnReview">Написать отзыв</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="community-toolbar">
+        <div class="community-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-comm-tab="playthroughs" role="tab" aria-selected="true">
+            <span data-i18n="community.tabPlaythroughs">🎬 Прохождения ютуберов</span>
+            <span class="tab-count" id="comm-count-playthroughs">0</span>
+          </button>
+          <button type="button" class="tab-btn" data-comm-tab="reviews" role="tab" aria-selected="false">
+            <span data-i18n="community.tabReviews">★ Отзывы игроков</span>
+            <span class="tab-count" id="comm-count-reviews">0</span>
+          </button>
+        </div>
+
+        <div class="community-filter-wrap">
+          <select id="comm-project-filter" class="comm-select" aria-label="Filter by project"></select>
+        </div>
+      </div>
+
+      <div id="community-content"></div>
+    </section>
+
     <!-- Studio Architecture / 4 Divisions -->
     <section class="section container" id="divisions">
       <div class="section-head">
@@ -298,7 +336,12 @@
           <span class="terminal-text" data-i18n="contact.label">Сотрудничество и предложения:</span>
           <code class="terminal-email" id="studio-email">x1miyastudio@gmail.com</code>
         </div>
-        <button type="button" class="mc-btn mc-btn--ghost mc-btn--sm" id="copy-email" data-i18n="contact.copy">Скопировать Email</button>
+        <div class="terminal-actions">
+          <button type="button" class="mc-btn mc-btn--primary mc-btn--sm" data-open-modal="contact">
+            <span>✉</span> <span data-i18n="contact.writeBtn">Написать нам</span>
+          </button>
+          <button type="button" class="mc-btn mc-btn--ghost mc-btn--sm" id="copy-email" data-i18n="contact.copy">Скопировать Email</button>
+        </div>
       </div>
     </section>
   </main>
@@ -393,7 +436,128 @@
           </div>
           <div class="pd-changelog-body" id="pd-changelog-body"></div>
         </div>
+
+        <!-- Per-Project Community: Playthroughs & Reviews -->
+        <div class="pd-community-grid" id="pd-community-grid">
+          <div class="pd-panel pd-comm-panel">
+            <div class="pd-comm-head">
+              <div>
+                <span class="kicker"><span class="tx-coral">▶</span> <span data-i18n="community.pdPlaythroughsKicker">ПРОХОЖДЕНИЯ ЮТУБЕРОВ</span></span>
+                <h3 class="pd-comm-title" id="pd-playthroughs-title">Прохождения</h3>
+              </div>
+              <button type="button" class="pd-refresh-btn" id="pd-add-playthrough" data-i18n="community.pdAddVideo">+ Добавить видео</button>
+            </div>
+            <div class="pd-playthroughs-list" id="pd-playthroughs-list"></div>
+          </div>
+
+          <div class="pd-panel pd-comm-panel">
+            <div class="pd-comm-head">
+              <div>
+                <span class="kicker"><span class="tx-gold">★</span> <span data-i18n="community.pdReviewsKicker">ОТЗЫВЫ ИГРОКОВ</span></span>
+                <h3 class="pd-comm-title" id="pd-reviews-title">Отзывы</h3>
+              </div>
+              <button type="button" class="pd-refresh-btn" id="pd-add-review" data-i18n="community.pdAddReview">+ Оставить отзыв</button>
+            </div>
+            <div class="pd-reviews-list" id="pd-reviews-list"></div>
+          </div>
+        </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Unified Community Submission Modal (Review / Playthrough / Contact) -->
+  <div class="comm-modal hidden" id="community-modal" role="dialog" aria-modal="true" aria-labelledby="cm-title">
+    <div class="comm-modal-card">
+      <div class="comm-modal-head">
+        <div>
+          <span class="kicker"><span class="tx-emerald">✦</span> <span id="cm-kicker">X1MIYASTUDIO · COMMUNITY</span></span>
+          <h3 class="comm-modal-title" id="cm-title">Обратная связь</h3>
+        </div>
+        <button type="button" class="pd-close-btn" id="cm-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="comm-mode-tabs" role="tablist">
+        <button type="button" class="comm-mode-btn" data-cm-mode="review" data-i18n="modal.tabReview">★ Отзыв</button>
+        <button type="button" class="comm-mode-btn" data-cm-mode="playthrough" data-i18n="modal.tabPlaythrough">🎬 Прохождение</button>
+        <button type="button" class="comm-mode-btn" data-cm-mode="contact" data-i18n="modal.tabContact">✉ Написать нам</button>
+      </div>
+
+      <form id="community-form" class="comm-form" novalidate>
+        <!-- Honeypot anti-spam field -->
+        <input type="text" name="website_hp" id="cm-hp" tabindex="-1" autocomplete="off" class="sr-only-hp" aria-hidden="true" />
+
+        <!-- Project selector (Review & Playthrough) -->
+        <div class="cm-field" id="cm-field-project">
+          <label for="cm-project" data-i18n="modal.projectLabel">Проект</label>
+          <select id="cm-project" class="cm-input"></select>
+        </div>
+
+        <!-- Rating stars (Review only) -->
+        <div class="cm-field" id="cm-field-rating">
+          <label data-i18n="modal.ratingLabel">Оценка</label>
+          <div class="star-picker" id="cm-star-picker" role="radiogroup" aria-label="Rating">
+            <button type="button" class="star-btn active" data-star="1" aria-label="1">★</button>
+            <button type="button" class="star-btn active" data-star="2" aria-label="2">★</button>
+            <button type="button" class="star-btn active" data-star="3" aria-label="3">★</button>
+            <button type="button" class="star-btn active" data-star="4" aria-label="4">★</button>
+            <button type="button" class="star-btn active" data-star="5" aria-label="5">★</button>
+            <span class="star-value-label" id="cm-star-label">5 / 5</span>
+          </div>
+        </div>
+
+        <!-- Topic selector (Contact only) -->
+        <div class="cm-field hidden" id="cm-field-topic">
+          <label for="cm-topic" data-i18n="modal.topicLabel">Тема обращения</label>
+          <select id="cm-topic" class="cm-input">
+            <option value="bug" data-i18n="modal.topicBug">🐛 Баг-репорт / Проблема</option>
+            <option value="collab" data-i18n="modal.topicCollab">🤝 Сотрудничество / YouTube</option>
+            <option value="join" data-i18n="modal.topicJoin">⚡ Вступить в студию</option>
+            <option value="other" data-i18n="modal.topicOther">💬 Предложение / Вопрос</option>
+          </select>
+        </div>
+
+        <!-- YouTube URL (Playthrough only) -->
+        <div class="cm-field hidden" id="cm-field-youtube">
+          <label for="cm-youtube" data-i18n="modal.ytLabel">Ссылка на YouTube-видео</label>
+          <input type="url" id="cm-youtube" class="cm-input" placeholder="https://www.youtube.com/watch?v=..." autocomplete="off" />
+          <div class="cm-yt-preview hidden" id="cm-yt-preview">
+            <img id="cm-yt-thumb" src="" alt="YouTube preview" />
+            <div class="cm-yt-preview-info">
+              <span class="cm-yt-badge">YOUTUBE DETECTED ✓</span>
+              <span class="cm-yt-id" id="cm-yt-id"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Author / Channel -->
+        <div class="cm-field" id="cm-field-author">
+          <label for="cm-author" id="cm-author-label" data-i18n="modal.authorLabel">Ваш ник</label>
+          <input type="text" id="cm-author" class="cm-input" maxlength="40" placeholder="Steve / @channel" />
+        </div>
+
+        <!-- Contact handle (Contact only) -->
+        <div class="cm-field hidden" id="cm-field-contact">
+          <label for="cm-contact" data-i18n="modal.contactLabel">Контакт для ответа (Telegram / Discord / Email)</label>
+          <input type="text" id="cm-contact" class="cm-input" maxlength="80" placeholder="@username / discord / email" />
+        </div>
+
+        <!-- Message / Review Text -->
+        <div class="cm-field" id="cm-field-message">
+          <label for="cm-message" id="cm-message-label" data-i18n="modal.reviewLabel">Ваш отзыв</label>
+          <textarea id="cm-message" class="cm-input cm-textarea" rows="4" maxlength="1000"></textarea>
+          <div class="cm-char-row">
+            <span class="cm-mod-note" id="cm-mod-note" data-i18n="modal.modNote">Публикуется после быстрой проверки модератором.</span>
+            <span class="cm-char-count" id="cm-char-count">0 / 600</span>
+          </div>
+        </div>
+
+        <div class="cm-alert hidden" id="cm-alert" role="status"></div>
+
+        <div class="cm-actions">
+          <button type="button" class="mc-btn mc-btn--ghost mc-btn--sm" id="cm-cancel" data-i18n="modal.cancel">Отмена</button>
+          <button type="submit" class="mc-btn mc-btn--primary mc-btn--sm" id="cm-submit" data-i18n="modal.submit">Отправить</button>
+        </div>
+      </form>
     </div>
   </div>
 

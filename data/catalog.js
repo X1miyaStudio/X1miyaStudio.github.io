@@ -6,8 +6,10 @@ window.X1MIYA_CATALOG = {
   meta: {
     studioName: "X1miyaStudio",
     founded: "2023-03-23",
-    updated: "2026-12-01",
+    updated: "2026-12-06",
     siteUrl: "https://x1miyastudio.github.io",
+    // Set this to your deployed Cloudflare Worker URL (e.g. "https://x1miya-site-api.<subdomain>.workers.dev")
+    apiBaseUrl: "",
     stats: {
       downloads: "135K+",
       projects: "24",
@@ -181,11 +183,11 @@ window.X1MIYA_CATALOG = {
   roadmap: [
     {
       id: "wip-twin-trials",
+      slug: "twin-trials",
       title: { ru: "Twin Trials: Гонка Испытаний", en: "Twin Trials: Trial Race" },
       target: "Java 1.21.4",
       progress: 95,
       color: "#00FF88",
-      trailer: "yQ7F1EfObjA",
       cover: "assets/covers/twin-trials.jpg",
       trailer: "yQ7F1EfObjA",
       status: { ru: "Финальное тестирование", en: "Final playtesting" },
@@ -196,6 +198,7 @@ window.X1MIYA_CATALOG = {
     },
     {
       id: "wip-flash-v2",
+      slug: "flash",
       title: { ru: "Симулятор Флеша V2.0", en: "Flash Simulator V2.0" },
       target: "Java 1.21+",
       progress: 95,
@@ -210,6 +213,7 @@ window.X1MIYA_CATALOG = {
     },
     {
       id: "wip-mandela-v2",
+      slug: "mandela",
       title: { ru: "Эффект Манделы V2.0", en: "Mandela Effect V2.0" },
       target: "Java 1.21.11",
       progress: 85,
@@ -223,6 +227,7 @@ window.X1MIYA_CATALOG = {
     },
     {
       id: "wip-ctf",
+      slug: "ctf",
       title: { ru: "Захват Флага (CTF)", en: "Capture The Flag" },
       target: "Java 1.21.11",
       progress: 80,
@@ -236,6 +241,7 @@ window.X1MIYA_CATALOG = {
     },
     {
       id: "wip-lumberjack-v2",
+      slug: "lumberjack",
       title: { ru: "Симулятор лесоруба V2.0", en: "Lumberjack Simulator V2.0" },
       target: "Java 1.21+",
       progress: 80,
@@ -249,15 +255,16 @@ window.X1MIYA_CATALOG = {
     },
     {
       id: "wip-ant-v2",
+      slug: "ant",
       title: { ru: "Симулятор муравья V2.0", en: "Ant Simulator V2.0" },
       target: "Java 1.21.11",
-      progress: 75,
+      progress: 0,
       color: "#FB923C",
       cover: "assets/covers/ant-v1.jpg",
-      status: { ru: "Порт на 1.21.11 + 6 биомов", en: "1.21.11 port + 6 biomes" },
+      status: { ru: "В разработке", en: "In development" },
       desc: {
-        ru: "6 уникальных локаций, роли муравьёв, рейды и полноценная эволюция колонии.",
-        en: "6 unique locations, ant roles, raids, and full colony evolution system."
+        ru: "Перезапуск почти с нуля под 1.21.11: 6 уникальных локаций, роли муравьёв, рейды и полноценная эволюция колонии.",
+        en: "Ground-up reboot for 1.21.11: 6 unique locations, ant roles, raids, and full colony evolution."
       }
     }
   ],

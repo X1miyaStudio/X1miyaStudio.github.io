@@ -1,0 +1,90 @@
+{
+  "updatedAt": "2026-12-06T19:35:19Z",
+  "milestoneRepo": "X1miyaStudio/X1miyaStudio.github.io",
+  "items": {
+    "wip-twin-trials": {
+      "slug": "twin-trials",
+      "progress": 95,
+      "status": {
+        "ru": "Финальное тестирование",
+        "en": "Final playtesting"
+      },
+      "mode": "auto",
+      "source": "catalog",
+      "tasksDone": null,
+      "tasksTotal": null,
+      "milestoneUrl": null,
+      "updatedAt": "2026-12-06T19:30:00Z"
+    },
+    "wip-flash-v2": {
+      "slug": "flash",
+      "progress": 95,
+      "status": {
+        "ru": "Полировка и QA",
+        "en": "Polish & QA"
+      },
+      "mode": "auto",
+      "source": "catalog",
+      "tasksDone": null,
+      "tasksTotal": null,
+      "milestoneUrl": null,
+      "updatedAt": "2026-12-06T19:30:00Z"
+    },
+    "wip-mandela-v2": {
+      "slug": "mandela",
+      "progress": 85,
+      "status": {
+        "ru": "Активная разработка (EN+RU)",
+        "en": "Active dev (EN+RU)"
+      },
+      "mode": "auto",
+      "source": "catalog",
+      "tasksDone": null,
+      "tasksTotal": null,
+      "milestoneUrl": null,
+      "updatedAt": "2026-12-06T19:30:00Z"
+    },
+    "wip-ctf": {
+      "slug": "ctf",
+      "progress": 80,
+      "status": {
+        "ru": "v0.7.0 · Доводка к релизу",
+        "en": "v0.7.0 · Pre-release polish"
+      },
+      "mode": "auto",
+      "source": "catalog",
+      "tasksDone": null,
+      "tasksTotal": null,
+      "milestoneUrl": null,
+      "updatedAt": "2026-12-06T19:30:00Z"
+    },
+    "wip-lumberjack-v2": {
+      "slug": "lumberjack",
+      "progress": 80,
+      "status": {
+        "ru": "Перестройка и механики",
+        "en": "Rebuild & mechanics"
+      },
+      "mode": "auto",
+      "source": "catalog",
+      "tasksDone": null,
+      "tasksTotal": null,
+      "milestoneUrl": null,
+      "updatedAt": "2026-12-06T19:30:00Z"
+    },
+    "wip-ant-v2": {
+      "slug": "ant",
+      "progress": 0,
+      "status": {
+        "ru": "В разработке",
+        "en": "In development"
+      },
+      "mode": "auto",
+      "source": "catalog",
+      "tasksDone": null,
+      "tasksTotal": null,
+      "milestoneUrl": null,
+      "updatedAt": "2026-12-06T19:30:00Z"
+    }
+  }
+}
