@@ -116,6 +116,19 @@ def pick_best_asset(assets):
     }
 
 
+def trim_changelog_safely(text: str, max_len: int = 16000) -> str:
+    """Keep full release notes; only trim at a clean line boundary if extremely long."""
+    body = (text or "").strip()
+    if len(body) <= max_len:
+        return body
+    cut = body.rfind("\n", 0, max_len)
+    if cut < max_len // 2:
+        cut = body.rfind(" ", 0, max_len)
+    if cut <= 0:
+        cut = max_len
+    return body[:cut].rstrip() + "\n..."
+
+
 def fetch_github_releases(repo: str):
     """Fetch ALL releases to sum total downloads + extract latest release metadata."""
     try:
@@ -135,9 +148,7 @@ def fetch_github_releases(repo: str):
     latest = next((r for r in rels if not r.get("draft")), rels[0])
     assets = latest.get("assets", []) or []
     best = pick_best_asset(assets)
-    body = (latest.get("body") or "").strip()
-    if len(body) > 2400:
-        body = body[:2400].rstrip() + "\n..."
+    body = trim_changelog_safely(latest.get("body") or "", 16000)
 
     return {
         "tag": latest.get("tag_name") or "",
@@ -182,7 +193,7 @@ def fetch_modrinth_project(slug: str):
             latest_ver = {
                 "version": v0.get("version_number") or "",
                 "publishedAt": (v0.get("date_published") or "")[:10],
-                "changelog": (v0.get("changelog") or "").strip()[:1800],
+                "changelog": trim_changelog_safely(v0.get("changelog") or "", 16000),
                 "file": {
                     "name": primary.get("filename", ""),
                     "url": primary.get("url", ""),

@@ -685,13 +685,41 @@
     return (p.links || [])[0] || null;
   }
 
+  function trimChangelogSafely(text, maxLen = 16000) {
+    const body = String(text || "").trim();
+    if (body.length <= maxLen) return body;
+    let cut = body.lastIndexOf("\n", maxLen);
+    if (cut < Math.floor(maxLen / 2)) cut = body.lastIndexOf(" ", maxLen);
+    if (cut <= 0) cut = maxLen;
+    return `${body.slice(0, cut).trimEnd()}\n...`;
+  }
+
+  function renderInlineMarkdown(text) {
+    const links = [];
+    const withPlaceholders = text.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, url) => {
+      const idx = links.length;
+      links.push({ label, url });
+      return `@@MDLINK${idx}@@`;
+    });
+    let html = esc(withPlaceholders)
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>");
+    html = html.replace(/@@MDLINK(\d+)@@/g, (_, idxStr) => {
+      const link = links[Number(idxStr)];
+      if (!link) return "";
+      const labelHtml = esc(link.label).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+      return `<a href="${esc(link.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--emerald)">${labelHtml}</a>`;
+    });
+    return html;
+  }
+
   function renderSimpleMarkdown(md) {
     if (!md) return "";
     const cleaned = md
       .replace(/\[!\[[^\]]*\]\([^)]*\)\]\([^)]*\)/g, "")
       .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
-      .replace(/<[^>]+>/g, "")
-      .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, "$1");
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<[^>]+>/g, "");
     const lines = cleaned.split(/\r?\n/);
     let html = "";
     let inList = false;
@@ -703,19 +731,13 @@
       }
       if (/^#{1,4}\s+/.test(line)) {
         if (inList) { html += "</ul>"; inList = false; }
-        html += `<h4>${esc(line.replace(/^#{1,4}\s+/, ""))}</h4>`;
+        html += `<h4>${renderInlineMarkdown(line.replace(/^#{1,4}\s+/, ""))}</h4>`;
       } else if (/^[-*•]\s+/.test(line)) {
         if (!inList) { html += "<ul>"; inList = true; }
-        const body = esc(line.replace(/^[-*•]\s+/, ""))
-          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-          .replace(/`([^`]+)`/g, "<code>$1</code>");
-        html += `<li>${body}</li>`;
+        html += `<li>${renderInlineMarkdown(line.replace(/^[-*•]\s+/, ""))}</li>`;
       } else {
         if (inList) { html += "</ul>"; inList = false; }
-        const body = esc(line)
-          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-          .replace(/`([^`]+)`/g, "<code>$1</code>");
-        html += `<p style="margin:4px 0">${body}</p>`;
+        html += `<p style="margin:4px 0">${renderInlineMarkdown(line)}</p>`;
       }
     }
     if (inList) html += "</ul>";
@@ -724,7 +746,7 @@
 
   async function lazyRefreshProject(p, force = false) {
     if (!p.githubRepo && !p.modrinthSlug) return;
-    const cacheKey = `x1miya_live_${p.id}`;
+    const cacheKey = `x1miya_live_v2_${p.id}`;
     if (!force) {
       try {
         const cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
@@ -762,7 +784,7 @@
               name: rel.name || rel.tag_name || "",
               publishedAt: (rel.published_at || "").slice(0, 10),
               htmlUrl: rel.html_url || `https://github.com/${p.githubRepo}/releases`,
-              changelog: (rel.body || "").slice(0, 2400),
+              changelog: trimChangelogSafely(rel.body || "", 16000),
               downloads: totalDl,
               directAsset: assets[0] || null,
               assets: assets.slice(0, 6)
