@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T09:07:30Z",
+  "updatedAt": "2026-12-09T20:00:08Z",
   "milestoneRepo": "X1miyaStudio/X1miyaStudio.github.io",
   "items": {
     "wip-twin-trials": {
@@ -46,17 +46,17 @@
     },
     "wip-mandela-v2": {
       "slug": "mandela",
-      "progress": 85,
+      "progress": 99,
       "status": {
-        "ru": "Активная разработка (EN+RU)",
+        "ru": "Подготовка к релизу",
         "en": "Active dev (EN+RU)"
       },
-      "mode": "auto",
-      "source": "catalog",
+      "mode": "manual",
+      "source": "telegram",
       "tasksDone": null,
       "tasksTotal": null,
       "milestoneUrl": null,
-      "updatedAt": "2026-12-06T19:30:00Z"
+      "updatedAt": "2026-12-09T20:00:08Z"
     },
     "wip-ctf": {
       "slug": "ctf",
