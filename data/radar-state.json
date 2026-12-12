@@ -63,7 +63,7 @@
       "foundAt": "2026-12-12T23:31:18Z"
     },
     "u_TN9jens_U": {
-      "status": "added",
+      "status": "queued_comment",
       "confidence": "MEDIUM",
       "projectId": "guess-voice-2",
       "channel": "Graff",
@@ -72,7 +72,8 @@
       "commented": false,
       "foundAt": "2026-12-12T23:31:18Z",
       "addedToSite": true,
-      "addedAt": "2026-12-12T23:32:36Z"
+      "addedAt": "2026-12-12T23:32:36Z",
+      "queuedAt": "2026-12-12T23:32:47Z"
     },
     "lU2WrcNyXxY": {
       "status": "queued_comment",
@@ -97,6 +98,15 @@
       "createdAt": "2026-11-25",
       "draft": "",
       "queuedAt": "2026-12-12T23:32:28Z"
+    },
+    {
+      "videoId": "u_TN9jens_U",
+      "projectId": "guess-voice-2",
+      "title": "!УГАДАЙ МАЙНКРАФТЕРА ПО ГОЛОСУ часть 2!",
+      "channel": "Graff",
+      "createdAt": "2026-11-28",
+      "draft": "",
+      "queuedAt": "2026-12-12T23:32:47Z"
     }
   ]
 }
