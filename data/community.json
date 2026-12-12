@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T23:32:33Z",
+  "updatedAt": "2026-12-12T23:32:36Z",
   "reviews": [
     {
       "id": "rev_mxca4vze",
@@ -11,6 +11,14 @@
     }
   ],
   "playthroughs": [
+    {
+      "id": "pt_rad_u_TN9j",
+      "projectId": "guess-voice-2",
+      "videoId": "u_TN9jens_U",
+      "title": "!УГАДАЙ МАЙНКРАФТЕРА ПО ГОЛОСУ часть 2!",
+      "channel": "Graff",
+      "createdAt": "2026-11-28"
+    },
     {
       "id": "pt_rad_lU2Wrc",
       "projectId": "guess-voice-1",
