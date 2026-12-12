@@ -23,7 +23,7 @@
       "foundAt": "2026-12-12T23:31:18Z"
     },
     "4vatfjBSpfI": {
-      "status": "added",
+      "status": "queued_comment",
       "confidence": "HIGH",
       "projectId": "guess-voice-1",
       "channel": "Eng_Tik_Yt",
@@ -32,7 +32,8 @@
       "commented": false,
       "foundAt": "2026-12-12T23:31:18Z",
       "addedToSite": true,
-      "addedAt": "2026-12-12T23:33:42Z"
+      "addedAt": "2026-12-12T23:33:42Z",
+      "queuedAt": "2026-12-12T23:33:47Z"
     },
     "P5Se-CyCveg": {
       "status": "queued_comment",
@@ -145,6 +146,15 @@
       "createdAt": "2023-06-04",
       "draft": "",
       "queuedAt": "2026-12-12T23:33:29Z"
+    },
+    {
+      "videoId": "4vatfjBSpfI",
+      "projectId": "guess-voice-1",
+      "title": "угадал всех ютуберов в майнкрафт??",
+      "channel": "Eng_Tik_Yt",
+      "createdAt": "2024-05-14",
+      "draft": "",
+      "queuedAt": "2026-12-12T23:33:47Z"
     }
   ]
 }
