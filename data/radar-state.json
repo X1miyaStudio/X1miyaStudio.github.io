@@ -43,14 +43,16 @@
       "foundAt": "2026-12-12T23:31:18Z"
     },
     "2JNH2is4pEA": {
-      "status": "notified",
+      "status": "added",
       "confidence": "MEDIUM",
       "projectId": "guess-voice-1",
       "channel": "VEL00R",
       "title": "😀Я угадал популярных майнкрафтеров по голосу в майнкрафт!",
       "publishedAt": "2026-12-12",
       "commented": false,
-      "foundAt": "2026-12-12T23:31:18Z"
+      "foundAt": "2026-12-12T23:31:18Z",
+      "addedToSite": true,
+      "addedAt": "2026-12-12T23:33:17Z"
     },
     "npEoiXc52W8": {
       "status": "queued_comment",
