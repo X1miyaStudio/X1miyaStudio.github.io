@@ -1,6 +1,87 @@
 {
   "version": 1,
-  "lastRunAt": null,
-  "seen": {},
+  "lastRunAt": "2026-12-12T23:31:18Z",
+  "seen": {
+    "KajzgAb9Jac": {
+      "status": "notified",
+      "confidence": "HIGH",
+      "projectId": "guess-photo-1",
+      "channel": "Abadon",
+      "title": "Угадываем майнкрафтеров по голосу с Иванчиком",
+      "publishedAt": "2026-11-09",
+      "commented": false,
+      "foundAt": "2026-12-12T23:31:18Z"
+    },
+    "wbGgJJy7A0c": {
+      "status": "notified",
+      "confidence": "HIGH",
+      "projectId": "guess-voice-1",
+      "channel": "Mio_472",
+      "title": "Майнкрафт но я пытаюсь угадать майнкрафтера по голосу #актив #minecraft #anime #реки #майнкрафт",
+      "publishedAt": "2024-05-24",
+      "commented": false,
+      "foundAt": "2026-12-12T23:31:18Z"
+    },
+    "4vatfjBSpfI": {
+      "status": "notified",
+      "confidence": "HIGH",
+      "projectId": "guess-voice-1",
+      "channel": "Eng_Tik_Yt",
+      "title": "угадал всех ютуберов в майнкрафт??",
+      "publishedAt": "2024-05-14",
+      "commented": false,
+      "foundAt": "2026-12-12T23:31:18Z"
+    },
+    "P5Se-CyCveg": {
+      "status": "notified",
+      "confidence": "HIGH",
+      "projectId": "guess-voice-2",
+      "channel": "BUBLICK [Бублик]",
+      "title": "#shorts  #denbro #minecrafters  #minecraft #1346 #games #gaming #minecraftshorts #cristalix",
+      "publishedAt": "2023-06-04",
+      "commented": false,
+      "foundAt": "2026-12-12T23:31:18Z"
+    },
+    "2JNH2is4pEA": {
+      "status": "notified",
+      "confidence": "MEDIUM",
+      "projectId": "guess-voice-1",
+      "channel": "VEL00R",
+      "title": "😀Я угадал популярных майнкрафтеров по голосу в майнкрафт!",
+      "publishedAt": "2026-12-12",
+      "commented": false,
+      "foundAt": "2026-12-12T23:31:18Z"
+    },
+    "npEoiXc52W8": {
+      "status": "notified",
+      "confidence": "MEDIUM",
+      "projectId": "guess-voice-2",
+      "channel": "Maks_Boom",
+      "title": "Майнкрафт но угадай Майнкрафтера по голосу часть 2",
+      "publishedAt": "2026-12-04",
+      "commented": false,
+      "foundAt": "2026-12-12T23:31:18Z"
+    },
+    "u_TN9jens_U": {
+      "status": "notified",
+      "confidence": "MEDIUM",
+      "projectId": "guess-voice-2",
+      "channel": "Graff",
+      "title": "!УГАДАЙ МАЙНКРАФТЕРА ПО ГОЛОСУ часть 2!",
+      "publishedAt": "2026-11-28",
+      "commented": false,
+      "foundAt": "2026-12-12T23:31:18Z"
+    },
+    "lU2WrcNyXxY": {
+      "status": "notified",
+      "confidence": "MEDIUM",
+      "projectId": "guess-voice-1",
+      "channel": "Graff",
+      "title": "!Угадай майнкрафтера по голосу!",
+      "publishedAt": "2026-11-25",
+      "commented": false,
+      "foundAt": "2026-12-12T23:31:18Z"
+    }
+  },
   "commentQueue": []
 }
