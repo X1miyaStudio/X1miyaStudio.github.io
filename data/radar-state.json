@@ -63,14 +63,16 @@
       "foundAt": "2026-12-12T23:31:18Z"
     },
     "u_TN9jens_U": {
-      "status": "notified",
+      "status": "added",
       "confidence": "MEDIUM",
       "projectId": "guess-voice-2",
       "channel": "Graff",
       "title": "!УГАДАЙ МАЙНКРАФТЕРА ПО ГОЛОСУ часть 2!",
       "publishedAt": "2026-11-28",
       "commented": false,
-      "foundAt": "2026-12-12T23:31:18Z"
+      "foundAt": "2026-12-12T23:31:18Z",
+      "addedToSite": true,
+      "addedAt": "2026-12-12T23:32:36Z"
     },
     "lU2WrcNyXxY": {
       "status": "queued_comment",
