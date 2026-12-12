@@ -81,7 +81,9 @@
       "publishedAt": "2026-11-25",
       "commented": false,
       "foundAt": "2026-12-12T23:31:18Z",
-      "queuedAt": "2026-12-12T23:32:28Z"
+      "queuedAt": "2026-12-12T23:32:28Z",
+      "addedToSite": true,
+      "addedAt": "2026-12-12T23:32:33Z"
     }
   },
   "commentQueue": [
