@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T23:33:53Z",
+  "updatedAt": "2026-12-12T23:33:57Z",
   "reviews": [
     {
       "id": "rev_mxca4vze",
@@ -11,6 +11,14 @@
     }
   ],
   "playthroughs": [
+    {
+      "id": "pt_rad_KajzgA",
+      "projectId": "guess-photo-1",
+      "videoId": "KajzgAb9Jac",
+      "title": "Угадываем майнкрафтеров по голосу с Иванчиком",
+      "channel": "Abadon",
+      "createdAt": "2026-11-09"
+    },
     {
       "id": "pt_rad_wbGgJJ",
       "projectId": "guess-voice-1",
