@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T23:32:51Z",
+  "updatedAt": "2026-12-12T23:33:17Z",
   "reviews": [
     {
       "id": "rev_mxca4vze",
@@ -11,6 +11,14 @@
     }
   ],
   "playthroughs": [
+    {
+      "id": "pt_rad_2JNH2i",
+      "projectId": "guess-voice-1",
+      "videoId": "2JNH2is4pEA",
+      "title": "😀Я угадал популярных майнкрафтеров по голосу в майнкрафт!",
+      "channel": "VEL00R",
+      "createdAt": "2026-12-12"
+    },
     {
       "id": "pt_rad_npEoiX",
       "projectId": "guess-voice-2",
