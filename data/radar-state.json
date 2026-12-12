@@ -73,15 +73,26 @@
       "foundAt": "2026-12-12T23:31:18Z"
     },
     "lU2WrcNyXxY": {
-      "status": "notified",
+      "status": "queued_comment",
       "confidence": "MEDIUM",
       "projectId": "guess-voice-1",
       "channel": "Graff",
       "title": "!Угадай майнкрафтера по голосу!",
       "publishedAt": "2026-11-25",
       "commented": false,
-      "foundAt": "2026-12-12T23:31:18Z"
+      "foundAt": "2026-12-12T23:31:18Z",
+      "queuedAt": "2026-12-12T23:32:28Z"
     }
   },
-  "commentQueue": []
+  "commentQueue": [
+    {
+      "videoId": "lU2WrcNyXxY",
+      "projectId": "guess-voice-1",
+      "title": "!Угадай майнкрафтера по голосу!",
+      "channel": "Graff",
+      "createdAt": "2026-11-25",
+      "draft": "",
+      "queuedAt": "2026-12-12T23:32:28Z"
+    }
+  ]
 }
