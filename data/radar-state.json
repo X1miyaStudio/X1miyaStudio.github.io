@@ -23,14 +23,16 @@
       "foundAt": "2026-12-12T23:31:18Z"
     },
     "4vatfjBSpfI": {
-      "status": "notified",
+      "status": "added",
       "confidence": "HIGH",
       "projectId": "guess-voice-1",
       "channel": "Eng_Tik_Yt",
       "title": "угадал всех ютуберов в майнкрафт??",
       "publishedAt": "2024-05-14",
       "commented": false,
-      "foundAt": "2026-12-12T23:31:18Z"
+      "foundAt": "2026-12-12T23:31:18Z",
+      "addedToSite": true,
+      "addedAt": "2026-12-12T23:33:42Z"
     },
     "P5Se-CyCveg": {
       "status": "queued_comment",
