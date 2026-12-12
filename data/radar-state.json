@@ -3,7 +3,7 @@
   "lastRunAt": "2026-12-12T23:31:18Z",
   "seen": {
     "KajzgAb9Jac": {
-      "status": "added",
+      "status": "queued_comment",
       "confidence": "HIGH",
       "projectId": "guess-photo-1",
       "channel": "Abadon",
@@ -12,7 +12,8 @@
       "commented": false,
       "foundAt": "2026-12-12T23:31:18Z",
       "addedToSite": true,
-      "addedAt": "2026-12-12T23:34:06Z"
+      "addedAt": "2026-12-12T23:34:06Z",
+      "queuedAt": "2026-12-12T23:34:09Z"
     },
     "wbGgJJy7A0c": {
       "status": "queued_comment",
@@ -169,6 +170,15 @@
       "createdAt": "2024-05-24",
       "draft": "",
       "queuedAt": "2026-12-12T23:33:59Z"
+    },
+    {
+      "videoId": "KajzgAb9Jac",
+      "projectId": "guess-photo-1",
+      "title": "Угадываем майнкрафтеров по голосу с Иванчиком",
+      "channel": "Abadon",
+      "createdAt": "2026-11-09",
+      "draft": "",
+      "queuedAt": "2026-12-12T23:34:09Z"
     }
   ]
 }
