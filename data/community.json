@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T23:32:36Z",
+  "updatedAt": "2026-12-12T23:32:51Z",
   "reviews": [
     {
       "id": "rev_mxca4vze",
@@ -11,6 +11,14 @@
     }
   ],
   "playthroughs": [
+    {
+      "id": "pt_rad_npEoiX",
+      "projectId": "guess-voice-2",
+      "videoId": "npEoiXc52W8",
+      "title": "Майнкрафт но угадай Майнкрафтера по голосу часть 2",
+      "channel": "Maks_Boom",
+      "createdAt": "2026-12-04"
+    },
     {
       "id": "pt_rad_u_TN9j",
       "projectId": "guess-voice-2",
