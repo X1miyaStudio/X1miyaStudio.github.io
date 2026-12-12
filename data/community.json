@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T21:18:00Z",
+  "updatedAt": "2026-12-12T23:32:33Z",
   "reviews": [
     {
       "id": "rev_mxca4vze",
@@ -11,6 +11,14 @@
     }
   ],
   "playthroughs": [
+    {
+      "id": "pt_rad_lU2Wrc",
+      "projectId": "guess-voice-1",
+      "videoId": "lU2WrcNyXxY",
+      "title": "!Угадай майнкрафтера по голосу!",
+      "channel": "Graff",
+      "createdAt": "2026-11-25"
+    },
     {
       "id": "pt_v001_bJ51JC",
       "projectId": "miner-simulator",
