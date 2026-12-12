@@ -43,7 +43,7 @@
       "foundAt": "2026-12-12T23:31:18Z"
     },
     "2JNH2is4pEA": {
-      "status": "added",
+      "status": "queued_comment",
       "confidence": "MEDIUM",
       "projectId": "guess-voice-1",
       "channel": "VEL00R",
@@ -52,7 +52,8 @@
       "commented": false,
       "foundAt": "2026-12-12T23:31:18Z",
       "addedToSite": true,
-      "addedAt": "2026-12-12T23:33:17Z"
+      "addedAt": "2026-12-12T23:33:17Z",
+      "queuedAt": "2026-12-12T23:33:22Z"
     },
     "npEoiXc52W8": {
       "status": "queued_comment",
@@ -121,6 +122,15 @@
       "createdAt": "2026-12-04",
       "draft": "",
       "queuedAt": "2026-12-12T23:33:08Z"
+    },
+    {
+      "videoId": "2JNH2is4pEA",
+      "projectId": "guess-voice-1",
+      "title": "😀Я угадал популярных майнкрафтеров по голосу в майнкрафт!",
+      "channel": "VEL00R",
+      "createdAt": "2026-12-12",
+      "draft": "",
+      "queuedAt": "2026-12-12T23:33:22Z"
     }
   ]
 }
