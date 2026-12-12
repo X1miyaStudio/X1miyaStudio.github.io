@@ -33,7 +33,7 @@
       "foundAt": "2026-12-12T23:31:18Z"
     },
     "P5Se-CyCveg": {
-      "status": "added",
+      "status": "queued_comment",
       "confidence": "HIGH",
       "projectId": "guess-voice-2",
       "channel": "BUBLICK [Бублик]",
@@ -42,7 +42,8 @@
       "commented": false,
       "foundAt": "2026-12-12T23:31:18Z",
       "addedToSite": true,
-      "addedAt": "2026-12-12T23:33:25Z"
+      "addedAt": "2026-12-12T23:33:25Z",
+      "queuedAt": "2026-12-12T23:33:29Z"
     },
     "2JNH2is4pEA": {
       "status": "queued_comment",
@@ -133,6 +134,15 @@
       "createdAt": "2026-12-12",
       "draft": "",
       "queuedAt": "2026-12-12T23:33:22Z"
+    },
+    {
+      "videoId": "P5Se-CyCveg",
+      "projectId": "guess-voice-2",
+      "title": "#shorts  #denbro #minecrafters  #minecraft #1346 #games #gaming #minecraftshorts #cristalix",
+      "channel": "BUBLICK [Бублик]",
+      "createdAt": "2023-06-04",
+      "draft": "",
+      "queuedAt": "2026-12-12T23:33:29Z"
     }
   ]
 }
