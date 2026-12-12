@@ -3,14 +3,16 @@
   "lastRunAt": "2026-12-12T23:31:18Z",
   "seen": {
     "KajzgAb9Jac": {
-      "status": "notified",
+      "status": "added",
       "confidence": "HIGH",
       "projectId": "guess-photo-1",
       "channel": "Abadon",
       "title": "Угадываем майнкрафтеров по голосу с Иванчиком",
       "publishedAt": "2026-11-09",
       "commented": false,
-      "foundAt": "2026-12-12T23:31:18Z"
+      "foundAt": "2026-12-12T23:31:18Z",
+      "addedToSite": true,
+      "addedAt": "2026-12-12T23:34:06Z"
     },
     "wbGgJJy7A0c": {
       "status": "queued_comment",
