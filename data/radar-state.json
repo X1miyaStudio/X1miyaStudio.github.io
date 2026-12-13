@@ -115,52 +115,35 @@
       "commentedBy": "@X1miyaStudio"
     },
     "CP_qoa179k4": {
-      "status": "queued_comment",
+      "status": "commented",
       "confidence": "MEDIUM",
       "projectId": "guess-voice-1",
       "channel": "Stacy Play",
       "title": "УГАДАЙ МАЙНКРАФТЕРА ПО ГОЛОСУ",
       "publishedAt": "2026-12-13",
-      "commented": false,
+      "commented": true,
       "draft": "Привет от X1miyaStudio! Очень приятно видеть твой ролик по нашей карте «Угадай майнкрафтера по голосу». Если захочется заглянуть ещё раз, у нас уже вышел ремастер V3.0 под Java 1.21.11 без OptiFine, где 30 уровней, 90 ютуберов и 3D-радио.",
       "foundAt": "2026-12-13T20:12:29Z",
       "queuedAt": "2026-12-13T20:13:38Z",
       "addedToSite": true,
-      "addedAt": "2026-12-13T20:13:40Z"
+      "addedAt": "2026-12-13T20:13:40Z",
+      "commentedBy": "@X1miyaStudio"
     },
     "hWlLeYxnOqg": {
-      "status": "queued_comment",
+      "status": "commented",
       "confidence": "MEDIUM",
       "projectId": "guess-voice-1",
       "channel": "Гриша",
       "title": "Угадай майнкрафтера по голосу Minecraft ",
       "publishedAt": "2026-12-13",
-      "commented": false,
+      "commented": true,
       "draft": "Привет, Гриша! Спасибо за видео по нашей карте, было очень приятно увидеть её у тебя на канале. Кстати, если захочется вернуться к ней снова, у нас вышел ремастер V3.0 для Java 1.21.11 без OptiFine с 30 уровнями, 90 ютуберами и 3D-радио.",
       "foundAt": "2026-12-13T20:12:29Z",
       "queuedAt": "2026-12-13T20:13:49Z",
       "addedToSite": true,
-      "addedAt": "2026-12-13T20:13:48Z"
+      "addedAt": "2026-12-13T20:13:48Z",
+      "commentedBy": "@X1miyaStudio"
     }
   },
-  "commentQueue": [
-    {
-      "videoId": "CP_qoa179k4",
-      "projectId": "guess-voice-1",
-      "title": "УГАДАЙ МАЙНКРАФТЕРА ПО ГОЛОСУ",
-      "channel": "Stacy Play",
-      "createdAt": "2026-12-13",
-      "draft": "Привет от X1miyaStudio! Очень приятно видеть твой ролик по нашей карте «Угадай майнкрафтера по голосу». Если захочется заглянуть ещё раз, у нас уже вышел ремастер V3.0 под Java 1.21.11 без OptiFine, где 30 уровней, 90 ютуберов и 3D-радио.",
-      "queuedAt": "2026-12-13T20:13:38Z"
-    },
-    {
-      "videoId": "hWlLeYxnOqg",
-      "projectId": "guess-voice-1",
-      "title": "Угадай майнкрафтера по голосу Minecraft ",
-      "channel": "Гриша",
-      "createdAt": "2026-12-13",
-      "draft": "Привет, Гриша! Спасибо за видео по нашей карте, было очень приятно увидеть её у тебя на канале. Кстати, если захочется вернуться к ней снова, у нас вышел ремастер V3.0 для Java 1.21.11 без OptiFine с 30 уровнями, 90 ютуберами и 3D-радио.",
-      "queuedAt": "2026-12-13T20:13:49Z"
-    }
-  ]
+  "commentQueue": []
 }
