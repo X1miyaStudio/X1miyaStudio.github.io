@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T18:43:36Z",
+  "updatedAt": "2026-12-13T20:13:40Z",
   "reviews": [
     {
       "id": "rev_mxca4vze",
@@ -11,6 +11,14 @@
     }
   ],
   "playthroughs": [
+    {
+      "id": "pt_rad_CP_qoa",
+      "projectId": "guess-voice-1",
+      "videoId": "CP_qoa179k4",
+      "title": "УГАДАЙ МАЙНКРАФТЕРА ПО ГОЛОСУ",
+      "channel": "Stacy Play",
+      "createdAt": "2026-12-13"
+    },
     {
       "id": "pt_rad_KajzgA",
       "projectId": "guess-voice-2",
