@@ -4,22 +4,21 @@ X1miyaStudio Cloud YouTube Radar
 Runs on GitHub Actions (and locally for dry-run testing) using YouTube Data API v3.
 
 Pipeline:
-  1. Searches YouTube via search.list (order=date, publishedAfter) across studio queries.
-  2. Filters out videos already in data/community.json, data/radar-state.json,
+  1. Re-checks existing commentQueue in data/radar-state.json and prunes videos that
+     already received a studio comment (or have comments disabled).
+  2. Searches YouTube via search.list (order=date, publishedAfter) across studio queries.
+  3. Filters out videos already in data/community.json, data/radar-state.json,
      videos from studio's own channels, and pre-studio videos (< 2023-03-23).
-  3. Fetches full snippets & statistics via videos.list (1 quota unit per 50 videos).
-  4. Classifies HIGH (exact link/ID/brand match) vs MEDIUM (title match).
-  5. Checks commentThreads.list (1 quota unit per video) to see if @X1miya /
+  4. Fetches full snippets & statistics via videos.list (1 quota unit per 50 videos).
+  5. Classifies HIGH (URL/slug/brand match) vs MEDIUM (title match).
+  6. Checks commentThreads.list (1 quota unit per video) to see if @X1miya /
      @X1miyaStudio / @ChaoticX1miya already commented.
-  6. Optionally drafts a natural anti-AI-slop comment via Gemini API (if GEMINI_API_KEY is set).
-  7. Sends Telegram moderation cards with inline buttons handled by X1miyaStudio-Site-Worker:
-     - `radar:add`    -> adds video to data/community.json + marks added in radar-state.json
-     - `radar:queue`  -> adds video + draft to radar-state.json commentQueue
-     - `radar:ignore` -> marks video ignored in radar-state.json
+  7. Optionally drafts a natural anti-AI-slop comment via Gemini API (if GEMINI_API_KEY is set).
+  8. Sends clean Telegram moderation cards (no raw base64 block!) with inline buttons
+     handled by X1miyaStudio-Site-Worker (`radar:add:<vid>`, `radar:queue:<vid>`, `radar:ignore:<vid>`).
 """
 
 import argparse
-import base64
 import json
 import os
 import re
@@ -35,9 +34,8 @@ COMMUNITY_JSON = ROOT / "data" / "community.json"
 RADAR_STATE_JSON = ROOT / "data" / "radar-state.json"
 
 STUDIO_FOUNDING_DATE = "2023-03-23"
-META_OPEN = "<<<XS_META>>>"
-META_CLOSE = "<<<END_XS_META>>>"
 PREVIEW_DELIMITER = "────────────────────"
+DEFAULT_GEMINI_MODEL = "gemini-3-flash-preview"
 
 MY_CHANNELS = {
     "UCs6BaQB3Su290GD9frFH3qg": "@X1miya",
@@ -47,26 +45,25 @@ MY_CHANNELS = {
 
 # 9 targeted queries = 900 quota units per run (1,800/day at 2 runs/day out of 40,000)
 SEARCH_QUERIES = [
-    "X1miyaStudio OR ХимияСтудио",
+    "X1miyaStudio | ХимияСтудио",
     "X1miya майнкрафт",
-    '"Угадай майнкрафтера по голосу"',
-    '"Угадай майнкрафтера по фото"',
+    '"угадай майнкрафтера по голосу" | "угадай ютубера по голосу" майнкрафт',
+    '"угадай майнкрафтера по фото" | "угадай ютубера по фото" майнкрафт',
     '"Secret Hidden Buttons" minecraft',
-    '"Симулятор шахтера" OR "Симулятор флеша" OR "Симулятор лесоруба" OR "Симулятор муравья" майнкрафт',
-    '"Эффект Манделы" OR "SalvationPoint" OR "Комбинация" майнкрафт карта',
-    '"Visual Drops" OR "Better Blast Furnace" OR "Explosion Item" OR "Lactose" minecraft',
-    "165529 OR 169045 OR 168990 OR 166663 OR 166817 minecraft",
+    '"Симулятор шахтера" | "Симулятор флеша" | "Симулятор лесоруба" | "Симулятор муравья" майнкрафт',
+    '"Эффект Манделы" | "SalvationPoint" | "Комбинация" майнкрафт карта',
+    '"Visual Drops" | "Better Blast Furnace" | "Explosion Item" | "Lactose" minecraft',
+    "minecraft-inside 165529 | 169045 | 168990 | 166663 | 166817",
 ]
 
-STRONG_URL_OR_ID_SIGNATURES = {
+# Matched strictly inside minecraft-inside.ru URLs to prevent false matches on random numbers
+MCI_ID_TO_PROJECT = {
     "165529": "guess-voice-1",
     "166817": "guess-voice-2",
     "168990": "guess-voice-3",
     "169045": "guess-photo-1",
     "166663": "secret-hidden-buttons",
-    "secret-hidden-buttons": "secret-hidden-buttons",
     "168088": "combination",
-    "worlds/combination": "combination",
     "167340": "flash-simulator",
     "166697": "lumberjack-simulator",
     "165901": "miner-simulator",
@@ -74,8 +71,13 @@ STRONG_URL_OR_ID_SIGNATURES = {
     "171857": "mandela-effect",
     "172397": "salvation-point",
     "179066": "better-blast-furnace",
-    "better-blast-furnace": "better-blast-furnace",
     "194873": "vdac",
+}
+
+STRONG_SLUG_SIGNATURES = {
+    "secret-hidden-buttons": "secret-hidden-buttons",
+    "worlds/combination": "combination",
+    "better-blast-furnace": "better-blast-furnace",
     "visual-drops-and-cosmetics": "vdac",
     "explosion-item": "explosion-item",
     "lactose-intolerance": "lactose",
@@ -151,7 +153,7 @@ PROJECT_INFO = {
 
 
 def http_json(url, method="GET", headers=None, payload=None, timeout=20):
-    hdrs = {"User-Agent": "X1miyaStudio-YTRadar/1.0", **(headers or {})}
+    hdrs = {"User-Agent": "X1miyaStudio-YTRadar/1.1", **(headers or {})}
     data = None
     if payload is not None:
         data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -215,13 +217,20 @@ def classify_video(snip):
     desc = snip.get("description") or ""
     tags = " ".join(snip.get("tags") or [])
     blob = f"{title}\n{desc}\n{tags}".lower()
+    has_mc = ("майнкрафт" in blob) or ("minecraft" in blob)
 
     reasons = []
     guessed_project = None
 
-    for sig, proj in STRONG_URL_OR_ID_SIGNATURES.items():
-        if sig in blob:
-            reasons.append(f"url/id:{sig}")
+    for mci_id, proj in MCI_ID_TO_PROJECT.items():
+        if re.search(rf"minecraft-inside\.ru/[^\s]*\b{mci_id}\b", blob):
+            reasons.append(f"mci:{mci_id}")
+            if not guessed_project or guessed_project == "studio-general":
+                guessed_project = proj
+
+    for slug, proj in STRONG_SLUG_SIGNATURES.items():
+        if slug in blob:
+            reasons.append(f"slug:{slug}")
             if not guessed_project or guessed_project == "studio-general":
                 guessed_project = proj
 
@@ -233,28 +242,36 @@ def classify_video(snip):
         reasons.append("brand:химстудио")
 
     if not guessed_project or guessed_project == "studio-general":
-        if "угадай майнкрафтера по фото" in blob:
+        is_part2 = bool(re.search(r"(?:часть\s*2|2\s*часть|\b2ч\b)", blob))
+        is_part3 = bool(re.search(r"(?:часть\s*3|3\s*часть|\b3ч\b)", blob))
+        if (
+            "угадай майнкрафтера по фото" in blob
+            or ("угадай" in blob and "по фото" in blob and has_mc and ("ютубер" in blob or "игрок" in blob or "блогер" in blob))
+        ):
             reasons.append("title:guess-photo")
-            guessed_project = "guess-photo-2" if ("часть 2" in blob or "2 часть" in blob) else "guess-photo-1"
-        elif "угадай майнкрафтера по голосу" in blob:
+            guessed_project = "guess-photo-2" if is_part2 else "guess-photo-1"
+        elif (
+            "угадай майнкрафтера по голосу" in blob
+            or ("угадай" in blob and "по голосу" in blob and has_mc and ("ютубер" in blob or "блогер" in blob or "майнкрафтер" in blob))
+        ):
             reasons.append("title:guess-voice")
-            if "часть 3" in blob or "3 часть" in blob:
+            if is_part3:
                 guessed_project = "guess-voice-3"
-            elif "часть 2" in blob or "2 часть" in blob:
+            elif is_part2:
                 guessed_project = "guess-voice-2"
             else:
                 guessed_project = "guess-voice-1"
-        elif "secret hidden buttons" in blob and "minecraft" in blob:
+        elif "secret hidden buttons" in blob and has_mc:
             reasons.append("title:shb")
             guessed_project = "secret-hidden-buttons"
-        elif "salvationpoint" in blob and "minecraft" in blob:
+        elif "salvationpoint" in blob and has_mc:
             reasons.append("title:salvationpoint")
             guessed_project = "salvation-point"
-        elif "эффект манделы" in blob and "майнкрафт" in blob and "карта" in blob:
+        elif "эффект манделы" in blob and has_mc and "карта" in blob:
             reasons.append("title:mandela-effect")
             guessed_project = "mandela-effect"
 
-    if any(r.startswith("url/id:") or r.startswith("brand:") for r in reasons):
+    if any(r.startswith(("mci:", "slug:", "brand:")) for r in reasons):
         confidence = "HIGH"
     elif reasons:
         confidence = "MEDIUM"
@@ -288,7 +305,6 @@ def check_my_comment(yt, video_id):
                     return MY_CHANNELS[r_id]
         return False
     except urllib.error.HTTPError as he:
-        # 403 commentsDisabled or 404 videoNotFound
         if he.code in (403, 404):
             return "disabled"
         return "error"
@@ -309,10 +325,11 @@ def generate_comment_draft(gemini_key, model, video_info):
         "который снял ролик по проекту студии.\n"
         "ПРАВИЛА:\n"
         "- Пиши на языке видео (русский для RU, английский для EN).\n"
-        "- 2–4 коротких естественных предложения, от первого лица (разработчик/студия), без ИИ-штампов, "
+        "- 2–3 коротких естественных предложения, от первого лица (разработчик/студия), без ИИ-штампов, "
         "без длинных тире `—`, без фраз «уникальный опыт», «невероятное приключение», «вышел на новый уровень».\n"
-        "- НЕ выдумывай конкретные события из ролика, которых нет в заголовке или описании! "
-        "Опирайся только на заголовок, описание и факт обновления карты, если он уместен.\n"
+        "- НЕ выдумывай конкретные события из ролика, которых нет в заголовке или описании, "
+        "и не утверждай, что игрок играл в старую версию, если это не ясно из описания.\n"
+        "- Если упоминаешь версию Minecraft — пиши её строго как в справке (например, 1.21.11, не сокращай).\n"
         "- БЕЗ ссылок (чтобы YouTube не кинул в спам).\n\n"
         f"Проект: {proj_title} ({proj_id})\n"
         f"Справка по проекту: {proj_hint}\n"
@@ -330,14 +347,25 @@ def generate_comment_draft(gemini_key, model, video_info):
             method="POST",
             payload={
                 "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0.65, "maxOutputTokens": 260},
+                "generationConfig": {
+                    "temperature": 0.65,
+                    "maxOutputTokens": 400,
+                    "thinkingConfig": {"thinkingBudget": 0},
+                },
             },
             timeout=20,
         )
         parts = (((res.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [])
-        text = "".join(p.get("text", "") for p in parts).strip()
+        text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
+        if not text:
+            print(f"  [gemini] WARN empty output ({model}) for {video_info['videoId']}")
         return text[:450]
-    except Exception:
+    except urllib.error.HTTPError as he:
+        err_body = he.read().decode("utf-8", errors="ignore")[:180]
+        print(f"  [gemini] WARN HTTP {he.code} ({model}) for {video_info['videoId']}: {err_body}")
+        return ""
+    except Exception as exc:
+        print(f"  [gemini] WARN ({model}) for {video_info['videoId']}: {exc}")
         return ""
 
 
@@ -354,21 +382,6 @@ def send_telegram_card(bot_token, chat_id, video_info):
     else:
         comment_str = f"✅ Уже есть ({commented})"
 
-    meta_payload = {
-        "source": "yt_radar",
-        "id": f"pt_rad_{vid[:6]}",
-        "projectId": proj_id,
-        "projectTitle": proj_title,
-        "videoId": vid,
-        "title": video_info["title"][:110],
-        "channel": video_info["channel"][:60],
-        "createdAt": video_info["publishedAt"],
-        "confidence": video_info["confidence"],
-        "commented": bool(commented and commented not in ("disabled", "error")),
-        "draft": video_info.get("draft", ""),
-    }
-    encoded_meta = base64.b64encode(json.dumps(meta_payload, ensure_ascii=False).encode("utf-8")).decode("ascii")
-
     lines = [
         f"📡 РАДАР YOUTUBE · {conf_label}",
         PREVIEW_DELIMITER,
@@ -382,17 +395,16 @@ def send_telegram_card(bot_token, chat_id, video_info):
     ]
     if video_info.get("draft"):
         lines.extend(["", "💬 Черновик коммента:", video_info["draft"]])
-    lines.extend(["", f"{META_OPEN}{encoded_meta}{META_CLOSE}"])
 
     row1 = []
     if proj_id != "unknown":
-        row1.append({"text": "➕ На сайт", "callback_data": "radar:add"})
+        row1.append({"text": "➕ На сайт", "callback_data": f"radar:add:{vid}"})
     if commented is False:
-        row1.append({"text": "💬 В очередь комментов", "callback_data": "radar:queue"})
+        row1.append({"text": "💬 В очередь комментов", "callback_data": f"radar:queue:{vid}"})
     keyboard = []
     if row1:
         keyboard.append(row1)
-    keyboard.append([{"text": "⏭ Игнор навсегда", "callback_data": "radar:ignore"}])
+    keyboard.append([{"text": "⏭ Игнор навсегда", "callback_data": f"radar:ignore:{vid}"}])
 
     res = http_json(
         f"https://api.telegram.org/bot{bot_token}/sendMessage",
@@ -407,6 +419,37 @@ def send_telegram_card(bot_token, chat_id, video_info):
     )
     if not res.get("ok"):
         raise RuntimeError(f"Telegram sendMessage failed: {res}")
+
+
+def prune_comment_queue(yt, state, dry_run=False):
+    """Re-checks queued videos and drops any that already have a studio comment."""
+    queue = state.get("commentQueue") or []
+    if not queue:
+        return 0
+    seen = state.setdefault("seen", {})
+    kept = []
+    pruned = 0
+    for q in queue:
+        vid = q.get("videoId")
+        if not vid:
+            continue
+        status = check_my_comment(yt, vid)
+        if status not in (False, "error"):
+            pruned += 1
+            print(f"  [queue-prune] {vid} ({q.get('channel')}) -> {status}")
+            if not dry_run:
+                entry = seen.setdefault(vid, {})
+                if status == "disabled":
+                    entry["status"] = "disabled"
+                else:
+                    entry["status"] = "commented"
+                    entry["commented"] = True
+                    entry["commentedBy"] = status
+        else:
+            kept.append(q)
+    if not dry_run and pruned:
+        state["commentQueue"] = kept
+    return pruned
 
 
 def load_json(path, default):
@@ -453,13 +496,17 @@ def main():
     tg_token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     tg_chat_id = os.environ.get("TELEGRAM_ADMIN_CHAT_ID", "1256337585").strip() or "1256337585"
     gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    gemini_model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+    gemini_model = os.environ.get("GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL
 
     community = load_json(COMMUNITY_JSON, {"playthroughs": []})
     known_community_ids = {p.get("videoId") for p in community.get("playthroughs", []) if p.get("videoId")}
 
     state = load_json(RADAR_STATE_JSON, {"version": 1, "lastRunAt": None, "seen": {}, "commentQueue": []})
     seen = state.setdefault("seen", {})
+
+    pruned = prune_comment_queue(yt, state, dry_run=args.dry_run)
+    if pruned:
+        print(f"Pruned {pruned} already-commented video(s) from commentQueue.")
 
     published_after = compute_published_after(state, args.lookback_days)
     print(f"Radar scan window: publishedAfter={published_after} | known_community={len(known_community_ids)} | seen={len(seen)}")
@@ -529,7 +576,6 @@ def main():
                     "viewCount": int(stats.get("viewCount") or 0),
                 })
 
-    matched.sort(key=lambda x: (0 if x["confidence"] == "HIGH" else 1, x["publishedAt"]), reverse=False)
     # Prioritize HIGH first, newest first within each tier
     matched.sort(key=lambda x: x["publishedAt"], reverse=True)
     matched.sort(key=lambda x: 0 if x["confidence"] == "HIGH" else 1)
@@ -550,24 +596,26 @@ def main():
         else:
             m["draft"] = ""
 
-        # Skip pure collab mentions if already commented
-        if m["projectId"] == "unknown" and m["commented"] not in (False,):
-            print(f"  [skip-collab-commented] {m['videoId']} | {m['channel']} | {m['title']}")
+        # Skip pure collab mentions if already commented or comments disabled
+        if m["projectId"] == "unknown" and m["commented"] not in (False, "error"):
+            print(f"  [skip-collab] {m['videoId']} | {m['channel']} | commented={m['commented']} | {m['title']}")
             if not args.dry_run:
                 seen[m["videoId"]] = {
-                    "status": "commented_mention",
+                    "status": "disabled_mention" if m["commented"] == "disabled" else "commented_mention",
                     "confidence": m["confidence"],
                     "projectId": m["projectId"],
                     "channel": m["channel"],
                     "title": m["title"][:110],
                     "publishedAt": m["publishedAt"],
+                    "commented": m["commented"] != "disabled",
                     "foundAt": now_iso,
                 }
             continue
 
         print(
             f"  [MATCH {m['confidence']}] {m['publishedAt']} | {m['projectId']} | "
-            f"{m['channel']} | views={m['viewCount']} | commented={m['commented']} | {m['title']}"
+            f"{m['channel']} | views={m['viewCount']} | commented={m['commented']} | "
+            f"draft={bool(m['draft'])} | {m['title']}"
         )
 
         if not args.dry_run:
@@ -578,10 +626,11 @@ def main():
                 "status": "notified",
                 "confidence": m["confidence"],
                 "projectId": m["projectId"],
-                "channel": m["channel"],
+                "channel": m["channel"][:60],
                 "title": m["title"][:110],
                 "publishedAt": m["publishedAt"],
                 "commented": bool(m["commented"] and m["commented"] not in ("disabled", "error")),
+                "draft": m["draft"],
                 "foundAt": now_iso,
             }
             notified_count += 1
@@ -592,7 +641,7 @@ def main():
             json.dump(state, f, ensure_ascii=False, indent=2)
             f.write("\n")
 
-    print(f"Done. Quota used: {yt.quota_used} | Telegram cards sent: {notified_count}")
+    print(f"Done. Quota used: {yt.quota_used} | Pruned: {pruned} | Telegram cards sent: {notified_count}")
 
 
 if __name__ == "__main__":

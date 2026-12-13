@@ -3,182 +3,117 @@
   "lastRunAt": "2026-12-12T23:31:18Z",
   "seen": {
     "KajzgAb9Jac": {
-      "status": "queued_comment",
+      "status": "commented",
       "confidence": "HIGH",
-      "projectId": "guess-photo-1",
+      "projectId": "guess-voice-2",
       "channel": "Abadon",
       "title": "Угадываем майнкрафтеров по голосу с Иванчиком",
       "publishedAt": "2026-11-09",
-      "commented": false,
+      "commented": true,
       "foundAt": "2026-12-12T23:31:18Z",
       "addedToSite": true,
       "addedAt": "2026-12-12T23:34:06Z",
-      "queuedAt": "2026-12-12T23:34:09Z"
+      "queuedAt": "2026-12-12T23:34:09Z",
+      "commentedBy": "@X1miyaStudio"
     },
     "wbGgJJy7A0c": {
-      "status": "queued_comment",
+      "status": "commented",
       "confidence": "HIGH",
       "projectId": "guess-voice-1",
       "channel": "Mio_472",
       "title": "Майнкрафт но я пытаюсь угадать майнкрафтера по голосу #актив #minecraft #anime #реки #майнкрафт",
       "publishedAt": "2024-05-24",
-      "commented": false,
+      "commented": true,
       "foundAt": "2026-12-12T23:31:18Z",
       "addedToSite": true,
       "addedAt": "2026-12-12T23:33:53Z",
-      "queuedAt": "2026-12-12T23:33:59Z"
+      "queuedAt": "2026-12-12T23:33:59Z",
+      "commentedBy": "@X1miyaStudio"
     },
     "4vatfjBSpfI": {
-      "status": "queued_comment",
+      "status": "commented",
       "confidence": "HIGH",
       "projectId": "guess-voice-1",
       "channel": "Eng_Tik_Yt",
       "title": "угадал всех ютуберов в майнкрафт??",
       "publishedAt": "2024-05-14",
-      "commented": false,
+      "commented": true,
       "foundAt": "2026-12-12T23:31:18Z",
       "addedToSite": true,
       "addedAt": "2026-12-12T23:33:42Z",
-      "queuedAt": "2026-12-12T23:33:47Z"
+      "queuedAt": "2026-12-12T23:33:47Z",
+      "commentedBy": "@X1miyaStudio"
     },
     "P5Se-CyCveg": {
-      "status": "queued_comment",
+      "status": "commented",
       "confidence": "HIGH",
       "projectId": "guess-voice-2",
       "channel": "BUBLICK [Бублик]",
       "title": "#shorts  #denbro #minecrafters  #minecraft #1346 #games #gaming #minecraftshorts #cristalix",
       "publishedAt": "2023-06-04",
-      "commented": false,
+      "commented": true,
       "foundAt": "2026-12-12T23:31:18Z",
       "addedToSite": true,
       "addedAt": "2026-12-12T23:33:25Z",
-      "queuedAt": "2026-12-12T23:33:29Z"
+      "queuedAt": "2026-12-12T23:33:29Z",
+      "commentedBy": "@X1miyaStudio"
     },
     "2JNH2is4pEA": {
-      "status": "queued_comment",
+      "status": "commented",
       "confidence": "MEDIUM",
       "projectId": "guess-voice-1",
       "channel": "VEL00R",
       "title": "😀Я угадал популярных майнкрафтеров по голосу в майнкрафт!",
       "publishedAt": "2026-12-12",
-      "commented": false,
+      "commented": true,
       "foundAt": "2026-12-12T23:31:18Z",
       "addedToSite": true,
       "addedAt": "2026-12-12T23:33:17Z",
-      "queuedAt": "2026-12-12T23:33:22Z"
+      "queuedAt": "2026-12-12T23:33:22Z",
+      "commentedBy": "@X1miyaStudio"
     },
     "npEoiXc52W8": {
-      "status": "queued_comment",
+      "status": "commented",
       "confidence": "MEDIUM",
       "projectId": "guess-voice-2",
       "channel": "Maks_Boom",
       "title": "Майнкрафт но угадай Майнкрафтера по голосу часть 2",
       "publishedAt": "2026-12-04",
-      "commented": false,
+      "commented": true,
       "foundAt": "2026-12-12T23:31:18Z",
       "addedToSite": true,
       "addedAt": "2026-12-12T23:32:51Z",
-      "queuedAt": "2026-12-12T23:33:08Z"
+      "queuedAt": "2026-12-12T23:33:08Z",
+      "commentedBy": "@X1miyaStudio"
     },
     "u_TN9jens_U": {
-      "status": "queued_comment",
+      "status": "commented",
       "confidence": "MEDIUM",
       "projectId": "guess-voice-2",
       "channel": "Graff",
       "title": "!УГАДАЙ МАЙНКРАФТЕРА ПО ГОЛОСУ часть 2!",
       "publishedAt": "2026-11-28",
-      "commented": false,
+      "commented": true,
       "foundAt": "2026-12-12T23:31:18Z",
       "addedToSite": true,
       "addedAt": "2026-12-12T23:32:36Z",
-      "queuedAt": "2026-12-12T23:32:47Z"
+      "queuedAt": "2026-12-12T23:32:47Z",
+      "commentedBy": "@X1miyaStudio"
     },
     "lU2WrcNyXxY": {
-      "status": "queued_comment",
+      "status": "commented",
       "confidence": "MEDIUM",
       "projectId": "guess-voice-1",
       "channel": "Graff",
       "title": "!Угадай майнкрафтера по голосу!",
       "publishedAt": "2026-11-25",
-      "commented": false,
+      "commented": true,
       "foundAt": "2026-12-12T23:31:18Z",
       "queuedAt": "2026-12-12T23:32:28Z",
       "addedToSite": true,
-      "addedAt": "2026-12-12T23:32:33Z"
+      "addedAt": "2026-12-12T23:32:33Z",
+      "commentedBy": "@X1miyaStudio"
     }
   },
-  "commentQueue": [
-    {
-      "videoId": "lU2WrcNyXxY",
-      "projectId": "guess-voice-1",
-      "title": "!Угадай майнкрафтера по голосу!",
-      "channel": "Graff",
-      "createdAt": "2026-11-25",
-      "draft": "",
-      "queuedAt": "2026-12-12T23:32:28Z"
-    },
-    {
-      "videoId": "u_TN9jens_U",
-      "projectId": "guess-voice-2",
-      "title": "!УГАДАЙ МАЙНКРАФТЕРА ПО ГОЛОСУ часть 2!",
-      "channel": "Graff",
-      "createdAt": "2026-11-28",
-      "draft": "",
-      "queuedAt": "2026-12-12T23:32:47Z"
-    },
-    {
-      "videoId": "npEoiXc52W8",
-      "projectId": "guess-voice-2",
-      "title": "Майнкрафт но угадай Майнкрафтера по голосу часть 2",
-      "channel": "Maks_Boom",
-      "createdAt": "2026-12-04",
-      "draft": "",
-      "queuedAt": "2026-12-12T23:33:08Z"
-    },
-    {
-      "videoId": "2JNH2is4pEA",
-      "projectId": "guess-voice-1",
-      "title": "😀Я угадал популярных майнкрафтеров по голосу в майнкрафт!",
-      "channel": "VEL00R",
-      "createdAt": "2026-12-12",
-      "draft": "",
-      "queuedAt": "2026-12-12T23:33:22Z"
-    },
-    {
-      "videoId": "P5Se-CyCveg",
-      "projectId": "guess-voice-2",
-      "title": "#shorts  #denbro #minecrafters  #minecraft #1346 #games #gaming #minecraftshorts #cristalix",
-      "channel": "BUBLICK [Бублик]",
-      "createdAt": "2023-06-04",
-      "draft": "",
-      "queuedAt": "2026-12-12T23:33:29Z"
-    },
-    {
-      "videoId": "4vatfjBSpfI",
-      "projectId": "guess-voice-1",
-      "title": "угадал всех ютуберов в майнкрафт??",
-      "channel": "Eng_Tik_Yt",
-      "createdAt": "2024-05-14",
-      "draft": "",
-      "queuedAt": "2026-12-12T23:33:47Z"
-    },
-    {
-      "videoId": "wbGgJJy7A0c",
-      "projectId": "guess-voice-1",
-      "title": "Майнкрафт но я пытаюсь угадать майнкрафтера по голосу #актив #minecraft #anime #реки #майнкрафт",
-      "channel": "Mio_472",
-      "createdAt": "2024-05-24",
-      "draft": "",
-      "queuedAt": "2026-12-12T23:33:59Z"
-    },
-    {
-      "videoId": "KajzgAb9Jac",
-      "projectId": "guess-photo-1",
-      "title": "Угадываем майнкрафтеров по голосу с Иванчиком",
-      "channel": "Abadon",
-      "createdAt": "2026-11-09",
-      "draft": "",
-      "queuedAt": "2026-12-12T23:34:09Z"
-    }
-  ]
+  "commentQueue": []
 }
