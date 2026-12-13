@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T20:13:40Z",
+  "updatedAt": "2026-12-13T20:13:48Z",
   "reviews": [
     {
       "id": "rev_mxca4vze",
@@ -11,6 +11,14 @@
     }
   ],
   "playthroughs": [
+    {
+      "id": "pt_rad_hWlLeY",
+      "projectId": "guess-voice-1",
+      "videoId": "hWlLeYxnOqg",
+      "title": "Угадай майнкрафтера по голосу Minecraft ",
+      "channel": "Гриша",
+      "createdAt": "2026-12-13"
+    },
     {
       "id": "pt_rad_CP_qoa",
       "projectId": "guess-voice-1",
