@@ -35,7 +35,13 @@ RADAR_STATE_JSON = ROOT / "data" / "radar-state.json"
 
 STUDIO_FOUNDING_DATE = "2023-03-23"
 PREVIEW_DELIMITER = "────────────────────"
-DEFAULT_GEMINI_MODEL = "gemini-3-flash-preview"
+DEFAULT_GEMINI_MODEL = "gemini-4-hydrogen"
+GEMINI_FALLBACK_MODELS = [
+    "gemini-4-hydrogen",
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3-flash-preview",
+]
 
 MY_CHANNELS = {
     "UCs6BaQB3Su290GD9frFH3qg": "@X1miya",
@@ -337,36 +343,43 @@ def generate_comment_draft(gemini_key, model, video_info):
         f"Название видео: {video_info['title']}\n"
         f"Описание видео (фрагмент):\n{video_info['description'][:700]}\n"
     )
-    url = (
-        f"https://generativelanguage.googleapis.com/v1beta/models/"
-        f"{urllib.parse.quote(model)}:generateContent?key={urllib.parse.quote(gemini_key)}"
-    )
-    try:
-        res = http_json(
-            url,
-            method="POST",
-            payload={
-                "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                "generationConfig": {
-                    "temperature": 0.65,
-                    "maxOutputTokens": 400,
-                    "thinkingConfig": {"thinkingBudget": 0},
-                },
-            },
-            timeout=20,
+    chain = []
+    for m in [model, *GEMINI_FALLBACK_MODELS]:
+        m = (m or "").strip()
+        if m and m not in chain:
+            chain.append(m)
+
+    for candidate in chain:
+        url = (
+            f"https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{urllib.parse.quote(candidate)}:generateContent?key={urllib.parse.quote(gemini_key)}"
         )
-        parts = (((res.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [])
-        text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
-        if not text:
-            print(f"  [gemini] WARN empty output ({model}) for {video_info['videoId']}")
-        return text[:450]
-    except urllib.error.HTTPError as he:
-        err_body = he.read().decode("utf-8", errors="ignore")[:180]
-        print(f"  [gemini] WARN HTTP {he.code} ({model}) for {video_info['videoId']}: {err_body}")
-        return ""
-    except Exception as exc:
-        print(f"  [gemini] WARN ({model}) for {video_info['videoId']}: {exc}")
-        return ""
+        gen_cfg = {"temperature": 0.65, "maxOutputTokens": 2048}
+        if "flash-lite" in candidate:
+            gen_cfg["thinkingConfig"] = {"thinkingLevel": "minimal"}
+        elif candidate.startswith(("gemini-4", "gemini-3")):
+            gen_cfg["thinkingConfig"] = {"thinkingLevel": "low"}
+        try:
+            res = http_json(
+                url,
+                method="POST",
+                payload={
+                    "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                    "generationConfig": gen_cfg,
+                },
+                timeout=20,
+            )
+            parts = (((res.get("candidates") or [{}])[0].get("content") or {}).get("parts") or [])
+            text = "".join(p.get("text", "") for p in parts if not p.get("thought")).strip()
+            if text:
+                return text[:450]
+            print(f"  [gemini] WARN empty output ({candidate}) for {video_info['videoId']}")
+        except urllib.error.HTTPError as he:
+            err_body = he.read().decode("utf-8", errors="ignore")[:160]
+            print(f"  [gemini] WARN HTTP {he.code} ({candidate}) for {video_info['videoId']}: {err_body}")
+        except Exception as exc:
+            print(f"  [gemini] WARN ({candidate}) for {video_info['videoId']}: {exc}")
+    return ""
 
 
 def send_telegram_card(bot_token, chat_id, video_info):
