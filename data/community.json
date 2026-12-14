@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T23:28:54Z",
+  "updatedAt": "2026-12-14T23:29:10Z",
   "reviews": [
     {
       "id": "rev_mxca4vze",
@@ -11,6 +11,14 @@
     }
   ],
   "playthroughs": [
+    {
+      "id": "pt_rad_DQG_KR",
+      "projectId": "guess-voice-1",
+      "videoId": "DQG_KRUpqlE",
+      "title": "ИГРАЮ В УГАДАЙ ЮТУБЕРА ПО ГОЛОСУ В МАЙНКРАФТ",
+      "channel": "Bublithawr",
+      "createdAt": "2026-12-02"
+    },
     {
       "id": "pt_rad_Hg1n3K",
       "projectId": "guess-voice-1",
