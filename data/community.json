@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T20:13:48Z",
+  "updatedAt": "2026-12-14T23:28:00Z",
   "reviews": [
     {
       "id": "rev_mxca4vze",
@@ -11,6 +11,14 @@
     }
   ],
   "playthroughs": [
+    {
+      "id": "pt_rad_EzSocf",
+      "projectId": "guess-voice-1",
+      "videoId": "EzSocfe8iPc",
+      "title": "УГАДАЙ ЮТУБЕРА ПО ГОЛОСУ В МАЙНКРАФТ КАК В СТАРЫЕ ДОБРЫЕ",
+      "channel": "LEVA STREAMS",
+      "createdAt": "2026-11-23"
+    },
     {
       "id": "pt_rad_hWlLeY",
       "projectId": "guess-voice-1",
