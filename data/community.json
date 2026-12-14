@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T23:28:50Z",
+  "updatedAt": "2026-12-14T23:28:54Z",
   "reviews": [
     {
       "id": "rev_mxca4vze",
@@ -11,6 +11,14 @@
     }
   ],
   "playthroughs": [
+    {
+      "id": "pt_rad_Hg1n3K",
+      "projectId": "guess-voice-1",
+      "videoId": "Hg1n3KcbNEc",
+      "title": "«Угадай ютубера по голосу в Майнкрафте!»",
+      "channel": "Тор⁴²",
+      "createdAt": "2026-12-02"
+    },
     {
       "id": "pt_rad_PoD4X8",
       "projectId": "guess-voice-1",
