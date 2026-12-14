@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T23:28:00Z",
+  "updatedAt": "2026-12-14T23:28:05Z",
   "reviews": [
     {
       "id": "rev_mxca4vze",
@@ -11,6 +11,14 @@
     }
   ],
   "playthroughs": [
+    {
+      "id": "pt_rad_uzI9Wg",
+      "projectId": "guess-voice-2",
+      "videoId": "uzI9WgRHiGQ",
+      "title": "😁Я угадал майнкрафтеров по голосу в майнкрафт.",
+      "channel": "VEL00R",
+      "createdAt": "2026-12-13"
+    },
     {
       "id": "pt_rad_EzSocf",
       "projectId": "guess-voice-1",
