@@ -49,17 +49,28 @@ MY_CHANNELS = {
     "UCDlVdhc4affhwTngHNXIJIw": "@ChaoticX1miya",
 }
 
-# 9 targeted queries = 900 quota units per run (1,800/day at 2 runs/day out of 40,000)
+# 16 clean queries without `|` or rigid quotes (YouTube Search API v3 breaks
+# Russian morphology on quotes and breaks publishedAfter/order=date on `|`).
+# 1,600 quota units/run = 3,200/day at 2 runs/day out of 40,000 daily quota (8%).
+MIN_LOOKBACK_DAYS = 7
+
 SEARCH_QUERIES = [
-    "X1miyaStudio | ХимияСтудио",
+    "X1miyaStudio",
+    "ХимияСтудио",
     "X1miya майнкрафт",
-    '"угадай майнкрафтера по голосу" | "угадай ютубера по голосу" майнкрафт',
-    '"угадай майнкрафтера по фото" | "угадай ютубера по фото" майнкрафт',
+    "угадай по голосу майнкрафт",
+    "угадай майнкрафтера по голосу",
+    "угадай по фото майнкрафт",
+    "угадай майнкрафтера по фото",
     '"Secret Hidden Buttons" minecraft',
-    '"Симулятор шахтера" | "Симулятор флеша" | "Симулятор лесоруба" | "Симулятор муравья" майнкрафт',
-    '"Эффект Манделы" | "SalvationPoint" | "Комбинация" майнкрафт карта',
-    '"Visual Drops" | "Better Blast Furnace" | "Explosion Item" | "Lactose" minecraft',
-    "minecraft-inside 165529 | 169045 | 168990 | 166663 | 166817",
+    "Симулятор шахтера майнкрафт карта",
+    "Симулятор флеша майнкрафт карта",
+    "Симулятор лесоруба майнкрафт карта",
+    "Симулятор муравья майнкрафт карта",
+    "Эффект Манделы майнкрафт карта",
+    "SalvationPoint minecraft",
+    "Visual Drops Cosmetics minecraft",
+    "Better Blast Furnace datapack minecraft",
 ]
 
 # Matched strictly inside minecraft-inside.ru URLs to prevent false matches on random numbers
@@ -78,6 +89,13 @@ MCI_ID_TO_PROJECT = {
     "172397": "salvation-point",
     "179066": "better-blast-furnace",
     "194873": "vdac",
+    "197322": "lactose",
+    "197777": "acid-rain",
+    "197778": "artisans-sockets",
+    "197779": "quickstack-plus",
+    "197780": "explosion-item",
+    "166590": "pvp-colors-64",
+    "168542": "warden-to-lukas",
 }
 
 STRONG_SLUG_SIGNATURES = {
@@ -85,9 +103,18 @@ STRONG_SLUG_SIGNATURES = {
     "worlds/combination": "combination",
     "better-blast-furnace": "better-blast-furnace",
     "visual-drops-and-cosmetics": "vdac",
+    "visual-drops-cosmetics": "vdac",
     "explosion-item": "explosion-item",
     "lactose-intolerance": "lactose",
+    "better-furnaces-bedrock": "bedrock-furnaces-id",
+    "ugadayu-maynkraftera-po-golosu": "guess-voice-1",
+    "ugaday-maynkraftera-po-golosu.-chast-2": "guess-voice-2",
+    "ugaday-maynkraftera-po-golosu-chast-3": "guess-voice-3",
+    "ugaday-maynkraftera-po-foto-chast-1": "guess-photo-1",
     "x1miyastudio.github.io": "studio-general",
+    "minecraft-inside.ru/user/x1miyastudio": "studio-general",
+    "modrinth.com/organization/x1miyastudio": "studio-general",
+    "curseforge.com/members/x1miyastudio": "studio-general",
 }
 
 PROJECT_INFO = {
@@ -149,11 +176,35 @@ PROJECT_INFO = {
     },
     "explosion-item": {
         "title": "Explosion Item",
-        "hint": "Датапак на Modrinth.",
+        "hint": "Датапак/мод на Modrinth и Minecraft Inside (также есть версия для Bedrock).",
     },
     "lactose": {
         "title": "Lactose Intolerance",
-        "hint": "Датапак на Modrinth.",
+        "hint": "Датапак/мод на Modrinth и Minecraft Inside (также есть версия для Bedrock).",
+    },
+    "acid-rain": {
+        "title": "Acid Rain (Кислотный дождь)",
+        "hint": "Датапак/мод на Minecraft Inside и аддон для Bedrock.",
+    },
+    "artisans-sockets": {
+        "title": "Artisan's Sockets",
+        "hint": "Датапак/мод на Minecraft Inside и аддон для Bedrock.",
+    },
+    "quickstack-plus": {
+        "title": "QuickStack+",
+        "hint": "Датапак/мод на Minecraft Inside и аддон для Bedrock.",
+    },
+    "bedrock-furnaces-id": {
+        "title": "Better Furnaces (Bedrock)",
+        "hint": "Аддон для Minecraft Bedrock на CurseForge.",
+    },
+    "pvp-colors-64": {
+        "title": "Ресурспаки всех цветов [64x64]",
+        "hint": "Набор PvP-ресурспаков на Minecraft Inside.",
+    },
+    "warden-to-lukas": {
+        "title": "Warden to Lukas",
+        "hint": "Ресурспак на Minecraft Inside.",
     },
 }
 
@@ -223,7 +274,8 @@ def classify_video(snip):
     desc = snip.get("description") or ""
     tags = " ".join(snip.get("tags") or [])
     blob = f"{title}\n{desc}\n{tags}".lower()
-    has_mc = ("майнкрафт" in blob) or ("minecraft" in blob)
+    title_low = title.lower()
+    has_mc = any(k in blob for k in ("майнкрафт", "minecraft", "minecrafter", "#mc"))
 
     reasons = []
     guessed_project = None
@@ -248,18 +300,14 @@ def classify_video(snip):
         reasons.append("brand:химстудио")
 
     if not guessed_project or guessed_project == "studio-general":
-        is_part2 = bool(re.search(r"(?:часть\s*2|2\s*часть|\b2ч\b)", blob))
-        is_part3 = bool(re.search(r"(?:часть\s*3|3\s*часть|\b3ч\b)", blob))
-        if (
-            "угадай майнкрафтера по фото" in blob
-            or ("угадай" in blob and "по фото" in blob and has_mc and ("ютубер" in blob or "игрок" in blob or "блогер" in blob))
-        ):
+        is_part2 = bool(re.search(r"(?:часть\s*2|2\s*часть|\bч\.?\s*2\b|\b2ч\b|\bpart\s*2\b)", blob))
+        is_part3 = bool(re.search(r"(?:часть\s*3|3\s*часть|\bч\.?\s*3\b|\b3ч\b|\bpart\s*3\b)", blob))
+        has_guess = bool(re.search(r"\bугад\w*", blob))
+        has_person = bool(re.search(r"майнкрафтер|ютубер|блогер|игрок|стример", blob))
+        if has_guess and re.search(r"по\s+фот[ок]", blob) and has_mc and has_person:
             reasons.append("title:guess-photo")
             guessed_project = "guess-photo-2" if is_part2 else "guess-photo-1"
-        elif (
-            "угадай майнкрафтера по голосу" in blob
-            or ("угадай" in blob and "по голосу" in blob and has_mc and ("ютубер" in blob or "блогер" in blob or "майнкрафтер" in blob))
-        ):
+        elif has_guess and re.search(r"по\s+голос", blob) and has_mc and has_person:
             reasons.append("title:guess-voice")
             if is_part3:
                 guessed_project = "guess-voice-3"
@@ -273,9 +321,42 @@ def classify_video(snip):
         elif "salvationpoint" in blob and has_mc:
             reasons.append("title:salvationpoint")
             guessed_project = "salvation-point"
-        elif "эффект манделы" in blob and has_mc and "карта" in blob:
+        elif "эффект манделы" in blob and has_mc and "карт" in blob:
             reasons.append("title:mandela-effect")
             guessed_project = "mandela-effect"
+        elif re.search(r"симулятор\s+шахт[её]ра", blob) and has_mc and "карт" in blob:
+            reasons.append("title:miner-simulator")
+            guessed_project = "miner-simulator"
+        elif re.search(r"симулятор\s+фл[еэ]ша", blob) and has_mc and "карт" in blob:
+            reasons.append("title:flash-simulator")
+            guessed_project = "flash-simulator"
+        elif re.search(r"симулятор\s+лесоруба", blob) and has_mc and "карт" in blob:
+            reasons.append("title:lumberjack-simulator")
+            guessed_project = "lumberjack-simulator"
+        elif re.search(r"симулятор\s+муравья", blob) and has_mc and "карт" in blob:
+            reasons.append("title:ant-simulator")
+            guessed_project = "ant-simulator"
+        elif "комбинация" in title_low and has_mc and "карт" in blob:
+            reasons.append("title:combination")
+            guessed_project = "combination"
+        elif "visual drops" in blob and has_mc and any(w in blob for w in ("cosmetic", "vdac", "datapack", "датапак", "modrinth")):
+            reasons.append("title:vdac")
+            guessed_project = "vdac"
+        elif "better blast furnace" in blob and has_mc and any(w in blob for w in ("datapack", "датапак", "modrinth", "minecraft-inside")):
+            reasons.append("title:better-blast-furnace")
+            guessed_project = "better-blast-furnace"
+        elif "explosion item" in blob and has_mc and any(w in blob for w in ("datapack", "датапак", "addon", "аддон", "modrinth", "bedrock")):
+            reasons.append("title:explosion-item")
+            guessed_project = "explosion-item"
+        elif "lactose intolerance" in blob and has_mc and any(w in blob for w in ("datapack", "датапак", "addon", "аддон", "modrinth", "bedrock")):
+            reasons.append("title:lactose")
+            guessed_project = "lactose"
+        elif ("artisan's sockets" in blob or "artisans sockets" in blob) and has_mc:
+            reasons.append("title:artisans-sockets")
+            guessed_project = "artisans-sockets"
+        elif "quickstack+" in blob and has_mc:
+            reasons.append("title:quickstack-plus")
+            guessed_project = "quickstack-plus"
 
     if any(r.startswith(("mci:", "slug:", "brand:")) for r in reasons):
         confidence = "HIGH"
@@ -477,10 +558,13 @@ def compute_published_after(state, lookback_days_arg):
     if lookback_days_arg is not None:
         dt = now - timedelta(days=max(1, int(lookback_days_arg)))
         return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    floor_dt = now - timedelta(days=MIN_LOOKBACK_DAYS)
     last_run = state.get("lastRunAt")
     if last_run:
         try:
             dt = datetime.fromisoformat(last_run.replace("Z", "+00:00")) - timedelta(hours=12)
+            # Always scan at least MIN_LOOKBACK_DAYS back to catch delayed YouTube Search indexing
+            dt = min(dt, floor_dt)
             return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
         except Exception:
             pass
