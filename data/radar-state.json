@@ -228,7 +228,7 @@
       "addedAt": "2026-12-14T23:28:54Z"
     },
     "DQG_KRUpqlE": {
-      "status": "notified",
+      "status": "added",
       "confidence": "MEDIUM",
       "projectId": "guess-voice-1",
       "channel": "Bublithawr",
@@ -236,7 +236,9 @@
       "publishedAt": "2026-12-02",
       "commented": false,
       "draft": "",
-      "foundAt": "2026-12-14T23:26:45Z"
+      "foundAt": "2026-12-14T23:26:45Z",
+      "addedToSite": true,
+      "addedAt": "2026-12-14T23:29:10Z"
     }
   },
   "commentQueue": [
