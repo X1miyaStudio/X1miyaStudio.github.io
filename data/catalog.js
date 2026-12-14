@@ -6,13 +6,13 @@ window.X1MIYA_CATALOG = {
   meta: {
     studioName: "X1miyaStudio",
     founded: "2023-03-23",
-    updated: "2026-12-14",
+    updated: "2026-12-15",
     siteUrl: "https://x1miyastudio.github.io",
     // Cloudflare Worker endpoint for reviews, playthroughs, contact form & Telegram moderation
     apiBaseUrl: "https://x1miya-site-api.x1miyastudio.workers.dev",
     stats: {
       downloads: "135K+",
-      projects: "26",
+      projects: "29",
       editions: "Java · Bedrock · MD2"
     }
   },
@@ -1061,6 +1061,7 @@ window.X1MIYA_CATALOG = {
       links: [
         { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/data-packs/acid-rain" },
         { platform: "pmc", label: "PMC", url: "https://www.planetminecraft.com/data-pack/acid-rain-1-21-11/" },
+        { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/197777/" },
         { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/Acid-Rain" }
       ]
     },
@@ -1102,6 +1103,7 @@ window.X1MIYA_CATALOG = {
         { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/data-packs/explosion-item" },
         { platform: "modrinth", label: "Modrinth", url: "https://modrinth.com/datapack/explosion-item" },
         { platform: "pmc", label: "PMC", url: "https://www.planetminecraft.com/data-pack/explosion-item-v2-1-21-11/" },
+        { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/197780/" },
         { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/Explosion-Item" }
       ]
     },
@@ -1141,6 +1143,7 @@ window.X1MIYA_CATALOG = {
       links: [
         { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/data-packs/artisans-sockets" },
         { platform: "pmc", label: "PMC", url: "https://www.planetminecraft.com/data-pack/artisan-s-sockets-1-21-11/" },
+        { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/197778/" },
         { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/Artisans-Sockets" }
       ]
     },
@@ -1179,6 +1182,7 @@ window.X1MIYA_CATALOG = {
       links: [
         { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/data-packs/quickstack" },
         { platform: "pmc", label: "PMC", url: "https://www.planetminecraft.com/data-pack/quickstack-1-21-11/" },
+        { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/197779/" },
         { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/QuickStackPlus" }
       ]
     },
@@ -1405,6 +1409,132 @@ window.X1MIYA_CATALOG = {
       },
       links: [
         { platform: "github", label: "GitHub Releases", url: "https://github.com/X1miyaStudio/QuickStackPlus-Bedrock/releases/latest" }
+      ]
+    },
+    {
+      id: "bedrock-artisans-sockets",
+      category: "bedrock",
+      featured: false,
+      version: "v1.0.0",
+      gameVersion: "Bedrock 1.21.90+ / 26.x",
+      languages: ["RU", "EN"],
+      players: { ru: "Выживание · RPG / Realms", en: "Survival · RPG / Realms" },
+      requirements: { ru: "Bedrock 1.21.90+ · .mcaddon · без экспериментов", en: "Bedrock 1.21.90+ · .mcaddon · no experiments" },
+      githubRepo: "X1miyaStudio/Artisans-Sockets-Bedrock",
+      cover: {
+        ru: "assets/covers/artisans-sockets.jpg",
+        en: "assets/covers/artisans-sockets.jpg"
+      },
+      title: {
+        ru: "Artisan's Sockets (Bedrock)",
+        en: "Artisan's Sockets (Bedrock)"
+      },
+      desc: {
+        ru: "Постоянная инкрустация 5 самоцветов на наковальне (авто-плавка, скорость, сила, живучесть, подводье) + команда /x1miya:sockets.",
+        en: "Permanent anvil gemstone socketing (Auto-Smelt, Speed, Strength, Vitality, Aqua) + /x1miya:sockets guide UI via stable Script API."
+      },
+      longDesc: {
+        ru: "Artisan's Sockets (Bedrock) переносит ковку самоцветов на наковальне в Minecraft Bedrock Edition 1.21.90+ / 26.x на стабильном Script API 2.1.0 без экспериментов.\n\nБрось на наковальню инструмент, оружие или броню и 1 самоцвет (Кварц, Аметист, Алмаз, Изумруд или Лазурит), чтобы навсегда получить авто-плавку руд, ускорение, силу, прилив здоровья, защиту от падения или подводную спешку.",
+        en: "Artisan's Sockets (Bedrock) brings Vanilla+ anvil gemstone socketing to Minecraft Bedrock Edition 1.21.90+ / 26.x on stable Script API 2.1.0 with zero experimental toggles.\n\nDrop any tool, weapon, or armor piece with 1 gemstone (Quartz, Amethyst, Diamond, Emerald, or Lapis) on an Anvil for permanent Auto-Smelt, Speed, Strength, Health Boost, Safe-Fall, or Aqua bonuses."
+      },
+      highlights: {
+        ru: [
+          "5 самоцветов с разными бонусами для инструментов и брони",
+          "Реальная авто-плавка руд и блоков кварцевым инструментом",
+          "Нативная команда /x1miya:sockets (EN/RU), ноль экспериментов"
+        ],
+        en: [
+          "5 gemstones with distinct tool/weapon & armor upgrade paths",
+          "True ore & block Auto-Smelting on Quartz-socketed tools",
+          "Native /x1miya:sockets menu (EN/RU) with zero experiments"
+        ]
+      },
+      links: [
+        { platform: "github", label: "GitHub Releases", url: "https://github.com/X1miyaStudio/Artisans-Sockets-Bedrock/releases/latest" }
+      ]
+    },
+    {
+      id: "bedrock-explosion-item",
+      category: "bedrock",
+      featured: false,
+      version: "v1.0.0",
+      gameVersion: "Bedrock 1.21.90+ / 26.x",
+      languages: ["RU", "EN"],
+      players: { ru: "Челлендж · Одиночка / Realms", en: "Challenge · Solo / Realms" },
+      requirements: { ru: "Bedrock 1.21.90+ · .mcaddon · без экспериментов", en: "Bedrock 1.21.90+ · .mcaddon · no experiments" },
+      githubRepo: "X1miyaStudio/Explosion-Item-Bedrock",
+      cover: {
+        ru: "assets/covers/explosion-item.jpg",
+        en: "assets/covers/explosion-item.jpg"
+      },
+      title: {
+        ru: "Explosion Item v2 (Bedrock)",
+        en: "Explosion Item v2 (Bedrock)"
+      },
+      desc: {
+        ru: "Выброшенные предметы взводят таймер и взрываются по ценности и стаку + режим Safe World через /x1miya:explosionitem.",
+        en: "Dropped items arm a live fuse and detonate by rarity & stack size + Safe World toggle via /x1miya:explosionitem."
+      },
+      longDesc: {
+        ru: "Explosion Item v2 (Bedrock) превращает каждый выброшенный предмет в тикающую взрывчатку с обратным отсчётом, защитой от лагов кратерного мусора и нативной командой /x1miya:explosionitem (Safe World, огонь, мощность 50–200%, EN/RU).\n\nОригинальный автор — Senior_Mixsily; порт на Bedrock Edition и поддержка — X1miyaStudio.",
+        en: "Explosion Item v2 (Bedrock) turns every dropped item into a ticking hazard with live countdown tags, crater debris lag protection, and a native /x1miya:explosionitem settings UI (Safe World, fire, 50–200% power, EN/RU).\n\nOriginal author: Senior_Mixsily; Bedrock Edition port & maintenance by X1miyaStudio."
+      },
+      highlights: {
+        ru: [
+          "Мощность взрыва и молнии масштабируются от ценности и размера стака",
+          "Защита от кратерного мусора для стабильных 20 TPS на телефонах",
+          "Нативная команда /x1miya:explosionitem с режимом Safe World"
+        ],
+        en: [
+          "Blast power & lightning scale with item value and stack size",
+          "Crater debris protection keeps mobile & Realms lag-free",
+          "Native /x1miya:explosionitem menu with instant Safe World toggle"
+        ]
+      },
+      links: [
+        { platform: "github", label: "GitHub Releases", url: "https://github.com/X1miyaStudio/Explosion-Item-Bedrock/releases/latest" }
+      ]
+    },
+    {
+      id: "bedrock-lactose",
+      category: "bedrock",
+      featured: false,
+      version: "v1.0.0",
+      gameVersion: "Bedrock 1.21.90+ / 26.x",
+      languages: ["RU", "EN"],
+      players: { ru: "Выживание · Одиночка / Realms", en: "Survival · Solo / Realms" },
+      requirements: { ru: "Bedrock 1.21.90+ · .mcaddon · без экспериментов", en: "Bedrock 1.21.90+ · .mcaddon · no experiments" },
+      githubRepo: "X1miyaStudio/Lactose-Bedrock",
+      cover: {
+        ru: "assets/covers/lactose.jpg",
+        en: "assets/covers/lactose.jpg"
+      },
+      title: {
+        ru: "Lactose Intolerance (Bedrock)",
+        en: "Lactose Intolerance (Bedrock)"
+      },
+      desc: {
+        ru: "Физиология лактозы, адаптация толерантности, 3 режима сложности и крафтовые Безлактозное молоко и торт (/x1miya:lactose).",
+        en: "Per-player lactose metabolism, dynamic tolerance, 3 difficulty profiles & craftable Lactose-Free Milk and Cake (/x1miya:lactose)."
+      },
+      longDesc: {
+        ru: "Lactose Intolerance (Bedrock) переносит полноценную систему непереносимости лактозы в Minecraft Bedrock Edition 1.21.90+ / 26.x без экспериментов: личная толерантность, 3 режима (Soft / Default / Spicy) + Challenge, крафтовые Безлактозное молоко и Безлактозный торт с авторскими 16×16 иконками и команда /x1miya:lactose.\n\nОригинальный автор — Senior_Mixsily; порт на Bedrock Edition и поддержка — X1miyaStudio.",
+        en: "Lactose Intolerance (Bedrock) brings per-player milk digestion and dynamic tolerance to Minecraft Bedrock Edition 1.21.90+ / 26.x with zero experiments: Soft/Default/Spicy + Challenge profiles, craftable Lactose-Free Milk & Cake with custom 16×16 icons, and /x1miya:lactose.\n\nOriginal author: Senior_Mixsily; Bedrock Edition port & maintenance by X1miyaStudio."
+      },
+      highlights: {
+        ru: [
+          "Индивидуальная толерантность (0–100%), события и 3 профиля сложности",
+          "Крафтовые Безлактозное молоко и торт со своими 16×16 иконками",
+          "Нативная команда /x1miya:lactose со статистикой и настройками (EN/RU)"
+        ],
+        en: [
+          "Per-player tolerance (0–100%), random events & 3 difficulty profiles",
+          "Craftable Lactose-Free Milk & Cake with handcrafted 16×16 icons",
+          "Native /x1miya:lactose stats & settings UI (EN/RU), zero experiments"
+        ]
+      },
+      links: [
+        { platform: "github", label: "GitHub Releases", url: "https://github.com/X1miyaStudio/Lactose-Bedrock/releases/latest" }
       ]
     },
 
