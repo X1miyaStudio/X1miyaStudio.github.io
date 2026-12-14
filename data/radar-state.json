@@ -158,74 +158,84 @@
       "addedAt": "2026-12-14T23:28:00Z"
     },
     "uzI9WgRHiGQ": {
-      "status": "queued_comment",
+      "status": "commented",
       "confidence": "MEDIUM",
       "projectId": "guess-voice-2",
       "channel": "VEL00R",
       "title": "😁Я угадал майнкрафтеров по голосу в майнкрафт.",
       "publishedAt": "2026-12-13",
-      "commented": false,
+      "commented": true,
       "draft": "Привет от X1miyaStudio! Спасибо за прохождение второй части, классно вытащил раздел с Shorts и в мистике тоже не растерялся. За звук как из бочки на паре уровней извиняемся, это косяк старой версии 2023 года. Как раз сейчас готовим ремастер второй части V3.0 под 1.21.11 и пересобираем там все дорожки с нуля. Ждём ролик по третьей части!",
       "foundAt": "2026-12-14T23:26:45Z",
       "queuedAt": "2026-12-14T23:27:50Z",
       "addedToSite": true,
-      "addedAt": "2026-12-14T23:28:05Z"
+      "addedAt": "2026-12-14T23:28:05Z",
+      "commentedBy": "@X1miyaStudio",
+      "commentId": "UgxMc508AyDy6HJvK_J4AaABAg"
     },
     "zatCg_NRQcE": {
-      "status": "queued_comment",
+      "status": "commented",
       "confidence": "MEDIUM",
       "projectId": "guess-voice-1",
       "channel": "Maks_Boom",
       "title": "Майнкрафт но угадай Майнкрафтера. по голосу часть 1",
       "publishedAt": "2026-12-04",
-      "commented": false,
+      "commented": true,
       "draft": "Привет, Максим! Спасибо от X1miyaStudio за прохождение ремастера первой части, круто, что сразу выбил достижение «Острый слух». С Эдисоном трогательный момент вышел, а на Драгосе реально многие путаются. Если захочется ещё такого формата, у нас ещё есть третья часть по голосу и свежий ремастер V3.0 «Угадай майнкрафтера по фото» под 1.21.11.",
       "foundAt": "2026-12-14T23:26:45Z",
       "queuedAt": "2026-12-14T23:28:16Z",
       "addedToSite": true,
-      "addedAt": "2026-12-14T23:28:19Z"
+      "addedAt": "2026-12-14T23:28:19Z",
+      "commentedBy": "@X1miyaStudio",
+      "commentId": "Ugwyw7LJEUyxwu0MP854AaABAg"
     },
     "q_-LvEaRYfc": {
-      "status": "queued_comment",
+      "status": "commented",
       "confidence": "MEDIUM",
       "projectId": "guess-voice-1",
       "channel": "Тор⁴²",
       "title": "«Угадай ютуберов по голосу core»: #рекомендации #майнкрафт #minecraft #нарезка #core #угадайютубера",
       "publishedAt": "2026-12-03",
-      "commented": false,
+      "commented": true,
       "draft": "Как авторы карты, орнули с этой нарезки, особенно с реакции на Градуса и «42 в сердце» на Пятёрке! Спасибо, что так бодро прошёл наш ремастер V3.0.",
       "foundAt": "2026-12-14T23:26:45Z",
       "queuedAt": "2026-12-14T23:28:33Z",
       "addedToSite": true,
-      "addedAt": "2026-12-14T23:28:36Z"
+      "addedAt": "2026-12-14T23:28:36Z",
+      "commentedBy": "@X1miyaStudio",
+      "commentId": "UgyRlxSrvq-lAdhe_QF4AaABAg"
     },
     "PoD4X8jpesI": {
-      "status": "queued_comment",
+      "status": "commented",
       "confidence": "MEDIUM",
       "projectId": "guess-voice-1",
       "channel": "Тор⁴²",
       "title": "«Угадай ютубера по голосу в Майнкрафте!» #рекомендации #майнкрафт #угадайютубера #minecraft #нарезка",
       "publishedAt": "2026-12-03",
-      "commented": false,
+      "commented": true,
       "draft": "Привет от авторов карты из X1miyaStudio! Склейка с Градусом и историей про магнитик залетела отлично, желаем, чтобы он правда заметил и написал.",
       "foundAt": "2026-12-14T23:26:45Z",
       "queuedAt": "2026-12-14T23:28:47Z",
       "addedToSite": true,
-      "addedAt": "2026-12-14T23:28:50Z"
+      "addedAt": "2026-12-14T23:28:50Z",
+      "commentedBy": "@X1miyaStudio",
+      "commentId": "UgwzscsjtuPC_VYtfAh4AaABAg"
     },
     "Hg1n3KcbNEc": {
-      "status": "queued_comment",
+      "status": "commented",
       "confidence": "MEDIUM",
       "projectId": "guess-voice-1",
       "channel": "Тор⁴²",
       "title": "«Угадай ютубера по голосу в Майнкрафте!»",
       "publishedAt": "2026-12-02",
-      "commented": false,
+      "commented": true,
       "draft": "Привет от X1miyaStudio, авторов этой карты! Спасибо за такое живое прохождение ремастера V3.0, реакция на Градуса и Пятёрку просто шикарная. Если захочется продолжить серию, у нас ещё есть вторая и третья части по голосу, а недавно вышел такой же ремастер V3.0 «Угадай майнкрафтера по фото» под 1.21.11.",
       "foundAt": "2026-12-14T23:26:45Z",
       "queuedAt": "2026-12-14T23:28:52Z",
       "addedToSite": true,
-      "addedAt": "2026-12-14T23:28:54Z"
+      "addedAt": "2026-12-14T23:28:54Z",
+      "commentedBy": "@X1miyaStudio",
+      "commentId": "UgwS240rFAiVUt0MwiN4AaABAg"
     },
     "DQG_KRUpqlE": {
       "status": "added",
@@ -241,51 +251,5 @@
       "addedAt": "2026-12-14T23:29:10Z"
     }
   },
-  "commentQueue": [
-    {
-      "videoId": "uzI9WgRHiGQ",
-      "projectId": "guess-voice-2",
-      "title": "😁Я угадал майнкрафтеров по голосу в майнкрафт.",
-      "channel": "VEL00R",
-      "createdAt": "2026-12-13",
-      "draft": "Привет от X1miyaStudio! Спасибо за прохождение второй части, классно вытащил раздел с Shorts и в мистике тоже не растерялся. За звук как из бочки на паре уровней извиняемся, это косяк старой версии 2023 года. Как раз сейчас готовим ремастер второй части V3.0 под 1.21.11 и пересобираем там все дорожки с нуля. Ждём ролик по третьей части!",
-      "queuedAt": "2026-12-14T23:27:50Z"
-    },
-    {
-      "videoId": "zatCg_NRQcE",
-      "projectId": "guess-voice-1",
-      "title": "Майнкрафт но угадай Майнкрафтера. по голосу часть 1",
-      "channel": "Maks_Boom",
-      "createdAt": "2026-12-04",
-      "draft": "Привет, Максим! Спасибо от X1miyaStudio за прохождение ремастера первой части, круто, что сразу выбил достижение «Острый слух». С Эдисоном трогательный момент вышел, а на Драгосе реально многие путаются. Если захочется ещё такого формата, у нас ещё есть третья часть по голосу и свежий ремастер V3.0 «Угадай майнкрафтера по фото» под 1.21.11.",
-      "queuedAt": "2026-12-14T23:28:16Z"
-    },
-    {
-      "videoId": "q_-LvEaRYfc",
-      "projectId": "guess-voice-1",
-      "title": "«Угадай ютуберов по голосу core»: #рекомендации #майнкрафт #minecraft #нарезка #core #угадайютубера",
-      "channel": "Тор⁴²",
-      "createdAt": "2026-12-03",
-      "draft": "Как авторы карты, орнули с этой нарезки, особенно с реакции на Градуса и «42 в сердце» на Пятёрке! Спасибо, что так бодро прошёл наш ремастер V3.0.",
-      "queuedAt": "2026-12-14T23:28:33Z"
-    },
-    {
-      "videoId": "PoD4X8jpesI",
-      "projectId": "guess-voice-1",
-      "title": "«Угадай ютубера по голосу в Майнкрафте!» #рекомендации #майнкрафт #угадайютубера #minecraft #нарезка",
-      "channel": "Тор⁴²",
-      "createdAt": "2026-12-03",
-      "draft": "Привет от авторов карты из X1miyaStudio! Склейка с Градусом и историей про магнитик залетела отлично, желаем, чтобы он правда заметил и написал.",
-      "queuedAt": "2026-12-14T23:28:47Z"
-    },
-    {
-      "videoId": "Hg1n3KcbNEc",
-      "projectId": "guess-voice-1",
-      "title": "«Угадай ютубера по голосу в Майнкрафте!»",
-      "channel": "Тор⁴²",
-      "createdAt": "2026-12-02",
-      "draft": "Привет от X1miyaStudio, авторов этой карты! Спасибо за такое живое прохождение ремастера V3.0, реакция на Градуса и Пятёрку просто шикарная. Если захочется продолжить серию, у нас ещё есть вторая и третья части по голосу, а недавно вышел такой же ремастер V3.0 «Угадай майнкрафтера по фото» под 1.21.11.",
-      "queuedAt": "2026-12-14T23:28:52Z"
-    }
-  ]
+  "commentQueue": []
 }
