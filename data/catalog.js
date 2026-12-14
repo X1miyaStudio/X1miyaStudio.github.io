@@ -1327,11 +1327,11 @@ window.X1MIYA_CATALOG = {
       id: "bedrock-acid-rain",
       category: "bedrock",
       featured: true,
-      version: "v1.0.0",
-      gameVersion: "Bedrock 1.21.60+ / 26.x",
+      version: "v1.0.2",
+      gameVersion: "Bedrock 1.21.90+ / 26.x",
       languages: ["RU", "EN"],
       players: { ru: "Выживание · Одиночка / Realms", en: "Survival · Solo / Realms" },
-      requirements: { ru: "Bedrock 1.21.60+ · .mcaddon · без экспериментов", en: "Bedrock 1.21.60+ · .mcaddon · no experiments" },
+      requirements: { ru: "Bedrock 1.21.90+ · .mcaddon · без экспериментов", en: "Bedrock 1.21.90+ · .mcaddon · no experiments" },
       githubRepo: "X1miyaStudio/Acid-Rain-Bedrock",
       cover: {
         ru: "assets/covers/acid-rain.jpg",
@@ -1342,23 +1342,23 @@ window.X1MIYA_CATALOG = {
         en: "Acid Rain (Bedrock)"
       },
       desc: {
-        ru: "Кислотные ливни, коррозия брони, 4-элементный 3D-костюм химзащиты и меню !acidrain на стабильном Script API без экспериментов.",
-        en: "Hazardous acid storms, armor corrosion, craftable 4-piece 3D hazmat suit & !acidrain settings UI via stable Script API."
+        ru: "Кислотные ливни, коррозия брони, 4-элементный 3D-костюм химзащиты с баллонами и нативная команда /x1miya:acidrain без экспериментов.",
+        en: "Hazardous acid storms, armor corrosion, redesigned 4-piece 3D hazmat suit & native /x1miya:acidrain command via stable Script API."
       },
       longDesc: {
-        ru: "Acid Rain (Bedrock) переносит опасные кислотные ливни X1miyaStudio в Minecraft Bedrock Edition 1.21.60+ / 26.x на стабильном Script API — без включения экспериментальных функций.\n\nВключает проверку открытого неба, крафтовый комплект химзащиты из 4 предметов с кастомными 16×16 иконками, 3D-текстурами брони и поддержкой чар «Прочность», а также нативное окно настроек по команде !acidrain в чате (EN/RU).",
-        en: "Acid Rain (Bedrock) brings X1miyaStudio's hazardous acid weather survival mechanics to Minecraft Bedrock Edition 1.21.60+ / 26.x using the stable Script API with zero experimental toggles required.\n\nFeatures sky exposure detection, a craftable 4-piece Chemical Protection suit with custom 16×16 icons, 3D armor layers & Unbreaking support, plus a native !acidrain chat settings UI (EN/RU)."
+        ru: "Acid Rain (Bedrock) переносит опасные кислотные ливни X1miyaStudio в Minecraft Bedrock Edition 1.21.90+ / 26.x на стабильном Script API 2.1.0 — без включения экспериментальных функций.\n\nВключает проверку открытого неба, крафтовый комплект химзащиты из 4 предметов с перерисованными 16×16 иконками, детализированной 3D-бронёй (стальной шлем с визором, кислородные баллоны на спине, наколенники) и поддержкой чар «Прочность», а также нативную команду /x1miya:acidrain с автодополнением и окном настроек (EN/RU).",
+        en: "Acid Rain (Bedrock) brings X1miyaStudio's hazardous acid weather survival mechanics to Minecraft Bedrock Edition 1.21.90+ / 26.x using the stable Script API 2.1.0 with zero experimental toggles required.\n\nFeatures sky exposure detection, a craftable 4-piece Iron-Reinforced Chemical Protection suit with custom 16×16 icons, detailed 3D armor layers (steel hood, tinted visor, twin back oxygen tanks) & Unbreaking support, plus the native /x1miya:acidrain slash command & settings UI (EN/RU)."
       },
       highlights: {
         ru: [
-          "Стабильный Script API без экспериментальных флагов (формат .mcaddon)",
+          "Стабильный Script API 2.1.0 без экспериментальных флагов (формат .mcaddon)",
           "Крафтовый 4-элементный костюм химзащиты с 3D-бронёй и поддержкой Прочности",
-          "Нативное меню настроек !acidrain (шанс шторма, язык EN/RU, тест погоды)"
+          "Нативная команда /x1miya:acidrain и меню настроек (шанс, язык EN/RU, тест погоды)"
         ],
         en: [
-          "Stable Script API with zero experimental toggles (.mcaddon 1-click import)",
+          "Stable Script API 2.1.0 with zero experimental toggles (.mcaddon 1-click import)",
           "Craftable 4-piece Chemical Protection armor with 3D layers & Unbreaking support",
-          "Native !acidrain settings menu (storm chance, EN/RU language, weather controls)"
+          "Native /x1miya:acidrain slash command & settings UI (chance, EN/RU, weather controls)"
         ]
       },
       links: [
