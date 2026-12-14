@@ -23,28 +23,160 @@ window.X1MIYA_CATALOG = {
       code: "01",
       name: "DevCore",
       color: "#00FF88",
-      role: { ru: "Код, датапаки, скорборд-математика, UE 5.6 и QA", en: "Code, data packs, scoreboard math, UE 5.6 & QA" }
+      role: { ru: "Код, датапаки, скорборд-математика, UE 5.6 и QA", en: "Code, data packs, scoreboard math, UE 5.6 & QA" },
+      leadRole: { ru: "Кодеры · Инженеры механик · QA-тестеры", en: "Coders · Systems Engineers · QA Testers" },
+      summary: {
+        ru: "Инженерное ядро студии. Отвечает за то, чтобы каждая механика работала стабильно, без лагов и костылей: от скорборд-логики внутри карт до мультиверсионных датапаков, Bedrock-аддонов и модов для Minecraft Dungeons II.",
+        en: "The engineering core of the studio. Builds clean, lag-free game systems across the whole pipeline: map scoreboard logic, multi-version data packs, native Bedrock add-ons, and Unreal Engine 5.6 mods for Minecraft Dungeons II."
+      },
+      responsibilities: {
+        ru: [
+          "Проектирование игровой логики карт на скорбордах, предикатах и NBT/компонентах Java 1.21+",
+          "Разработка мультиверсионных датапаков и универсальных JAR-модов (1.16.5–26.4+)",
+          "Нативные аддоны для Minecraft Bedrock (.mcpack / .mcaddon, Script API без экспериментов)",
+          "Моды для Minecraft Dungeons II на UE 5.6 (C# → NeoRune, Blueprint Loader) и полный QA-прогон"
+        ],
+        en: [
+          "Map gameplay logic powered by scoreboards, predicates & Java 1.21+ item components",
+          "Multi-version data packs & universal JAR mods spanning 1.16.5 through 26.4+",
+          "Native Minecraft Bedrock add-ons (.mcpack / .mcaddon, Script API, zero experiments)",
+          "Minecraft Dungeons II mods on UE 5.6 (C# → NeoRune, Blueprint Loader) & pre-release QA"
+        ]
+      },
+      stack: ["mcfunction", "Scoreboards & NBT", "Datapacks / JAR", "Bedrock Script API", "UE 5.6 / NeoRune", "QA & Profiling"],
+      standards: {
+        ru: [
+          "Ноль лишних тиков: чистая математика и оптимизированные циклы без просадок TPS",
+          "Двуязычность (RU + EN) и честная совместимость со всеми заявленными версиями",
+          "Обязательный предрелизный тест: одиночка, мультиплеер, сброс состояния и достижения"
+        ],
+        en: [
+          "Zero wasted ticks: clean math and optimized loops with no TPS drops",
+          "Bilingual RU + EN support and verified compatibility across every listed version",
+          "Mandatory pre-release checklist covering solo, multiplayer, state resets & advancements"
+        ]
+      },
+      showcaseIds: ["vdac", "lactose", "bedrock-acid-rain", "md2-realtime-clock"]
     },
     {
       id: "worldforge",
       code: "02",
       name: "WorldForge",
       color: "#FFD700",
-      role: { ru: "Архитектура, симметрия, арены и атмосфера карт", en: "Architecture, symmetry, arenas & map worlds" }
+      role: { ru: "Архитектура, симметрия, арены и атмосфера карт", en: "Architecture, symmetry, arenas & map worlds" },
+      leadRole: { ru: "Билдеры · Левел-дизайнеры · Архитекторы", en: "Builders · Level Designers · Architects" },
+      summary: {
+        ru: "Архитектурный отдел, в котором рождаются миры, лобби, головоломки и босс-арены. Каждый блок здесь работает на читаемую навигацию, масштаб и настроение игрока.",
+        en: "The architectural division behind every lobby, puzzle chamber, and boss arena. Every block serves clear player navigation, strong silhouettes, and atmosphere."
+      },
+      responsibilities: {
+        ru: [
+          "Строительство лобби, игровых комнат, тематических биомов и многофазных арен",
+          "Левел-дизайн: маршруты прохождения, тайники, секретные кнопки и ритм уровней",
+          "Светодизайн, детализация интерьеров и выразительная композиция без визуального шума",
+          "Точная стыковка геометрии с триггерами DevCore, NPC и постановочными кат-сценами"
+        ],
+        en: [
+          "Building lobbies, puzzle rooms, themed biomes, and multi-phase boss arenas",
+          "Level design: pacing, sightlines, hidden buttons, easter eggs & secret paths",
+          "Lighting, interior detailing, and clean architectural composition without visual clutter",
+          "Tight geometry integration with DevCore triggers, NPCs, and staged cutscenes"
+        ]
+      },
+      stack: ["WorldEdit", "Axiom", "Odd-Grid Symmetry", "Level Design", "Boss Arenas", "Lighting & Mood"],
+      standards: {
+        ru: [
+          "Строгая нечётная симметрия и выверенные пропорции во всех ключевых локациях",
+          "Интуитивная навигация: игрок сразу видит цель и путь без стен текста",
+          "Защита от софтлоков, выхода за границы карты и багов коллизии"
+        ],
+        en: [
+          "Strict odd-grid symmetry and balanced proportions across every centerpiece build",
+          "Intuitive visual guidance so players always read the route without walls of text",
+          "Softlock prevention, clean world boundaries, and collision-tested playspaces"
+        ]
+      },
+      showcaseIds: ["secret-hidden-buttons", "combination", "mandela-effect", "salvation-point"]
     },
     {
       id: "visuallab",
       code: "03",
       name: "VisualLab",
       color: "#38BDF8",
-      role: { ru: "3D-модели без OptiFine, Animated Java и пиксель-арт", en: "No-OptiFine 3D models, Animated Java & pixel art" }
+      role: { ru: "3D-модели без OptiFine, Animated Java и пиксель-арт", en: "No-OptiFine 3D models, Animated Java & pixel art" },
+      leadRole: { ru: "3D-моделлеры · Пиксель-арт художники · Дизайнеры", en: "3D Modelers · Pixel Artists · UI/Media Designers" },
+      summary: {
+        ru: "Визуальная лаборатория, формирующая фирменный стиль X1miyaStudio: от кастомных 3D-пропов и анимированных боссов на чистой ванилле до ресурспаков, иконок и релизных обложек.",
+        en: "The visual lab shaping X1miyaStudio's signature look: vanilla-compatible 3D props, Animated Java bosses, custom resource packs, pixel art icons, and release artwork."
+      },
+      responsibilities: {
+        ru: [
+          "Кастомные 3D-модели в Blockbench (3D-радио, голокарточки, броня, пропы) без OptiFine",
+          "Риггинг и сложные анимации через Animated Java, Item Display и системы частиц",
+          "Ручной пиксель-арт: иконки 16×16, текстуры, PvP-ресурспаки и элементы интерфейса",
+          "Единый медиа-пакет релиза: RU/EN обложки, инфографика крафтов и живые скриншоты"
+        ],
+        en: [
+          "Custom Blockbench 3D models (3D radios, holocards, armor, props) with zero OptiFine required",
+          "Rigging and complex animations via Animated Java, Item Displays & particle choreography",
+          "Handcrafted pixel art: 16×16 icons, block/item textures, PvP packs & custom UI",
+          "Complete release media kits: RU/EN covers, crafting infographics & in-game galleries"
+        ]
+      },
+      stack: ["Blockbench", "Animated Java", "Item Display", "Pixel Art 16×16", "Resource Packs", "Mine-imator"],
+      standards: {
+        ru: [
+          "Только ручной пиксель-арт и рендеры: никакого ИИ-арта на обложках, иконках и инфографиках",
+          "Ванильная совместимость: 3D-модели и текстуры работают из коробки без OptiFine",
+          "Единый визуальный стандарт для Modrinth, CurseForge, Minecraft Inside и GitHub"
+        ],
+        en: [
+          "100% handcrafted pixel art and renders: no AI-generated art on covers, icons, or graphics",
+          "Vanilla-first compatibility: all 3D models and textures work out of the box without OptiFine",
+          "Consistent visual identity across Modrinth, CurseForge, Minecraft Inside & GitHub"
+        ]
+      },
+      showcaseIds: ["guess-photo-1", "secret-hidden-buttons", "pvp-colors-64", "warden-to-lukas"]
     },
     {
       id: "soundcell",
       code: "04",
       name: "SoundCell",
       color: "#C084FC",
-      role: { ru: "Озвучка персонажей, OST, микс и живой SFX-дизайн", en: "Voice acting, OST, mixing & reactive SFX design" }
+      role: { ru: "Озвучка персонажей, OST, микс и живой SFX-дизайн", en: "Voice acting, OST, mixing & reactive SFX design" },
+      leadRole: { ru: "Звукодизайнеры · Композиторы · Актёры озвучки", en: "Sound Designers · Composers · Voice Actors" },
+      summary: {
+        ru: "Звуковой отдел, который оживляет карты и трейлеры. Делает так, чтобы каждая кнопка, кат-сцена, фаза босса и реплика персонажа звучали чисто, объёмно и точно в тайминг.",
+        en: "The audio division bringing maps and trailers to life. Makes every button click, cutscene, boss phase, and voice line punch cleanly and land right on beat."
+      },
+      responsibilities: {
+        ru: [
+          "Запись, шумоподавление и сведение озвучки персонажей, NPC и голосовых уровней",
+          "Авторские саундтреки (OST), атмосферный эмбиент и динамичные темы боссфайтов",
+          "Реактивный SFX-дизайн для интерфейсов, механик, триггеров и событий окружения",
+          "Сборка аудиопаков в OGG под sounds.json с настройкой громкости, питча и дистанции"
+        ],
+        en: [
+          "Recording, cleanup, and mixing for character voiceovers, NPC dialogue & voice levels",
+          "Original soundtracks (OST), ambient soundscapes, and high-energy bossfight themes",
+          "Reactive SFX design for UI feedback, custom mechanics, triggers & world events",
+          "OGG audio packaging via sounds.json with balanced gain, pitch variance & falloff"
+        ]
+      },
+      stack: ["Voice Acting", "OST & Ambient", "SFX Design", "OGG / sounds.json", "Mixing & Mastering", "Trailer Audio"],
+      standards: {
+        ru: [
+          "Чёткая разборчивость речи поверх музыки и внутриигровых эффектов",
+          "Выровненный баланс громкости: без клиппинга, перегрузов и «звука из бочки»",
+          "Оптимизированный размер аудиопака для быстрой загрузки на любом ПК и сервере"
+        ],
+        en: [
+          "Crystal-clear voice intelligibility sitting cleanly above music and gameplay SFX",
+          "Consistent loudness balance with zero clipping, distortion, or muddy frequencies",
+          "Compact OGG compression so resource packs load fast on any PC or multiplayer server"
+        ]
+      },
+      showcaseIds: ["guess-voice-1", "guess-voice-2", "guess-voice-3", "mandela-effect"]
     }
   ],
 

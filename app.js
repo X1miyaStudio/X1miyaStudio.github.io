@@ -120,6 +120,14 @@
       "modal.errNetwork": "Не удалось отправить заявку. Проверь соединение и попробуй ещё раз.",
       "divisions.kicker": "ПРОИЗВОДСТВЕННАЯ СИСТЕМА",
       "divisions.title": "Как устроена X1miyaStudio",
+      "divisions.more": "Подробнее →",
+      "divisions.modalTasks": "ЧЕМ ЗАНИМАЕТСЯ ОТДЕЛ",
+      "divisions.modalStandards": "СТАНДАРТЫ КАЧЕСТВА",
+      "divisions.modalStack": "ИНСТРУМЕНТЫ И СТЕК",
+      "divisions.modalShowcase": "ПРИМЕРЫ ПРОЕКТОВ ОТДЕЛА",
+      "divisions.modalJoin": "Подать заявку в отдел",
+      "divisions.modalDiscord": "Discord студии ↗",
+      "divisions.joinPrefix": "Заявка в отдел",
       "platforms.kicker": "ОФИЦИАЛЬНЫЕ ПЛОЩАДКИ",
       "platforms.title": "Где скачать и следить за кодом",
       "socials.kicker": "МЕДИА И СООБЩЕСТВО",
@@ -269,6 +277,14 @@
       "modal.errNetwork": "Failed to send request. Please check your connection and try again.",
       "divisions.kicker": "PRODUCTION SYSTEM",
       "divisions.title": "Inside X1miyaStudio",
+      "divisions.more": "Details →",
+      "divisions.modalTasks": "WHAT THIS DIVISION DOES",
+      "divisions.modalStandards": "QUALITY STANDARDS",
+      "divisions.modalStack": "TOOLS & TECH STACK",
+      "divisions.modalShowcase": "FEATURED WORK",
+      "divisions.modalJoin": "Apply to this Division",
+      "divisions.modalDiscord": "Studio Discord ↗",
+      "divisions.joinPrefix": "Division application",
       "platforms.kicker": "OFFICIAL PROFILES",
       "platforms.title": "Download & Source Hubs",
       "socials.kicker": "MEDIA & COMMUNITY",
@@ -421,6 +437,13 @@
     return null;
   }
 
+  function detectInitialDivision() {
+    const params = new URLSearchParams(window.location.search);
+    const did = params.get("division");
+    if (did && (catalog.divisions || []).some((d) => d.id === did)) return did;
+    return null;
+  }
+
   const spotlightItems = (catalog.spotlightIds || [])
     .map((id) => catalog.projects.find((p) => p.id === id))
     .filter(Boolean);
@@ -448,6 +471,7 @@
     spotIndex: 0,
     activeProjectId: detectInitialProject(),
     activeRoadmapId: null,
+    activeDivisionId: detectInitialDivision(),
     liveCache: buildInitialLiveCache(),
     roadmapLive: null,
     community: { reviews: [], playthroughs: [] },
@@ -563,6 +587,20 @@
     cmModNote: document.getElementById("cm-mod-note"),
     cmCharCount: document.getElementById("cm-char-count"),
     cmAlert: document.getElementById("cm-alert"),
+    divModal: document.getElementById("division-modal"),
+    divModalCard: document.getElementById("division-modal-card"),
+    dmTabs: document.getElementById("dm-tabs"),
+    dmClose: document.getElementById("dm-close"),
+    dmCode: document.getElementById("dm-code"),
+    dmLeadRole: document.getElementById("dm-leadrole"),
+    dmTitle: document.getElementById("dm-title"),
+    dmSummary: document.getElementById("dm-summary"),
+    dmTasks: document.getElementById("dm-tasks"),
+    dmStandards: document.getElementById("dm-standards"),
+    dmStack: document.getElementById("dm-stack"),
+    dmShowcaseWrap: document.getElementById("dm-showcase-wrap"),
+    dmShowcase: document.getElementById("dm-showcase"),
+    dmJoin: document.getElementById("dm-join"),
     cmSubmit: document.getElementById("cm-submit"),
     cmHp: document.getElementById("cm-hp")
   };
@@ -2022,20 +2060,132 @@
   }
 
   function renderDivisions() {
+    const moreLabel = I18N[state.lang]["divisions.more"] || "Подробнее →";
     els.divisionsGrid.innerHTML = (catalog.divisions || [])
       .map(
         (d) => `
-          <div class="division-card" style="--div-color: ${esc(d.color)}">
+          <button type="button" class="division-card" data-open-division="${esc(d.id)}" style="--div-color: ${esc(d.color)}">
             <div class="division-head">
               <span class="division-code">UNIT // ${esc(d.code)}</span>
               <span style="color:${esc(d.color)}">✦</span>
             </div>
             <h3 class="division-name">${esc(d.name)}</h3>
             <p class="division-role">${esc(d.role[state.lang])}</p>
-          </div>
+            <span class="division-more">${esc(moreLabel)}</span>
+          </button>
         `
       )
       .join("");
+
+    els.divisionsGrid.querySelectorAll(".division-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      });
+      card.addEventListener("click", () => {
+        openDivisionModal(card.getAttribute("data-open-division"));
+      });
+    });
+  }
+
+  function renderDivisionModal(div) {
+    if (!div || !els.divModalCard) return;
+    const lang = state.lang;
+    els.divModalCard.style.setProperty("--div-color", div.color || "#00FF88");
+
+    if (els.dmTabs) {
+      els.dmTabs.innerHTML = (catalog.divisions || [])
+        .map(
+          (item) => `
+            <button type="button" class="div-tab-btn${item.id === div.id ? " active" : ""}" data-switch-division="${esc(item.id)}" style="--tab-color:${esc(item.color)}" role="tab" aria-selected="${item.id === div.id ? "true" : "false"}">
+              <span class="div-tab-dot"></span>
+              <span>${esc(item.code)} ${esc(item.name)}</span>
+            </button>
+          `
+        )
+        .join("");
+
+      els.dmTabs.querySelectorAll("[data-switch-division]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openDivisionModal(btn.getAttribute("data-switch-division"));
+        });
+      });
+    }
+
+    if (els.dmCode) els.dmCode.textContent = `UNIT // ${div.code} · X1MIYASTUDIO`;
+    if (els.dmLeadRole) els.dmLeadRole.textContent = div.leadRole?.[lang] || "";
+    if (els.dmTitle) els.dmTitle.textContent = div.name;
+    if (els.dmSummary) els.dmSummary.textContent = div.summary?.[lang] || div.role?.[lang] || "";
+
+    if (els.dmTasks) {
+      const items = div.responsibilities?.[lang] || [];
+      els.dmTasks.innerHTML = items.map((t) => `<li>${esc(t)}</li>`).join("");
+    }
+
+    if (els.dmStandards) {
+      const items = div.standards?.[lang] || [];
+      els.dmStandards.innerHTML = items.map((s) => `<li>${esc(s)}</li>`).join("");
+    }
+
+    if (els.dmStack) {
+      els.dmStack.innerHTML = (div.stack || [])
+        .map((tech) => `<span class="div-stack-pill">${esc(tech)}</span>`)
+        .join("");
+    }
+
+    if (els.dmShowcase && els.dmShowcaseWrap) {
+      const projects = (div.showcaseIds || [])
+        .map((pid) => (catalog.projects || []).find((p) => p.id === pid))
+        .filter(Boolean);
+      if (projects.length) {
+        els.dmShowcaseWrap.classList.remove("hidden");
+        els.dmShowcase.innerHTML = projects
+          .map((p) => {
+            const cov = getCover(p);
+            const catLabel = CAT_SHORT[p.category]?.[lang] || p.category;
+            return `
+              <button type="button" class="div-showcase-item" data-dm-project="${esc(p.id)}">
+                <img class="div-showcase-thumb" src="${esc(cov)}" alt="${esc(p.title[lang])}" loading="lazy" />
+                <div class="div-showcase-info">
+                  <div class="div-showcase-title">${esc(p.title[lang])}</div>
+                  <div class="div-showcase-meta">${esc(catLabel)} · ${esc(getEffectiveVersion(p))}</div>
+                </div>
+                <span class="div-showcase-arrow">→</span>
+              </button>
+            `;
+          })
+          .join("");
+
+        els.dmShowcase.querySelectorAll("[data-dm-project]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const pid = btn.getAttribute("data-dm-project");
+            closeDivisionModal();
+            openProject(pid);
+          });
+        });
+      } else {
+        els.dmShowcaseWrap.classList.add("hidden");
+      }
+    }
+  }
+
+  function openDivisionModal(divId) {
+    const div = (catalog.divisions || []).find((item) => item.id === divId);
+    if (!div || !els.divModal) return;
+    state.activeDivisionId = div.id;
+    renderDivisionModal(div);
+    els.divModal.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeDivisionModal() {
+    if (!els.divModal) return;
+    state.activeDivisionId = null;
+    els.divModal.classList.add("hidden");
+    if (!state.activeProjectId && !state.activeRoadmapId) {
+      document.body.style.overflow = "";
+    }
   }
 
   function renderPlatforms() {
@@ -2100,6 +2250,10 @@
     }
     if (els.commModal && !els.commModal.classList.contains("hidden")) {
       updateModalModeUI();
+    }
+    if (state.activeDivisionId && els.divModal && !els.divModal.classList.contains("hidden")) {
+      const div = (catalog.divisions || []).find((item) => item.id === state.activeDivisionId);
+      if (div) renderDivisionModal(div);
     }
   }
 
@@ -2338,12 +2492,43 @@
     if (e.target === els.commModal) closeCommunityModal();
   });
 
+  els.dmClose?.addEventListener("click", closeDivisionModal);
+  els.divModal?.addEventListener("click", (e) => {
+    if (e.target === els.divModal) closeDivisionModal();
+  });
+  els.dmJoin?.addEventListener("click", () => {
+    const div = (catalog.divisions || []).find((item) => item.id === state.activeDivisionId);
+    closeDivisionModal();
+    openCommunityModal("contact");
+    if (els.cmTopic) els.cmTopic.value = "join";
+    if (div && els.cmMessage) {
+      const prefix = `${I18N[state.lang]["divisions.joinPrefix"] || "Заявка в отдел"} ${div.name} (UNIT // ${div.code}):\n`;
+      if (!els.cmMessage.value.trim()) {
+        els.cmMessage.value = prefix;
+        updateCharCounter();
+      }
+    }
+  });
+
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (!els.lightbox.classList.contains("hidden")) closeLightbox();
       else if (!els.videoModal.classList.contains("hidden")) closeVideoModal();
       else if (els.commModal && !els.commModal.classList.contains("hidden")) closeCommunityModal();
+      else if (els.divModal && !els.divModal.classList.contains("hidden")) closeDivisionModal();
       else if (state.activeProjectId || state.activeRoadmapId) closeProject();
+    } else if (
+      (e.key === "ArrowLeft" || e.key === "ArrowRight") &&
+      state.activeDivisionId &&
+      els.divModal &&
+      !els.divModal.classList.contains("hidden")
+    ) {
+      const divs = catalog.divisions || [];
+      const idx = divs.findIndex((item) => item.id === state.activeDivisionId);
+      if (idx >= 0 && divs.length > 1) {
+        const nextIdx = (idx + (e.key === "ArrowRight" ? 1 : -1) + divs.length) % divs.length;
+        openDivisionModal(divs[nextIdx].id);
+      }
     }
   });
 
@@ -2351,6 +2536,8 @@
   loadDynamicJsonData();
   if (state.activeProjectId) {
     openProject(state.activeProjectId, false);
+  } else if (state.activeDivisionId) {
+    openDivisionModal(state.activeDivisionId);
   }
   initPixelSparks();
 })();

@@ -62,7 +62,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Russo+One&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261206b" />
+  <link rel="stylesheet" href="styles.css?v=20261215" />
 </head>
 <body>
   <div class="brick-backdrop" aria-hidden="true"></div>
@@ -583,6 +583,58 @@
     </div>
   </div>
 
+  <!-- Interactive Studio Division Modal -->
+  <div class="div-modal hidden" id="division-modal" role="dialog" aria-modal="true" aria-labelledby="dm-title">
+    <div class="div-modal-card" id="division-modal-card">
+      <div class="div-modal-topbar">
+        <div class="div-modal-tabs" id="dm-tabs" role="tablist" aria-label="Studio divisions"></div>
+        <button type="button" class="pd-close-btn" id="dm-close" aria-label="Close">✕</button>
+      </div>
+
+      <div class="div-modal-scroll">
+        <div class="div-modal-hero">
+          <div class="div-modal-meta">
+            <span class="div-modal-code" id="dm-code">UNIT // 01</span>
+            <span class="div-modal-leadrole" id="dm-leadrole"></span>
+          </div>
+          <h3 class="div-modal-title" id="dm-title">DevCore</h3>
+          <p class="div-modal-summary" id="dm-summary"></p>
+        </div>
+
+        <div class="div-modal-grid">
+          <div class="div-panel">
+            <div class="div-panel-kicker" data-i18n="divisions.modalTasks">ЧЕМ ЗАНИМАЕТСЯ ОТДЕЛ</div>
+            <ul class="div-list" id="dm-tasks"></ul>
+          </div>
+
+          <div class="div-panel">
+            <div class="div-panel-kicker" data-i18n="divisions.modalStandards">СТАНДАРТЫ КАЧЕСТВА</div>
+            <ul class="div-list div-list--standards" id="dm-standards"></ul>
+          </div>
+        </div>
+
+        <div class="div-panel div-panel--stack">
+          <div class="div-panel-kicker" data-i18n="divisions.modalStack">ИНСТРУМЕНТЫ И СТЕК</div>
+          <div class="div-stack-pills" id="dm-stack"></div>
+        </div>
+
+        <div class="div-panel div-panel--showcase" id="dm-showcase-wrap">
+          <div class="div-panel-kicker" data-i18n="divisions.modalShowcase">ПРИМЕРЫ ПРОЕКТОВ ОТДЕЛА</div>
+          <div class="div-showcase-grid" id="dm-showcase"></div>
+        </div>
+
+        <div class="div-modal-footer">
+          <button type="button" class="mc-btn mc-btn--primary mc-btn--sm" id="dm-join">
+            <span>⚡</span> <span data-i18n="divisions.modalJoin">Подать заявку в отдел</span>
+          </button>
+          <a href="https://discord.gg/pwk6X8ecNJ" target="_blank" rel="noopener noreferrer" class="mc-btn mc-btn--ghost mc-btn--sm">
+            <span data-i18n="divisions.modalDiscord">Discord студии ↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Lightbox for full cover / screenshot preview -->
   <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true">
     <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">✕</button>
@@ -590,8 +642,8 @@
     <div class="lightbox-caption" id="lightbox-caption"></div>
   </div>
 
-  <script src="data/catalog.js?v=20261206b"></script>
-  <script src="data/live-releases.js?v=20261206b"></script>
-  <script src="app.js?v=20261206b"></script>
+  <script src="data/catalog.js?v=20261215"></script>
+  <script src="data/live-releases.js?v=20261215"></script>
+  <script src="app.js?v=20261215"></script>
 </body>
 </html>
