@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-12-14T22:40:49Z",
+  "lastRunAt": "2026-12-14T23:26:45Z",
   "seen": {
     "KajzgAb9Jac": {
       "status": "commented",
@@ -143,6 +143,83 @@
       "addedToSite": true,
       "addedAt": "2026-12-13T20:13:48Z",
       "commentedBy": "@X1miyaStudio"
+    },
+    "EzSocfe8iPc": {
+      "status": "notified",
+      "confidence": "HIGH",
+      "projectId": "guess-voice-1",
+      "channel": "LEVA STREAMS",
+      "title": "УГАДАЙ ЮТУБЕРА ПО ГОЛОСУ В МАЙНКРАФТ КАК В СТАРЫЕ ДОБРЫЕ",
+      "publishedAt": "2026-11-23",
+      "commented": true,
+      "draft": "",
+      "foundAt": "2026-12-14T23:26:45Z"
+    },
+    "uzI9WgRHiGQ": {
+      "status": "notified",
+      "confidence": "MEDIUM",
+      "projectId": "guess-voice-2",
+      "channel": "VEL00R",
+      "title": "😁Я угадал майнкрафтеров по голосу в майнкрафт.",
+      "publishedAt": "2026-12-13",
+      "commented": false,
+      "draft": "Привет! Спасибо большое за видео по нашей карте, очень приятно видеть, как её проходят. Мы как раз сейчас готовим ремастер V3.0 под версию 1.21.11, так что скоро будет повод заглянуть снова. Удачи с каналом!",
+      "foundAt": "2026-12-14T23:26:45Z"
+    },
+    "zatCg_NRQcE": {
+      "status": "notified",
+      "confidence": "MEDIUM",
+      "projectId": "guess-voice-1",
+      "channel": "Maks_Boom",
+      "title": "Майнкрафт но угадай Майнкрафтера. по голосу часть 1",
+      "publishedAt": "2026-12-04",
+      "commented": false,
+      "draft": "Привет, Maks_Boom! Спасибо за ролик по нашей карте, всегда приятно видеть новые прохождения. Кстати, у нас уже вышел ремастер V3.0 под Java 1.21.11 без OptiFine, там 30 уровней, 90 ютуберов и 3D-радио. Будем рады, если захочешь заценить!",
+      "foundAt": "2026-12-14T23:26:45Z"
+    },
+    "q_-LvEaRYfc": {
+      "status": "notified",
+      "confidence": "MEDIUM",
+      "projectId": "guess-voice-1",
+      "channel": "Тор⁴²",
+      "title": "«Угадай ютуберов по голосу core»: #рекомендации #майнкрафт #minecraft #нарезка #core #угадайютубера",
+      "publishedAt": "2026-12-03",
+      "commented": false,
+      "draft": "Привет! Очень круто вышло, спасибо за ролик по нашей карте. Если захочешь заглянуть снова, у нас как раз вышел ремастер V3.0 под Java 1.21.11 без OptiFine, там теперь 30 уровней, 90 ютуберов и 3D-радио. Будем рады видеть тебя ещё!",
+      "foundAt": "2026-12-14T23:26:45Z"
+    },
+    "PoD4X8jpesI": {
+      "status": "notified",
+      "confidence": "MEDIUM",
+      "projectId": "guess-voice-1",
+      "channel": "Тор⁴²",
+      "title": "«Угадай ютубера по голосу в Майнкрафте!» #рекомендации #майнкрафт #угадайютубера #minecraft #нарезка",
+      "publishedAt": "2026-12-03",
+      "commented": false,
+      "draft": "Привет! Очень приятно видеть ролик по нашей карте, спасибо за игру! Кстати, если захочется продолжить, у нас уже вышел ремастер V3.0 под Java 1.21.11 с 3D-радио и 30 уровнями.",
+      "foundAt": "2026-12-14T23:26:45Z"
+    },
+    "Hg1n3KcbNEc": {
+      "status": "notified",
+      "confidence": "MEDIUM",
+      "projectId": "guess-voice-1",
+      "channel": "Тор⁴²",
+      "title": "«Угадай ютубера по голосу в Майнкрафте!»",
+      "publishedAt": "2026-12-02",
+      "commented": false,
+      "draft": "Привет! Очень приятно видеть ролик по нашей карте, спасибо за игру. Если захочется продолжения, у нас уже доступен ремастер V3.0 под Java 1.21.11 без OptiFine на 30 уровней и 90 ютуберов с 3D-радио. Удачи с каналом!",
+      "foundAt": "2026-12-14T23:26:45Z"
+    },
+    "DQG_KRUpqlE": {
+      "status": "notified",
+      "confidence": "MEDIUM",
+      "projectId": "guess-voice-1",
+      "channel": "Bublithawr",
+      "title": "ИГРАЮ В УГАДАЙ ЮТУБЕРА ПО ГОЛОСУ В МАЙНКРАФТ",
+      "publishedAt": "2026-12-02",
+      "commented": false,
+      "draft": "",
+      "foundAt": "2026-12-14T23:26:45Z"
     }
   },
   "commentQueue": []
