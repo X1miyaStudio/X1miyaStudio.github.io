@@ -1506,8 +1506,8 @@ window.X1MIYA_CATALOG = {
       requirements: { ru: "Bedrock 1.21.90+ · .mcaddon · без экспериментов", en: "Bedrock 1.21.90+ · .mcaddon · no experiments" },
       githubRepo: "X1miyaStudio/Lactose-Bedrock",
       cover: {
-        ru: "assets/covers/lactose.jpg",
-        en: "assets/covers/lactose.jpg"
+        ru: "assets/covers/lactose-ru.jpg",
+        en: "assets/covers/lactose-en.jpg"
       },
       title: {
         ru: "Lactose Intolerance (Bedrock)",
