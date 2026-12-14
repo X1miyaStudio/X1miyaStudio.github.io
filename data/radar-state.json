@@ -145,7 +145,7 @@
       "commentedBy": "@X1miyaStudio"
     },
     "EzSocfe8iPc": {
-      "status": "notified",
+      "status": "added",
       "confidence": "HIGH",
       "projectId": "guess-voice-1",
       "channel": "LEVA STREAMS",
@@ -153,7 +153,9 @@
       "publishedAt": "2026-11-23",
       "commented": true,
       "draft": "",
-      "foundAt": "2026-12-14T23:26:45Z"
+      "foundAt": "2026-12-14T23:26:45Z",
+      "addedToSite": true,
+      "addedAt": "2026-12-14T23:28:00Z"
     },
     "uzI9WgRHiGQ": {
       "status": "queued_comment",
