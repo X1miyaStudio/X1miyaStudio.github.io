@@ -12,7 +12,7 @@ window.X1MIYA_CATALOG = {
     apiBaseUrl: "https://x1miya-site-api.x1miyastudio.workers.dev",
     stats: {
       downloads: "135K+",
-      projects: "24",
+      projects: "26",
       editions: "Java · Bedrock · MD2"
     }
   },
@@ -1321,6 +1321,90 @@ window.X1MIYA_CATALOG = {
       links: [
         { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft-bedrock/addons/better-furnaces-bedrock" },
         { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/Better-Furnaces-Bedrock" }
+      ]
+    },
+    {
+      id: "bedrock-acid-rain",
+      category: "bedrock",
+      featured: true,
+      version: "v1.0.0",
+      gameVersion: "Bedrock 1.21.60+ / 26.x",
+      languages: ["RU", "EN"],
+      players: { ru: "Выживание · Одиночка / Realms", en: "Survival · Solo / Realms" },
+      requirements: { ru: "Bedrock 1.21.60+ · .mcaddon · без экспериментов", en: "Bedrock 1.21.60+ · .mcaddon · no experiments" },
+      githubRepo: "X1miyaStudio/Acid-Rain-Bedrock",
+      cover: {
+        ru: "assets/covers/acid-rain.jpg",
+        en: "assets/covers/acid-rain.jpg"
+      },
+      title: {
+        ru: "Acid Rain (Bedrock)",
+        en: "Acid Rain (Bedrock)"
+      },
+      desc: {
+        ru: "Кислотные ливни, коррозия брони, 4-элементный 3D-костюм химзащиты и меню !acidrain на стабильном Script API без экспериментов.",
+        en: "Hazardous acid storms, armor corrosion, craftable 4-piece 3D hazmat suit & !acidrain settings UI via stable Script API."
+      },
+      longDesc: {
+        ru: "Acid Rain (Bedrock) переносит опасные кислотные ливни X1miyaStudio в Minecraft Bedrock Edition 1.21.60+ / 26.x на стабильном Script API — без включения экспериментальных функций.\n\nВключает проверку открытого неба, крафтовый комплект химзащиты из 4 предметов с кастомными 16×16 иконками, 3D-текстурами брони и поддержкой чар «Прочность», а также нативное окно настроек по команде !acidrain в чате (EN/RU).",
+        en: "Acid Rain (Bedrock) brings X1miyaStudio's hazardous acid weather survival mechanics to Minecraft Bedrock Edition 1.21.60+ / 26.x using the stable Script API with zero experimental toggles required.\n\nFeatures sky exposure detection, a craftable 4-piece Chemical Protection suit with custom 16×16 icons, 3D armor layers & Unbreaking support, plus a native !acidrain chat settings UI (EN/RU)."
+      },
+      highlights: {
+        ru: [
+          "Стабильный Script API без экспериментальных флагов (формат .mcaddon)",
+          "Крафтовый 4-элементный костюм химзащиты с 3D-бронёй и поддержкой Прочности",
+          "Нативное меню настроек !acidrain (шанс шторма, язык EN/RU, тест погоды)"
+        ],
+        en: [
+          "Stable Script API with zero experimental toggles (.mcaddon 1-click import)",
+          "Craftable 4-piece Chemical Protection armor with 3D layers & Unbreaking support",
+          "Native !acidrain settings menu (storm chance, EN/RU language, weather controls)"
+        ]
+      },
+      links: [
+        { platform: "github", label: "GitHub Releases", url: "https://github.com/X1miyaStudio/Acid-Rain-Bedrock/releases/latest" }
+      ]
+    },
+    {
+      id: "bedrock-quickstack",
+      category: "bedrock",
+      featured: true,
+      version: "v1.0.0",
+      gameVersion: "Bedrock 1.21.60+ / 26.x",
+      languages: ["RU", "EN"],
+      players: { ru: "Выживание · QoL / Realms", en: "Survival · QoL / Realms" },
+      requirements: { ru: "Bedrock 1.21.60+ · .mcaddon · 0 лагов", en: "Bedrock 1.21.60+ · .mcaddon · zero lag" },
+      githubRepo: "X1miyaStudio/QuickStackPlus-Bedrock",
+      cover: {
+        ru: "assets/covers/quickstack.jpg",
+        en: "assets/covers/quickstack.jpg"
+      },
+      title: {
+        ru: "QuickStack+ (Bedrock)",
+        en: "QuickStack+ (Bedrock)"
+      },
+      desc: {
+        ru: "Сортировка инвентаря в 1 клик по ближайшим сундукам и бочкам через Амулет сортировки + меню настроек (Shift + ПКМ).",
+        en: "One-tap quick-stacking into nearby chests & barrels via the craftable Sorting Amulet + Sneak+Use native settings UI."
+      },
+      longDesc: {
+        ru: "QuickStack+ (Bedrock) решает главную боль управления складом в Bedrock Edition (на телефонах, консолях и ПК): скрафти Амулет сортировки и активируй его рядом со складом — совпадающие стаки автоматически разложатся по сундукам и бочкам в радиусе до 16 блоков.\n\nРаботает на стабильном Script API (system.runJob) с нулевой пассивной нагрузкой, не смешивает зачарованные/переименованные предметы и имеет нативное меню настроек по Присесть + ПКМ (EN/RU).",
+        en: "QuickStack+ (Bedrock) brings effortless 1-tap inventory sorting to Minecraft Bedrock Edition on touch, controller, and PC: craft the Sorting Amulet and use it near chests or barrels (up to 16-block radius) to stack matching items automatically.\n\nPowered by stable Script API (system.runJob) with zero passive tick lag, strict enchantment/name matching, and a Sneak+Use native settings UI (EN/RU)."
+      },
+      highlights: {
+        ru: [
+          "Крафтовый Амулет сортировки с 16×16 текстурой — без экспериментальных флагов",
+          "Сортировка без лагов (system.runJob) и точная защита чар и имён предметов",
+          "Нативное меню настроек (Присесть + ПКМ): защита хотбара, радиус 4–16, EN/RU"
+        ],
+        en: [
+          "Craftable Sorting Amulet with custom 16×16 icon — zero experimental toggles",
+          "Lag-free tick-spread scanning (system.runJob) with strict enchantment/name safety",
+          "Native Sneak+Use settings menu: hotbar protection, 4–16 block radius, EN/RU"
+        ]
+      },
+      links: [
+        { platform: "github", label: "GitHub Releases", url: "https://github.com/X1miyaStudio/QuickStackPlus-Bedrock/releases/latest" }
       ]
     },
 
