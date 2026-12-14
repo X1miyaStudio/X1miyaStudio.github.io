@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T23:28:19Z",
+  "updatedAt": "2026-12-14T23:28:36Z",
   "reviews": [
     {
       "id": "rev_mxca4vze",
@@ -11,6 +11,14 @@
     }
   ],
   "playthroughs": [
+    {
+      "id": "pt_rad_q_-LvE",
+      "projectId": "guess-voice-1",
+      "videoId": "q_-LvEaRYfc",
+      "title": "«Угадай ютуберов по голосу core»: #рекомендации #майнкрафт #minecraft #нарезка #core #угадайютубера",
+      "channel": "Тор⁴²",
+      "createdAt": "2026-12-03"
+    },
     {
       "id": "pt_rad_zatCg_",
       "projectId": "guess-voice-1",
