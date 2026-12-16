@@ -317,13 +317,13 @@ window.X1MIYA_CATALOG = {
       id: "wip-twin-trials",
       slug: "twin-trials",
       title: { ru: "Twin Trials: Гонка Испытаний", en: "Twin Trials: Trial Race" },
-      target: "Java 1.21.4",
+      target: "Java 1.21.11",
       progress: 95,
       color: "#00FF88",
       cover: "assets/covers/twin-trials.jpg",
       trailer: "yQ7F1EfObjA",
       players: { ru: "2 игрока (дуэль)", en: "2 Players (Duel)" },
-      requirements: { ru: "Ванилла Java 1.21.4 · без модов", en: "Vanilla Java 1.21.4 · no mods" },
+      requirements: { ru: "Ванилла Java 1.21.11 · без модов", en: "Vanilla Java 1.21.11 · no mods" },
       status: { ru: "Финальное тестирование", en: "Final playtesting" },
       desc: {
         ru: "Соревновательная дуэльная карта-испытание на двоих игроков. Геометрия уровней и механики готовы.",
@@ -336,12 +336,12 @@ window.X1MIYA_CATALOG = {
       highlights: {
         ru: [
           "Параллельные зеркальные трассы для честной дуэли 1 на 1",
-          "Собственный датапак на чистой ванилле Java 1.21.4 без модов",
+          "Собственный датапак на чистой ванилле Java 1.21.11 без модов",
           "Таймеры забега, система этапов и визуальная обратная связь"
         ],
         en: [
           "Parallel mirrored tracks designed for fair 1v1 races",
-          "Pure vanilla Java 1.21.4 data pack with zero mod requirements",
+          "Pure vanilla Java 1.21.11 data pack with zero mod requirements",
           "Live race timers, stage checkpoints & crisp visual cues"
         ]
       }
@@ -392,25 +392,25 @@ window.X1MIYA_CATALOG = {
       requirements: { ru: "Без OptiFine · встроенный RP + озвучка", en: "No OptiFine · built-in RP & voice" },
       status: { ru: "Финальная полировка (без OptiFine)", en: "Final polish (no OptiFine)" },
       desc: {
-        ru: "Ремастер 30 уровней без OptiFine: новые лобби с 3D-декором, манекены авторов, 5 пасхалок с озвучкой, босс и 23 достижения.",
-        en: "30-level remaster without OptiFine: rebuilt 3D lobbies, native mannequins, 5 voiced Easter eggs, boss fight & 23 advancements."
+        ru: "Ремастер 30 уровней без OptiFine: новые лобби с 3D-декором, манекены авторов, 5 пасхалок с озвучкой, босс и 27 достижений.",
+        en: "30-level remaster without OptiFine: rebuilt 3D lobbies, native mannequins, 5 voiced Easter eggs, boss fight & 27 advancements."
       },
       longDesc: {
-        ru: "Готовится масштабный ремастер V3.0 викторины «Угадай Майнкрафтера по фото — Часть 1» для Java 1.21.11 (сейчас на сайте доступна классическая версия v2.0 для 1.20.4).\n\nВ V3.0 полностью убрана зависимость от OptiFine, расширен пул до 30 уровней, с нуля перестроены Стартовое и Финальное лобби с кастомным 3D-декором и нативными манекенами X1miya и GALaX007, а также добавлены 5 сюжетных пасхалок с озвучкой, многофазный боссфайт, телеметрия забега (/trigger stats) и 23 достижения.",
-        en: "A ground-up V3.0 remaster of Guess Minecrafter by Photo (Part 1) is nearing release for Java 1.21.11 (the classic 1.20.4 v2.0 edition remains available in the catalog).\n\nV3.0 drops OptiFine completely, expands to 30 levels, rebuilds Start & Final lobbies with custom 3D decor and native mannequins of X1miya & GALaX007, and adds 5 voiced narrative Easter eggs, a multi-phase boss fight, run stats (/trigger stats), and 23 advancements."
+        ru: "Готовится масштабный ремастер V3.0 викторины «Угадай Майнкрафтера по фото — Часть 1» для Java 1.21.11 (сейчас на сайте доступна классическая версия v2.0 для 1.20.4).\n\nВ V3.0 полностью убрана зависимость от OptiFine, расширен пул до 30 уровней, с нуля перестроены Стартовое и Финальное лобби с кастомным 3D-декором и нативными манекенами X1miya и GALaX007, а также добавлены 5 сюжетных пасхалок с озвучкой, купольная арена с многофазным боссфайтом, телеметрия забега (/trigger stats) и 27 достижений.",
+        en: "A ground-up V3.0 remaster of Guess Minecrafter by Photo (Part 1) is nearing release for Java 1.21.11 (the classic 1.20.4 v2.0 edition remains available in the catalog).\n\nV3.0 drops OptiFine completely, expands to 30 levels, rebuilds Start & Final lobbies with custom 3D decor and native mannequins of X1miya & GALaX007, and adds 5 voiced narrative Easter eggs, a domed multi-phase boss arena, run stats (/trigger stats), and 27 advancements."
       },
       highlights: {
         ru: [
           "30 уровней и полная работа на Java 1.21.11 без OptiFine",
           "Перестроенные с нуля Стартовое и Финальное лобби с 3D-терминалами и манекенами",
           "5 секретных пасхалок с озвученной сюжеткой и многофазным боссом",
-          "Статистика забега (/trigger stats), рейтинг (/trigger rate) и 23 достижения"
+          "Статистика забега (/trigger stats), рейтинг (/trigger rate) и 27 достижений"
         ],
         en: [
           "30 levels running natively on Java 1.21.11 with zero OptiFine needed",
           "Rebuilt Start & Final lobbies with 3D terminals & native mannequins",
           "5 hidden Easter eggs unlocking a voiced storyline & multi-phase boss",
-          "Run telemetry (/trigger stats), rating system & 23 custom advancements"
+          "Run telemetry (/trigger stats), rating system & 27 custom advancements"
         ]
       }
     },
@@ -419,12 +419,12 @@ window.X1MIYA_CATALOG = {
       slug: "mandela",
       title: { ru: "Эффект Манделы V2.0", en: "Mandela Effect V2.0" },
       target: "Java 1.21.11",
-      progress: 85,
+      progress: 99,
       color: "#C084FC",
       icon: "assets/icons/mandela.png",
       players: { ru: "1+ игрок · 3 режима", en: "1+ Player · 3 modes" },
       requirements: { ru: "Ванилла Java 1.21.11 · EN + RU", en: "Vanilla Java 1.21.11 · EN + RU" },
-      status: { ru: "Активная разработка (EN+RU)", en: "Active dev (EN+RU)" },
+      status: { ru: "Подготовка к релизу", en: "Preparing for release" },
       desc: {
         ru: "12 комнат аномалий, 3 режима, зрительная труба-сканер, озвучка и полная двуязычность без командных блоков.",
         en: "12 anomaly rooms, 3 game modes, spyglass scanner, voiceover, and full RU/EN data pack architecture."
@@ -456,24 +456,24 @@ window.X1MIYA_CATALOG = {
       icon: "assets/icons/ctf.png",
       players: { ru: "Командный PvP (2–16 игроков)", en: "Team PvP (2–16 Players)" },
       requirements: { ru: "Ванилла Java 1.21.11 · self-reset", en: "Vanilla Java 1.21.11 · self-reset" },
-      status: { ru: "v0.7.0 · Доводка к релизу", en: "v0.7.0 · Pre-release polish" },
+      status: { ru: "v0.11.0 · Доводка к релизу", en: "v0.11.0 · Pre-release polish" },
       desc: {
-        ru: "6 арен со спецсобытиями, 7 классов, 5 модификаторов матча, self-reset и интерактивное меню.",
-        en: "6 arenas with dynamic events, 7 classes, 5 match modifiers, self-reset & interactive menu."
+        ru: "8 уникальных арен со спецсобытиями, 10 классов (+ Рандом), полигон классов, 5 модификаторов матча и self-reset.",
+        en: "8 unique arenas with dynamic events, 10 classes (+ Random), playable Class Testing Range, 5 match modifiers & self-reset."
       },
       longDesc: {
-        ru: "Захват Флага (Capture The Flag) — динамичная командная PvP-карта для игры с друзьями и на серверах под Java 1.21.11. Включает 6 уникальных арен с динамическими спецсобытиями, 7 игровых классов с разной тактикой и 5 модификаторов матча.\n\nРеализована система автоматического полного сброса (self-reset) и кнопка «Играть снова», живые счётчики команд в лобби и кастомный ресурспак.",
-        en: "Capture The Flag is a fast-paced team PvP map for friends and servers on Java 1.21.11. Choose from 6 unique arenas with dynamic mid-match events, 7 tactical classes, and 5 match modifiers.\n\nBuilt with full automated self-reset, instant Play Again flow, live Team Room player counters, and a clean built-in resource pack."
+        ru: "Захват Флага (Capture The Flag) — динамичная командная PvP-карта для игры с друзьями и на серверах под Java 1.21.11. Включает 8 уникальных арен со спецсобытиями, 10 игровых классов (+ Рандом) с ребалансом 1v1, играбельный полигон классов с живыми превью способностей и 5 модификаторов матча.\n\nРеализована система автоматического полного сброса (self-reset) и кнопка «Играть снова», живые счётчики команд в лобби и кастомный ресурспак.",
+        en: "Capture The Flag is a fast-paced team PvP map for friends and servers on Java 1.21.11. Choose from 8 unique arenas with dynamic mid-match events, 10 tactical classes (+ Random) with 1v1 rebalance, a playable Class Testing Range with live previews, and 5 match modifiers.\n\nBuilt with full automated self-reset, instant Play Again flow, live Team Room player counters, and a clean built-in resource pack."
       },
       highlights: {
         ru: [
-          "6 разноплановых PvP-арен со спецсобытиями во время раунда",
-          "7 сбалансированных классов и 5 модификаторов матча",
+          "8 уникальных PvP-арен со спецсобытиями во время раунда",
+          "10 сбалансированных классов (+ Рандом), 5 модификаторов и играбельный полигон классов",
           "Автоматический сброс карты (self-reset), кнопка Play Again и live-счётчики команд"
         ],
         en: [
-          "6 handcrafted PvP arenas featuring dynamic mid-match events",
-          "7 tactical classes & 5 selectable match modifiers",
+          "8 unique PvP arenas featuring dynamic mid-match events",
+          "10 tactical classes (+ Random), 5 match modifiers & playable Class Testing Range",
           "Automated map self-reset, Play Again loop & live team counters"
         ]
       }
@@ -551,7 +551,7 @@ window.X1MIYA_CATALOG = {
       id: "secret-hidden-buttons",
       category: "maps",
       featured: true,
-      version: "v2.2.0",
+      version: "v2.2.1",
       gameVersion: "Java 1.21.11",
       languages: ["RU", "EN"],
       players: { ru: "1–4 игрока", en: "1–4 Players" },
@@ -577,8 +577,8 @@ window.X1MIYA_CATALOG = {
         en: "Flagship Find-the-Button adventure featuring 5 Animated Java packs, Spyglass mechanics, and interactive NPC dialogues."
       },
       longDesc: {
-        ru: "Secret Hidden Buttons v2.2.0 — одна из самых проработанных карт X1miyaStudio в жанре «Найди кнопку». Каждая локация построена с вниманием к деталям, а поиск дополнен фирменной механикой зрительной трубы (Spyglass), с помощью которой нужно высматривать хитро спрятанные цели.\n\nВнутри карты работают сразу 5 кастомных 3D-паков анимаций Animated Java с живыми персонажами команды студии (X1miya, GALaX007 и др.), интерактивные диалоги, звуковое оформление и полная поддержка русского и английского языков.",
-        en: "Secret Hidden Buttons v2.2.0 is X1miyaStudio's flagship Find-the-Button adventure for Minecraft Java 1.21.11. Every arena blends handcrafted architecture with a unique Spyglass discovery mechanic that rewards sharp eyes and exploration.\n\nThe world ships with 5 custom Animated Java 3D character packs, interactive NPC dialogues, custom audio cues, and full bilingual EN + RU builds ready to play without mods."
+        ru: "Secret Hidden Buttons v2.2.1 — одна из самых проработанных карт X1miyaStudio в жанре «Найди кнопку». Каждая локация построена с вниманием к деталям, а поиск дополнен фирменной механикой зрительной трубы (Spyglass), с помощью которой нужно высматривать хитро спрятанные цели.\n\nВнутри карты работают сразу 5 кастомных 3D-паков анимаций Animated Java с живыми персонажами команды студии (X1miya, GALaX007 и др.), интерактивные диалоги, звуковое оформление и полная поддержка русского и английского языков.",
+        en: "Secret Hidden Buttons v2.2.1 is X1miyaStudio's flagship Find-the-Button adventure for Minecraft Java 1.21.11. Every arena blends handcrafted architecture with a unique Spyglass discovery mechanic that rewards sharp eyes and exploration.\n\nThe world ships with 5 custom Animated Java 3D character packs, interactive NPC dialogues, custom audio cues, and full bilingual EN + RU builds ready to play without mods."
       },
       highlights: {
         ru: [
@@ -605,7 +605,7 @@ window.X1MIYA_CATALOG = {
       id: "combination",
       category: "maps",
       featured: true,
-      version: "v1.2.1",
+      version: "v1.2.2",
       gameVersion: "Java 1.21.11",
       languages: ["RU", "EN"],
       players: { ru: "1+ игрок", en: "1+ Player" },
@@ -631,8 +631,8 @@ window.X1MIYA_CATALOG = {
         en: "Logic & memory sequence puzzle powered by clean scoreboard math, smooth animations, scoring, and custom advancements."
       },
       longDesc: {
-        ru: "«Комбинация» — динамичная головоломка на память и скорость реакции. Перед тобой панель из 9 кнопок: с каждым раундом карта генерирует новую комбинацию и усложняет последовательность, которую нужно безошибочно повторить.\n\nВся игровая логика построена на чистой скорборд-математике DevCore без сторонних модов. В обновлении v1.2.1 карта перенесена на 1.21.11, получила обновлённый дизайн, систему рекордов и кастомные достижения.",
-        en: "Combination is a fast-paced memory and sequence puzzle map. Facing a 3×3 tactile button board, you must memorize and repeat increasingly demanding sequences without a single mistake.\n\nBuilt on pure DevCore scoreboard engineering, version v1.2.1 brings a refreshed design for Java 1.21.11, crisp audio-visual feedback, high-score tracking, and custom advancement branches in both EN and RU."
+        ru: "«Комбинация» — динамичная головоломка на память и скорость реакции. Перед тобой панель из 9 кнопок: с каждым раундом карта генерирует новую комбинацию и усложняет последовательность, которую нужно безошибочно повторить.\n\nВся игровая логика построена на чистой скорборд-математике DevCore без сторонних модов. В обновлении v1.2.2 карта перенесена на 1.21.11, получила обновлённый дизайн, систему рекордов и кастомные достижения.",
+        en: "Combination is a fast-paced memory and sequence puzzle map. Facing a 3×3 tactile button board, you must memorize and repeat increasingly demanding sequences without a single mistake.\n\nBuilt on pure DevCore scoreboard engineering, version v1.2.2 brings a refreshed design for Java 1.21.11, crisp audio-visual feedback, high-score tracking, and custom advancement branches in both EN and RU."
       },
       highlights: {
         ru: [
@@ -656,7 +656,7 @@ window.X1MIYA_CATALOG = {
       id: "guess-voice-1",
       category: "maps",
       featured: true,
-      version: "v3.0",
+      version: "v3.0.1",
       gameVersion: "Java 1.21.11",
       languages: ["RU"],
       players: { ru: "1+ игрок · идеально для видео", en: "1+ Player · great for videos" },
@@ -1420,7 +1420,7 @@ window.X1MIYA_CATALOG = {
       id: "bedrock-furnaces-id",
       category: "bedrock",
       featured: true,
-      version: "v2.0.0",
+      version: "v2.0.1",
       gameVersion: "Bedrock 1.21+",
       languages: ["RU", "EN"],
       players: { ru: "Одиночка и Realms", en: "Solo & Realms" },
@@ -1675,7 +1675,7 @@ window.X1MIYA_CATALOG = {
       id: "md2-realtime-clock",
       category: "md2",
       featured: true,
-      version: "v1.0.1",
+      version: "v1.0.2",
       gameVersion: "Dungeons II · UE 5.6",
       languages: ["EN"],
       players: { ru: "Клиентский HUD-мод", en: "Client HUD Mod" },
@@ -1718,7 +1718,7 @@ window.X1MIYA_CATALOG = {
       id: "md2-sprint-momentum",
       category: "md2",
       featured: true,
-      version: "v1.0.1",
+      version: "v1.0.2",
       gameVersion: "Dungeons II · UE 5.6",
       languages: ["EN"],
       players: { ru: "Геймплейный мод", en: "Gameplay Mod" },
