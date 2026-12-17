@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-12-17T01:25:34Z",
+  "lastRunAt": "2026-12-17T15:06:12Z",
   "seen": {
     "KajzgAb9Jac": {
       "status": "commented",
@@ -249,6 +249,17 @@
       "foundAt": "2026-12-14T23:26:45Z",
       "addedToSite": true,
       "addedAt": "2026-12-14T23:29:10Z"
+    },
+    "47AVyV6Zuk8": {
+      "status": "notified",
+      "confidence": "MEDIUM",
+      "projectId": "guess-voice-1",
+      "channel": "Мазай 746 𓃠",
+      "title": "УГАДАЙ МАЙНКРАФТЕРА ПО ГОЛОСУ В МАЙНКРАФТ",
+      "publishedAt": "2026-12-17",
+      "commented": false,
+      "draft": "О, Мазай, спасибо за прохождение! Рады видеть тебя в нашей угадайке, надеюсь, все 30 уровней дались легко) Приятно видеть знакомые лица в нашем проекте под Java 1.21.11!",
+      "foundAt": "2026-12-17T15:06:12Z"
     }
   },
   "commentQueue": []
