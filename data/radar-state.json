@@ -267,7 +267,7 @@
       "commentId": "Ugw1COzHqn5mCXpDoLl4AaABAg"
     },
     "C9mPJeY_rms": {
-      "status": "notified",
+      "status": "ignored",
       "confidence": "MEDIUM",
       "projectId": "guess-photo-1",
       "channel": "Угадай",
@@ -275,7 +275,8 @@
       "publishedAt": "2026-12-19",
       "commented": false,
       "draft": "Классный выпуск получился! Приятно видеть Майнкрафт в такой крутой компании. Заходи потом на наш ремастер версии 1.21.11, там как раз боссфайт и голокарточки обновились.",
-      "foundAt": "2026-12-19T14:11:39Z"
+      "foundAt": "2026-12-19T14:11:39Z",
+      "ignoredAt": "2026-12-19T17:04:05Z"
     }
   },
   "commentQueue": []
