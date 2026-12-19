@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-12-18T23:43:03Z",
+  "lastRunAt": "2026-12-19T14:11:39Z",
   "seen": {
     "KajzgAb9Jac": {
       "status": "commented",
@@ -265,6 +265,17 @@
       "addedAt": "2026-12-17T15:18:23Z",
       "commentedBy": "@X1miyaStudio",
       "commentId": "Ugw1COzHqn5mCXpDoLl4AaABAg"
+    },
+    "C9mPJeY_rms": {
+      "status": "notified",
+      "confidence": "MEDIUM",
+      "projectId": "guess-photo-1",
+      "channel": "Угадай",
+      "title": "УГАДАЙ ИГРУ ПО ФОТО! 🎮 Роблокс, Майнкрафт, Бравл Старс, Фортнайт | 12 игр + головоломки / УГАДАЙ",
+      "publishedAt": "2026-12-19",
+      "commented": false,
+      "draft": "Классный выпуск получился! Приятно видеть Майнкрафт в такой крутой компании. Заходи потом на наш ремастер версии 1.21.11, там как раз боссфайт и голокарточки обновились.",
+      "foundAt": "2026-12-19T14:11:39Z"
     }
   },
   "commentQueue": []
