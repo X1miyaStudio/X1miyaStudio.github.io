@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T15:18:23Z",
+  "updatedAt": "2026-12-21T13:42:14Z",
   "reviews": [
     {
       "id": "rev_mxca4vze",
@@ -11,6 +11,14 @@
     }
   ],
   "playthroughs": [
+    {
+      "id": "pt_rad_74LXNj",
+      "projectId": "guess-voice-2",
+      "videoId": "74LXNjgUBHs",
+      "title": "УГАДАЙ МАЙНКРАФТЕРА ПО ГОЛОСУ, Ч. 2",
+      "channel": "Мазай 746 𓃠",
+      "createdAt": "2026-12-20"
+    },
     {
       "id": "pt_rad_47AVyV",
       "projectId": "guess-voice-1",
