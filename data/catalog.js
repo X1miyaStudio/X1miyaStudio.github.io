@@ -415,38 +415,6 @@ window.X1MIYA_CATALOG = {
       }
     },
     {
-      id: "wip-mandela-v2",
-      slug: "mandela",
-      title: { ru: "Эффект Манделы V2.0", en: "Mandela Effect V2.0" },
-      target: "Java 1.21.11",
-      progress: 99,
-      color: "#C084FC",
-      icon: "assets/icons/mandela.png",
-      players: { ru: "1+ игрок · 3 режима", en: "1+ Player · 3 modes" },
-      requirements: { ru: "Ванилла Java 1.21.11 · EN + RU", en: "Vanilla Java 1.21.11 · EN + RU" },
-      status: { ru: "Подготовка к релизу", en: "Preparing for release" },
-      desc: {
-        ru: "12 комнат аномалий, 3 режима, зрительная труба-сканер, озвучка и полная двуязычность без командных блоков.",
-        en: "12 anomaly rooms, 3 game modes, spyglass scanner, voiceover, and full RU/EN data pack architecture."
-      },
-      longDesc: {
-        ru: "Эффект Манделы V2.0 — полная пересборка карты на внимательность и память по современным стандартам X1miyaStudio: вся логика переведена с командных блоков на чистый модульный датапак для Java 1.21.11.\n\nИгрока ждут 12 проработанных комнат с тонкими аномалиями, 3 режима сложности, фирменная механика зрительной трубы-сканера, обновлённый туториал, авторская озвучка и полноценная поддержка русского и английского языков.",
-        en: "Mandela Effect V2.0 completely rebuilds the memory & anomaly-hunting map to modern X1miyaStudio standards — migrating 100% of logic from command blocks into a clean modular Java 1.21.11 data pack.\n\nFeatures 12 handcrafted anomaly rooms, 3 game modes, a custom Spyglass scanner mechanic, revamped tutorial, voiceover, and native RU + EN localization."
-      },
-      highlights: {
-        ru: [
-          "12 детализированных комнат аномалий и 3 режима игры",
-          "Механика зрительной трубы-сканера и переработанный туториал",
-          "100% датапак без командных блоков, озвучка и полная локализация RU + EN"
-        ],
-        en: [
-          "12 detailed anomaly rooms & 3 distinct game modes",
-          "Custom Spyglass scanner mechanic & redesigned tutorial",
-          "100% data pack architecture (no command blocks), voiceover & RU + EN"
-        ]
-      }
-    },
-    {
       id: "wip-ctf",
       slug: "ctf",
       title: { ru: "Захват Флага (CTF)", en: "Capture The Flag" },
@@ -754,34 +722,52 @@ window.X1MIYA_CATALOG = {
     {
       id: "mandela-effect",
       category: "maps",
-      featured: false,
-      version: "v1.0",
-      gameVersion: "Java 1.20.2",
-      languages: ["RU"],
-      players: { ru: "1+ игрок", en: "1+ Player" },
-      requirements: { ru: "Ванилла Java 1.20.2", en: "Vanilla Java 1.20.2" },
+      featured: true,
+      version: "v2.0.0",
+      gameVersion: "Java 1.21.11",
+      languages: ["RU", "EN"],
+      players: { ru: "1+ игрок · 3 режима", en: "1+ Player · 3 modes" },
+      requirements: { ru: "Без модов и OptiFine · ресурспак встроен", en: "Vanilla, no OptiFine · built-in RP" },
       trailer: "qGWTtfqGWNc",
       cover: {
-        ru: "assets/covers/mandela-v1.jpg",
-        en: "assets/covers/mandela-v1.jpg"
+        ru: "assets/covers/mandela-v2-ru.jpg",
+        en: "assets/covers/mandela-v2-en.jpg"
       },
       gallery: [
         "assets/gallery/mandela-effect/01.jpg",
         "assets/gallery/mandela-effect/02.jpg",
         "assets/gallery/mandela-effect/03.jpg",
-        "assets/gallery/mandela-effect/04.jpg"
+        "assets/gallery/mandela-effect/04.jpg",
+        "assets/gallery/mandela-effect/05.jpg",
+        "assets/gallery/mandela-effect/06.jpg",
+        "assets/gallery/mandela-effect/07.jpg",
+        "assets/gallery/mandela-effect/08.jpg"
       ],
       title: {
-        ru: "Эффект Манделы",
-        en: "Mandela Effect"
+        ru: "Эффект Манделы V2.0",
+        en: "Mandela Effect V2.0"
       },
       desc: {
-        ru: "Атмосферная карта на внимательность и проверку памяти: замечай тонкие сдвиги и аномалии в знакомых локациях.",
-        en: "Atmospheric memory & observation map challenging you to spot subtle shifts and anomalies in familiar rooms."
+        ru: "12 комнат в 3 актах (78 сценариев аномалий), оммаж The Exit 8, 3D Хроно-Сканер, фаза разбора Reveal, 27 достижений и RU/EN без OptiFine.",
+        en: "12 rooms across 3 acts (78 anomaly scenarios), The Exit 8 homage, 3D Chrono-Scanner, live Reveal mode, 27 advancements, and live EN/RU."
       },
       longDesc: {
-        ru: "«Эффект Манделы» проверяет, насколько точно работает твоя память. Внимательно осматривай знакомые сцены и постройки Minecraft, запоминай мелкие детали и определяй, что именно изменилось — или же всё осталось на своих местах.\n\nОригинальная версия v1.0 для Java 1.20.2. В данный момент студия также готовит масштабный ремастер V2.0 для 1.21.11 (см. блок «В разработке»).",
-        en: "Mandela Effect puts your memory and observation to the test. Study familiar Minecraft scenes carefully and determine which subtle detail shifted — or whether nothing changed at all.\n\nOriginal v1.0 release for Java 1.20.2. A full V2.0 remaster for 1.21.11 is currently in development (see Roadmap)."
+        ru: "Полный ремастер карты «Эффект Манделы» (V2.0) для Minecraft Java 1.21.11. Вся логика переписана с нуля на чистый датапак без командных блоков и OptiFine, а языки RU и EN переключаются прямо в Стартовом лобби.\n\nИгрока ждут 12 архитектурных комнат в 3 актах + обучение (включая оммаж The Exit 8, Зеркальную комнату, Перевёрнутое святилище и Ядро Манделы), 6 исходов в каждой комнате (5 сдвигов + «Ничего не изменилось»), 3D Хроно-Сканер (подзорная труба с защитой от мисклика), фаза наглядного разбора Reveal, 3 режима (Классика / Хардкор / Бесконечный), 27 достижений и мультиплеер без прав OP.",
+        en: "Full V2.0 remaster of Mandela Effect for Minecraft Java 1.21.11. Rebuilt from scratch as a pure data pack with zero command blocks and no OptiFine required — featuring live EN/RU switching right in the Start Lobby.\n\nIncludes 12 handcrafted rooms across 3 acts + tutorial (including The Exit 8 homage, 1:1 Mirror Chamber, Inverted Shrine, and Mandela Core), 6 outcomes per room (5 shifts + 'Nothing changed'), zoom-safe 3D Chrono-Scanner spyglass, live Reveal phase, 3 modes (Classic / Hardcore / Endless), 27 advancements, and no-OP LAN/server co-op."
+      },
+      highlights: {
+        ru: [
+          "12 комнат в 3 актах + обучение (78 сценариев сдвигов и исход «Ничего не изменилось»)",
+          "3D Хроно-Сканер (ПКМ зум, ЛКМ ответ) и фаза наглядного разбора Reveal в 3D",
+          "Встроенный ресурспак 1.21.11 без OptiFine (12 3D-моделей, HUD-прицел, 7 звуков)",
+          "3 режима (Классика / Хардкор / Бесконечный), 27 достижений и игра по LAN/серверу без OP"
+        ],
+        en: [
+          "12 rooms in 3 acts + tutorial (78 shift scenarios & true 'Nothing changed' outcome)",
+          "Zoom-safe 3D Chrono-Scanner & live in-room 3D Reveal phase",
+          "Bundled 1.21.11 resource pack (no OptiFine: 12 3D models, reticle HUD, 7 SFX)",
+          "3 modes (Classic / Hardcore / Endless), 27 advancements & no-OP LAN/server co-op"
+        ]
       },
       links: [
         { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/maps/171857-effekt-mandely.html" }
