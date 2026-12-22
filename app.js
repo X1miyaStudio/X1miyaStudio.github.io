@@ -12,6 +12,11 @@
       "nav.divisions": "Студия",
       "nav.platforms": "Площадки",
       "nav.socials": "Соцсети",
+      "announce.badge": "СКОРО РЕЛИЗ",
+      "announce.title": "Эффект Манделы V2.0",
+      "announce.desc": "12 комнат аномалий, 3D Хроно-Сканер и режим Reveal. Скоро открытие релиза и трейлера!",
+      "announce.cta": "Смотреть карточку →",
+      "announce.tg": "Telegram ↗",
       "hero.badge": "ЖИВОЙ КАТАЛОГ · JAVA · BEDROCK · DUNGEONS II",
       "hero.subtitle":
         "Независимая авторская студия и креативная лаборатория Minecraft. Все актуальные карты, датапаки, ресурспаки, Bedrock-аддоны и моды Dungeons II — с живыми релизами, трейлерами, скриншотами и скачиванием в один клик.",
@@ -169,6 +174,11 @@
       "nav.divisions": "Studio",
       "nav.platforms": "Platforms",
       "nav.socials": "Socials",
+      "announce.badge": "COMING SOON",
+      "announce.title": "Mandela Effect V2.0",
+      "announce.desc": "12 anomaly rooms, 3D Chrono-Scanner & Reveal mode. Full release and trailer dropping soon!",
+      "announce.cta": "View card →",
+      "announce.tg": "Telegram ↗",
       "hero.badge": "LIVE CATALOG · JAVA · BEDROCK · DUNGEONS II",
       "hero.subtitle":
         "Independent creative studio & Minecraft engineering lab. Every live map, data pack, resource pack, Bedrock add-on, and Dungeons II mod — with live releases, trailers, galleries & 1-click downloads.",

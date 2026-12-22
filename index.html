@@ -62,7 +62,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Russo+One&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261215" />
+  <link rel="stylesheet" href="styles.css?v=20261223" />
 </head>
 <body>
   <div class="brick-backdrop" aria-hidden="true"></div>
@@ -103,6 +103,28 @@
   </header>
 
   <main id="top">
+    <!-- Upcoming Release Announcement Banner -->
+    <div class="container announce-wrap">
+      <div class="announce-strip" role="region" aria-label="Upcoming release announcement">
+        <div class="announce-left">
+          <img src="assets/icons/mandela.png" alt="Mandela Effect V2.0" class="announce-icon" width="42" height="42" />
+          <div class="announce-copy">
+            <div class="announce-meta">
+              <span class="announce-badge"><span class="announce-dot"></span><span data-i18n="announce.badge">СКОРО РЕЛИЗ</span></span>
+              <span class="announce-ver">JAVA 1.21.11 · RU / EN</span>
+            </div>
+            <p class="announce-text">
+              <strong data-i18n="announce.title">Эффект Манделы V2.0</strong> — <span data-i18n="announce.desc">12 комнат аномалий, 3D Хроно-Сканер и режим Reveal. Скоро открытие релиза и трейлера!</span>
+            </p>
+          </div>
+        </div>
+        <div class="announce-actions">
+          <a href="#projects" class="announce-btn announce-btn--primary" data-i18n="announce.cta">Смотреть карточку →</a>
+          <a href="https://t.me/X1miyaStudio" target="_blank" rel="noopener noreferrer" class="announce-btn announce-btn--ghost" data-i18n="announce.tg">Telegram ↗</a>
+        </div>
+      </div>
+    </div>
+
     <!-- Asymmetric Hero Command Deck -->
     <section class="hero container">
       <div class="hero-left">
@@ -642,8 +664,8 @@
     <div class="lightbox-caption" id="lightbox-caption"></div>
   </div>
 
-  <script src="data/catalog.js?v=20261215"></script>
-  <script src="data/live-releases.js?v=20261215"></script>
-  <script src="app.js?v=20261215"></script>
+  <script src="data/catalog.js?v=20261223"></script>
+  <script src="data/live-releases.js?v=20261223"></script>
+  <script src="app.js?v=20261223"></script>
 </body>
 </html>
