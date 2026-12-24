@@ -164,7 +164,8 @@
       "detail.otherFiles": "Другие файлы релиза:",
       "detail.downloadOn": "Скачать на",
       "detail.liveDownloads": "загрузок",
-      "detail.cfNote": "Загрузки на CurseForge и PMC считаются напрямую на самих площадках (монетизация засчитывается при переходе по главной кнопке).",
+      "detail.newRelease": "Свежий релиз",
+      "detail.cfNote": "Статистика обновляется автоматически (GitHub, Modrinth, CurseForge, MC Inside). Монетизация засчитывается при переходе по главной кнопке.",
       "detail.specVersion": "Версия игры",
       "detail.specRelease": "Релиз",
       "detail.specPlayers": "Формат / игроки",
@@ -331,7 +332,8 @@
       "detail.otherFiles": "Other release files:",
       "detail.downloadOn": "Download on",
       "detail.liveDownloads": "downloads",
-      "detail.cfNote": "CurseForge & PMC downloads are counted directly on those platforms (creator revenue applies via the primary platform button).",
+      "detail.newRelease": "Fresh Release",
+      "detail.cfNote": "Live stats sync automatically (GitHub, Modrinth, CurseForge, MC Inside). Creator revenue applies via the primary platform button.",
       "detail.specVersion": "Game Version",
       "detail.specRelease": "Release",
       "detail.specPlayers": "Mode / Players",
@@ -672,7 +674,12 @@
   function getTotalDownloads(pid) {
     const live = getLive(pid);
     if (!live) return 0;
-    return (live.mci?.downloads || 0) + (live.modrinth?.downloads || 0) + (live.github?.downloads || 0);
+    return (
+      (live.mci?.downloads || 0) +
+      (live.modrinth?.downloads || 0) +
+      (live.curseforge?.downloads || 0) +
+      (live.github?.downloads || 0)
+    );
   }
 
   function getProjectReviews(pid) {
@@ -1209,11 +1216,17 @@
     if (live?.modrinth?.downloads > 0) {
       chips.push(`<span class="pd-stat-chip">Modrinth: <strong>${live.modrinth.downloads.toLocaleString()}</strong></span>`);
     }
-    if (live?.github) {
-      chips.push(`<span class="pd-stat-chip">GitHub Releases: <strong>${(live.github.downloads || 0).toLocaleString()}</strong></span>`);
+    if (live?.curseforge?.downloads > 0) {
+      chips.push(`<span class="pd-stat-chip">CurseForge: <strong>${live.curseforge.downloads.toLocaleString()}</strong></span>`);
+    }
+    if (live?.github?.downloads > 0) {
+      chips.push(`<span class="pd-stat-chip">GitHub Releases: <strong>${live.github.downloads.toLocaleString()}</strong></span>`);
     }
     if (live?.mci?.views > 0) {
       chips.push(`<span class="pd-stat-chip">Views (MCI): <strong>${live.mci.views.toLocaleString()}</strong></span>`);
+    }
+    if (!chips.length && live?.github) {
+      chips.push(`<span class="pd-stat-chip">${esc(dict["detail.newRelease"])}: <strong>${esc(ver)}</strong></span>`);
     }
     if (chips.length) {
       els.pdStatsStrip.classList.remove("hidden");
