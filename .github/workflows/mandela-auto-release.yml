@@ -1,0 +1,123 @@
+name: Mandela Effect V2.0 Auto-Release
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "data/scheduled-release.json"
+  schedule:
+    # Backup safety-net at 2026-12-26 12:55 UTC (14:55 Kyiv) in case Worker trigger is delayed
+    - cron: "55 12 26 12 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-step1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check release schedule and guardrails
+        id: guard
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+
+          with open("data/scheduled-release.json", encoding="utf-8") as f:
+              st = json.load(f)
+
+          cancelled = bool(st.get("cancelled", False))
+          trigger = bool(st.get("triggerPublicFlip", False))
+          step1_at = datetime.fromisoformat(st["step1At"].replace("Z", "+00:00"))
+          now = datetime.now(timezone.utc)
+          event = os.environ.get("GITHUB_EVENT_NAME", "")
+
+          should_run = (not cancelled) and (trigger or now >= step1_at or event == "workflow_dispatch")
+          print(f"now={now.isoformat()} step1At={step1_at.isoformat()} cancelled={cancelled} trigger={trigger} event={event} -> should_run={should_run}")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"should_run={'true' if should_run else 'false'}\n")
+              out.write(f"repo={st['repo']}\n")
+          PY
+
+      - name: Flip X1miyaStudio/Mandela-Effect from PRIVATE to PUBLIC
+        if: steps.guard.outputs.should_run == 'true'
+        env:
+          PAT: ${{ secrets.MANDELA_RELEASE_PAT }}
+          TARGET_REPO: ${{ steps.guard.outputs.repo }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.request
+
+          pat = os.environ["PAT"].strip()
+          repo = os.environ["TARGET_REPO"].strip()
+          if not pat:
+              sys.exit("MANDELA_RELEASE_PAT secret is empty!")
+
+          headers = {
+              "Accept": "application/vnd.github+json",
+              "Authorization": f"Bearer {pat}",
+              "User-Agent": "X1miyaStudio-AutoRelease/1.0",
+              "Content-Type": "application/json",
+          }
+
+          req = urllib.request.Request(f"https://api.github.com/repos/{repo}", headers=headers)
+          with urllib.request.urlopen(req, timeout=20) as resp:
+              info = json.loads(resp.read().decode("utf-8"))
+
+          if not info.get("private", True):
+              print(f"{repo} is already PUBLIC.")
+          else:
+              patch = urllib.request.Request(
+                  f"https://api.github.com/repos/{repo}",
+                  data=json.dumps({"private": False}).encode("utf-8"),
+                  headers=headers,
+                  method="PATCH",
+              )
+              with urllib.request.urlopen(patch, timeout=20) as resp:
+                  updated = json.loads(resp.read().decode("utf-8"))
+              if updated.get("private", True):
+                  sys.exit(f"Failed to flip {repo} to public!")
+              print(f"Successfully flipped {repo} to PUBLIC!")
+
+          # Public unauthenticated verification (no 404 guarantee)
+          pub_req = urllib.request.Request(
+              f"https://api.github.com/repos/{repo}",
+              headers={"Accept": "application/vnd.github+json", "User-Agent": "X1miyaStudio-AutoRelease/1.0"},
+          )
+          with urllib.request.urlopen(pub_req, timeout=20) as resp:
+              pub_info = json.loads(resp.read().decode("utf-8"))
+          assert pub_info.get("private") is False, "Public verification failed!"
+          print(f"Verified publicly accessible: {pub_info.get('html_url')}")
+          PY
+
+      - name: Set up Python
+        if: steps.guard.outputs.should_run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Activate Mandela Effect V2.0 on website & sync live releases
+        if: steps.guard.outputs.should_run == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/activate_mandela_release.py --apply
+          python scripts/sync_releases.py
+
+      - name: Commit & push live website release update
+        if: steps.guard.outputs.should_run == 'true'
+        run: |
+          git config user.name "X1miyaStudio Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html app.js data/catalog.js data/live-releases.js data/roadmap-live.json sitemap.xml
+          if ! git diff --cached --quiet; then
+            git commit -m "feat(release): publish Mandela Effect V2.0 live on website"
+            git push
+          else
+            echo "Website already updated for Mandela Effect V2.0."
+          fi

@@ -68,6 +68,7 @@ TRAILER_MATCHERS = {
 # Synced cleanly without API keys via https://api.cfwidget.com/{id}
 CURSEFORGE_IDS = {
     "winter-event": [1898996],
+    "mandela-effect": [1900629],
     "secret-hidden-buttons": [1801088],
     "combination": [1801209],
     "guess-voice-1": [1819836],

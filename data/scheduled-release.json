@@ -1,0 +1,21 @@
+{
+  "id": "mandela-effect-v2",
+  "title": "Эффект Манделы V2.0",
+  "repo": "X1miyaStudio/Mandela-Effect",
+  "releaseTag": "v2.0.0",
+  "trailerId": "6Zd5FeFh0ks",
+  "curseforgeId": 1900629,
+  "curseforgeUrl": "https://www.curseforge.com/minecraft/worlds/mandela-effect",
+  "mcInsideUrl": "https://minecraft-inside.ru/maps/171857-effekt-mandely.html",
+  "coverRuUrl": "https://x1miyastudio.github.io/assets/covers/mandela-v2-ru.jpg",
+  "downloadZipUrl": "https://github.com/X1miyaStudio/Mandela-Effect/releases/download/v2.0.0/Mandela-Effect-V2.0-MC1.21.11.zip",
+  "step1At": "2026-12-26T12:55:00Z",
+  "step2At": "2026-12-26T13:00:00Z",
+  "cancelled": false,
+  "triggerPublicFlip": false,
+  "step1Done": false,
+  "step1AtActual": null,
+  "step2Done": false,
+  "step2AtActual": null,
+  "lastError": null
+}
