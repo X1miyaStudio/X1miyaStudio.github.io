@@ -61,6 +61,7 @@ TRAILER_MATCHERS = {
     "bedrock-furnaces-id": ["better furnaces"],
     "md2-realtime-clock": ["realtime clock"],
     "md2-sprint-momentum": ["sprint momentum"],
+    "winter-event": ["winterevent", "3d-сани", "зима, метели"],
 }
 
 

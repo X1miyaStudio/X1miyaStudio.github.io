@@ -12,7 +12,7 @@ window.X1MIYA_CATALOG = {
     apiBaseUrl: "https://x1miya-site-api.x1miyastudio.workers.dev",
     stats: {
       downloads: "135K+",
-      projects: "29",
+      projects: "30",
       editions: "Java · Bedrock · MD2"
     }
   },
@@ -181,6 +181,7 @@ window.X1MIYA_CATALOG = {
   ],
 
   spotlightIds: [
+    "winter-event",
     "vdac",
     "secret-hidden-buttons",
     "guess-voice-1",
@@ -514,6 +515,61 @@ window.X1MIYA_CATALOG = {
 
   // ==================== RELEASED PROJECTS (ONLY LIVE RELEASES) ====================
   projects: [
+    // ---------- SERVER PLUGINS ----------
+    {
+      id: "winter-event",
+      category: "plugins",
+      featured: true,
+      version: "v1.0.0",
+      gameVersion: "Paper 1.21+",
+      languages: ["RU", "EN"],
+      players: { ru: "Сервер (Java & Bedrock)", en: "Server (Java & Bedrock)" },
+      requirements: { ru: "Paper / Spigot / Purpur 1.21+ · без модов", en: "Paper / Spigot / Purpur 1.21+ · zero mods" },
+      githubRepo: "X1miyaStudio/WinterEvent",
+      modrinthSlug: "winterevent",
+      trailer: "PdjNDVZCEjs",
+      cover: {
+        ru: "assets/covers/winter-event-ru.jpg",
+        en: "assets/covers/winter-event-en.jpg"
+      },
+      gallery: [
+        "assets/gallery/winter-event/01.jpg",
+        "assets/gallery/winter-event/02.jpg",
+        "assets/gallery/winter-event/03.jpg",
+        "assets/gallery/winter-event/04.jpg",
+        "assets/gallery/winter-event/05.jpg"
+      ],
+      title: {
+        ru: "WinterEvent",
+        en: "WinterEvent"
+      },
+      desc: {
+        ru: "Серверный новогодний плагин без модов: обратимый снегопад, бури, сугробы, снежки и 3D-сани Санты с доставкой подарков.",
+        en: "Zero-mod server winter plugin: reversible snowfall, blizzards, snowdrifts, snowball combat, and animated 3D Santa sleigh deliveries."
+      },
+      longDesc: {
+        ru: "WinterEvent v1.0.0 превращает любой сервер Paper / Spigot / Purpur 1.21+ (включая игроков с Bedrock через Geyser) в настоящий зимний ивент без клиентских модов и ресурспаков.\n\nПо команде /winter on поверхностные биомы загруженных чанков переводятся в зимний снегопад с атомарным бэкапом — после праздников /winter restore и /winter thaw полностью возвращают исходные биомы, убирают сугробы и растапливают лёд обратно в воду. Внутри есть автоцикл погоды, шквалистые бури (/winter blizzard), мороз и пар изо рта, боевые снежки с тушением огня и 28-элементные 3D-сани Деда Мороза с двумя оленями, которые прилетают ночью по письмам в сундуках или /wish (с опциональным ИИ-куратором подарков).",
+        en: "WinterEvent v1.0.0 turns any Paper / Spigot / Purpur 1.21+ server (including Bedrock players via Geyser) into a full winter event with zero client mods or resource packs.\n\nRunning /winter on converts Overworld surface biomes to real vanilla snowfall with atomic chunk backups — after the holidays, /winter restore and /winter thaw cleanly restore original biomes and melt snowdrifts and surface ice back into water. Includes automatic weather cycles, howling blizzards (/winter blizzard), frost vignette & cold breath, snowball combat with fire extinguishing, and a 28-part BlockDisplay 3D Santa sleigh with 2 flying reindeer delivering gifts from chest letters or /wish (with optional AI gift curation)."
+      },
+      highlights: {
+        ru: [
+          "100% обратимый снегопад (/winter on / restore / thaw) с атомарным бэкапом биомов",
+          "Бури (/winter blizzard), многослойные сугробы, лёд, иней и пар изо рта",
+          "3D-сани Деда Мороза с 2 оленями, письмами в сундуках (/wish) и опциональным ИИ",
+          "Боевые снежки с тушением огня, снеговики, Java + Bedrock (Geyser) и локализация RU / EN"
+        ],
+        en: [
+          "100% reversible vanilla snowfall (/winter on / restore / thaw) with atomic biome backup",
+          "Blizzards (/winter blizzard), multi-layer snowdrifts, water freezing, frost & cold breath",
+          "28-part 3D Santa sleigh with 2 flying reindeer, chest wish letters (/wish) & optional AI",
+          "Snowball combat with fire extinguishing, Snow Golems, Java + Bedrock (Geyser) & EN / RU"
+        ]
+      },
+      links: [
+        { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/WinterEvent/releases/tag/v1.0.0" }
+      ]
+    },
+
     // ---------- JAVA MAPS ----------
     {
       id: "secret-hidden-buttons",

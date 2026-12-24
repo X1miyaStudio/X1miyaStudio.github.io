@@ -62,7 +62,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Russo+One&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261223" />
+  <link rel="stylesheet" href="styles.css?v=20261224" />
 </head>
 <body>
   <div class="brick-backdrop" aria-hidden="true"></div>
@@ -103,8 +103,27 @@
   </header>
 
   <main id="top">
-    <!-- Upcoming Release Announcement Banner -->
+    <!-- Top Release & Upcoming Announcement Banners -->
     <div class="container announce-wrap">
+      <div class="announce-strip announce-strip--winter" role="region" aria-label="New release announcement">
+        <div class="announce-left">
+          <img src="assets/icons/winter-event.png" alt="WinterEvent v1.0.0" class="announce-icon announce-icon--winter" width="42" height="42" />
+          <div class="announce-copy">
+            <div class="announce-meta">
+              <span class="announce-badge announce-badge--winter"><span class="announce-dot announce-dot--winter"></span><span data-i18n="announceWinter.badge">НОВЫЙ РЕЛИЗ</span></span>
+              <span class="announce-ver">PAPER / SPIGOT / PURPUR 1.21+ · RU / EN</span>
+            </div>
+            <p class="announce-text">
+              <strong data-i18n="announceWinter.title">WinterEvent v1.0.0</strong> — <span data-i18n="announceWinter.desc">обратимый ванильный снегопад, метели, снежки и 3D-сани Санты на сервер без модов (Java &amp; Bedrock).</span>
+            </p>
+          </div>
+        </div>
+        <div class="announce-actions">
+          <a href="#project/winter-event" data-open-project-banner="winter-event" class="announce-btn announce-btn--winter" data-i18n="announceWinter.cta">Открыть плагин →</a>
+          <a href="https://github.com/X1miyaStudio/WinterEvent/releases/download/v1.0.0/WinterEvent-v1.0.0.jar" target="_blank" rel="noopener noreferrer" class="announce-btn announce-btn--winter-ghost" data-i18n="announceWinter.dl">Скачать .jar ↓</a>
+        </div>
+      </div>
+
       <div class="announce-strip" role="region" aria-label="Upcoming release announcement">
         <div class="announce-left">
           <img src="assets/icons/mandela.png" alt="Mandela Effect V2.0" class="announce-icon" width="42" height="42" />
@@ -664,8 +683,8 @@
     <div class="lightbox-caption" id="lightbox-caption"></div>
   </div>
 
-  <script src="data/catalog.js?v=20261223"></script>
-  <script src="data/live-releases.js?v=20261223"></script>
-  <script src="app.js?v=20261223"></script>
+  <script src="data/catalog.js?v=20261224"></script>
+  <script src="data/live-releases.js?v=20261224"></script>
+  <script src="app.js?v=20261224"></script>
 </body>
 </html>

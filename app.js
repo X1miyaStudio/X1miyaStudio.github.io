@@ -12,6 +12,11 @@
       "nav.divisions": "Студия",
       "nav.platforms": "Площадки",
       "nav.socials": "Соцсети",
+      "announceWinter.badge": "НОВЫЙ РЕЛИЗ",
+      "announceWinter.title": "WinterEvent v1.0.0",
+      "announceWinter.desc": "обратимый ванильный снегопад, метели, снежки и 3D-сани Санты на сервер без модов (Java & Bedrock).",
+      "announceWinter.cta": "Открыть плагин →",
+      "announceWinter.dl": "Скачать .jar ↓",
       "announce.badge": "СКОРО РЕЛИЗ",
       "announce.title": "Эффект Манделы V2.0",
       "announce.desc": "12 комнат аномалий, 3D Хроно-Сканер и режим Reveal. Скоро открытие релиза и трейлера!",
@@ -174,6 +179,11 @@
       "nav.divisions": "Studio",
       "nav.platforms": "Platforms",
       "nav.socials": "Socials",
+      "announceWinter.badge": "NEW RELEASE",
+      "announceWinter.title": "WinterEvent v1.0.0",
+      "announceWinter.desc": "reversible vanilla snowfall, blizzards, snowball fights & 3D Santa sleigh for Paper/Spigot 1.21+ — zero mods.",
+      "announceWinter.cta": "Open plugin →",
+      "announceWinter.dl": "Download .jar ↓",
       "announce.badge": "COMING SOON",
       "announce.title": "Mandela Effect V2.0",
       "announce.desc": "12 anomaly rooms, 3D Chrono-Scanner & Reveal mode. Full release and trailer dropping soon!",
@@ -355,6 +365,18 @@
         "Enter the world and run /reload to initialize the pack."
       ]
     },
+    plugins: {
+      ru: [
+        "Скачай файл плагина (.jar) для Paper / Spigot / Purpur 1.21+.",
+        "Помести .jar в папку plugins/ твоего сервера и перезапусти сервер.",
+        "Введи /winter on в игре или консоли (язык ru/en настраивается в plugins/WinterEvent/config.yml)."
+      ],
+      en: [
+        "Download the plugin (.jar) for Paper / Spigot / Purpur 1.21+.",
+        "Drop the .jar file into your server's plugins/ folder and restart.",
+        "Run /winter on in-game or console (configure language en/ru in plugins/WinterEvent/config.yml)."
+      ]
+    },
     resourcepacks: {
       ru: [
         "Скачай архив ресурспака (.zip).",
@@ -396,6 +418,7 @@
   const CATEGORIES = [
     { id: "all", label: { ru: "Все", en: "All" } },
     { id: "maps", label: { ru: "Карты Java", en: "Java Maps" } },
+    { id: "plugins", label: { ru: "Плагины", en: "Plugins" } },
     { id: "datapacks", label: { ru: "Датапаки", en: "Data Packs" } },
     { id: "resourcepacks", label: { ru: "Ресурспаки", en: "Resource Packs" } },
     { id: "bedrock", label: { ru: "Bedrock", en: "Bedrock" } },
@@ -404,6 +427,7 @@
 
   const CAT_SHORT = {
     maps: { ru: "КАРТА", en: "MAP" },
+    plugins: { ru: "ПЛАГИН", en: "PLUGIN" },
     datapacks: { ru: "ДАТАПАК", en: "DATA PACK" },
     resourcepacks: { ru: "РЕСУРСПАК", en: "RESOURCE PACK" },
     bedrock: { ru: "BEDROCK", en: "BEDROCK" },
@@ -1408,7 +1432,9 @@
       linksHtml += `<a class="plink plink--${esc(primary.platform)}" href="${esc(primary.url)}" target="_blank" rel="noopener noreferrer">${esc(primary.label)} ↗</a>`;
     }
     if (direct?.url) {
-      linksHtml += `<a class="plink plink--direct" href="${esc(direct.url)}" download>↓ .zip</a>`;
+      const dn = (direct.name || "").toLowerCase();
+      const spotExt = dn.endsWith(".jar") ? ".jar" : dn.endsWith(".mcaddon") ? ".mcaddon" : dn.endsWith(".mcpack") ? ".mcpack" : dn.endsWith(".pak") ? ".pak" : ".zip";
+      linksHtml += `<a class="plink plink--direct" href="${esc(direct.url)}" download>↓ ${spotExt}</a>`;
     }
     linksHtml += `<button type="button" class="plink plink--more" data-open-proj="${esc(item.id)}">${esc(I18N[state.lang]["projects.more"])}</button>`;
     els.spotLinks.innerHTML = linksHtml;
@@ -1491,7 +1517,8 @@
         const ver = getEffectiveVersion(p);
         const primary = pickPrimaryMonetizedLink(p);
         const direct = pickLocalizedAsset(p);
-        const extLabel = direct?.name?.toLowerCase().endsWith(".mcpack") ? ".mcpack" : ".zip";
+        const dn = (direct?.name || "").toLowerCase();
+        const extLabel = dn.endsWith(".jar") ? ".jar" : dn.endsWith(".mcaddon") ? ".mcaddon" : dn.endsWith(".mcpack") ? ".mcpack" : dn.endsWith(".pak") ? ".pak" : ".zip";
         const totalDl = getTotalDownloads(p.id);
         const ratingSum = getProjectRatingSummary(p.id);
         const langPills = (p.languages || [])
@@ -2544,6 +2571,13 @@
 
   renderAll();
   loadDynamicJsonData();
+  document.querySelectorAll("[data-open-project-banner]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      e.preventDefault();
+      openProject(el.getAttribute("data-open-project-banner"));
+    });
+  });
+
   if (state.activeProjectId) {
     openProject(state.activeProjectId, false);
   } else if (state.activeDivisionId) {
