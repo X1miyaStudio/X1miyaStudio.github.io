@@ -6,7 +6,7 @@ window.X1MIYA_CATALOG = {
   meta: {
     studioName: "X1miyaStudio",
     founded: "2023-03-23",
-    updated: "2026-12-15",
+    updated: "2026-12-24",
     siteUrl: "https://x1miyastudio.github.io",
     // Cloudflare Worker endpoint for reviews, playthroughs, contact form & Telegram moderation
     apiBaseUrl: "https://x1miya-site-api.x1miyastudio.workers.dev",
@@ -1072,6 +1072,7 @@ window.X1MIYA_CATALOG = {
       },
       links: [
         { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/data-packs/visual-drops-cosmetics" },
+        { platform: "curseforge", label: "CF Mod (.jar)", url: "https://www.curseforge.com/minecraft/mc-mods/visual-drops-cosmetics-vdac" },
         { platform: "modrinth", label: "Modrinth", url: "https://modrinth.com/datapack/visual-drops-and-cosmetics" },
         { platform: "pmc", label: "PMC", url: "https://www.planetminecraft.com/data-pack/visual-drops-amp-cosmetics-1-21-11/" },
         { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/data-packs/194873-visual-drops-cosmetics.html" },
@@ -1124,6 +1125,7 @@ window.X1MIYA_CATALOG = {
       },
       links: [
         { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/data-packs/lactose-digestion-milk-survival-mechanics" },
+        { platform: "curseforge", label: "CF Mod (.jar)", url: "https://www.curseforge.com/minecraft/mc-mods/lactose-intolerance-mod" },
         { platform: "modrinth", label: "Modrinth", url: "https://modrinth.com/datapack/lactose-intolerance" },
         { platform: "pmc", label: "PMC", url: "https://www.planetminecraft.com/data-pack/lactose-intolerance/" },
         { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/abyss/197322-lactose.html" },
@@ -1178,6 +1180,7 @@ window.X1MIYA_CATALOG = {
       },
       links: [
         { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/data-packs/acid-rain" },
+        { platform: "curseforge", label: "CF Mod (.jar)", url: "https://www.curseforge.com/minecraft/mc-mods/acid-rain-universal-mod" },
         { platform: "pmc", label: "PMC", url: "https://www.planetminecraft.com/data-pack/acid-rain-1-21-11/" },
         { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/197777/" },
         { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/Acid-Rain" }
@@ -1219,6 +1222,7 @@ window.X1MIYA_CATALOG = {
       },
       links: [
         { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/data-packs/explosion-item" },
+        { platform: "curseforge", label: "CF Mod (.jar)", url: "https://www.curseforge.com/minecraft/mc-mods/explosion-item-v2-mod" },
         { platform: "modrinth", label: "Modrinth", url: "https://modrinth.com/datapack/explosion-item" },
         { platform: "pmc", label: "PMC", url: "https://www.planetminecraft.com/data-pack/explosion-item-v2-1-21-11/" },
         { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/197780/" },
@@ -1260,6 +1264,7 @@ window.X1MIYA_CATALOG = {
       },
       links: [
         { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/data-packs/artisans-sockets" },
+        { platform: "curseforge", label: "CF Mod (.jar)", url: "https://www.curseforge.com/minecraft/mc-mods/artisans-sockets-mod" },
         { platform: "pmc", label: "PMC", url: "https://www.planetminecraft.com/data-pack/artisan-s-sockets-1-21-11/" },
         { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/197778/" },
         { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/Artisans-Sockets" }
@@ -1299,6 +1304,7 @@ window.X1MIYA_CATALOG = {
       },
       links: [
         { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/data-packs/quickstack" },
+        { platform: "curseforge", label: "CF Mod (.jar)", url: "https://www.curseforge.com/minecraft/mc-mods/quickstack-mod" },
         { platform: "pmc", label: "PMC", url: "https://www.planetminecraft.com/data-pack/quickstack-1-21-11/" },
         { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/197779/" },
         { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/QuickStackPlus" }
@@ -1333,6 +1339,7 @@ window.X1MIYA_CATALOG = {
       },
       links: [
         { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/data-packs/better-blast-furnace-x1miyastudio" },
+        { platform: "curseforge", label: "CF Mod (.jar)", url: "https://www.curseforge.com/minecraft/mc-mods/better-blast-furnace-universal-mod" },
         { platform: "modrinth", label: "Modrinth", url: "https://modrinth.com/datapack/better-blast-furnace" },
         { platform: "pmc", label: "PMC", url: "https://www.planetminecraft.com/data-pack/better-blast-furnace-6972464/" },
         { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/data-packs/179066-better-blast-furnace.html" },
@@ -1484,6 +1491,7 @@ window.X1MIYA_CATALOG = {
         ]
       },
       links: [
+        { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft-bedrock/addons/acid-rain-bedrock" },
         { platform: "github", label: "GitHub Releases", url: "https://github.com/X1miyaStudio/Acid-Rain-Bedrock/releases/latest" }
       ]
     },
@@ -1526,6 +1534,7 @@ window.X1MIYA_CATALOG = {
         ]
       },
       links: [
+        { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft-bedrock/addons/quickstack-bedrock" },
         { platform: "github", label: "GitHub Releases", url: "https://github.com/X1miyaStudio/QuickStackPlus-Bedrock/releases/latest" }
       ]
     },
@@ -1568,6 +1577,7 @@ window.X1MIYA_CATALOG = {
         ]
       },
       links: [
+        { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft-bedrock/addons/artisans-sockets-bedrock" },
         { platform: "github", label: "GitHub Releases", url: "https://github.com/X1miyaStudio/Artisans-Sockets-Bedrock/releases/latest" }
       ]
     },
@@ -1610,6 +1620,7 @@ window.X1MIYA_CATALOG = {
         ]
       },
       links: [
+        { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft-bedrock/addons/explosion-item-v2-bedrock" },
         { platform: "github", label: "GitHub Releases", url: "https://github.com/X1miyaStudio/Explosion-Item-Bedrock/releases/latest" }
       ]
     },
@@ -1652,6 +1663,7 @@ window.X1MIYA_CATALOG = {
         ]
       },
       links: [
+        { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft-bedrock/addons/lactose-intolerance-bedrock" },
         { platform: "github", label: "GitHub Releases", url: "https://github.com/X1miyaStudio/Lactose-Bedrock/releases/latest" }
       ]
     },
@@ -1697,6 +1709,7 @@ window.X1MIYA_CATALOG = {
         ]
       },
       links: [
+        { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft-dungeons-II/mods/realtime-clock-overlay" },
         { platform: "github", label: "GitHub Releases", url: "https://github.com/X1miyaStudio/Realtime-Clock-MD2/releases/latest" }
       ]
     },
@@ -1740,6 +1753,7 @@ window.X1MIYA_CATALOG = {
         ]
       },
       links: [
+        { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft-dungeons-II/mods/sprint-momentum" },
         { platform: "github", label: "GitHub Releases", url: "https://github.com/X1miyaStudio/Sprint-Momentum-MD2/releases/latest" }
       ]
     }
