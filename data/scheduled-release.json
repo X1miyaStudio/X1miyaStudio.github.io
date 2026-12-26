@@ -17,6 +17,6 @@
   "step1AtActual": "2026-12-26T12:55:37Z",
   "step2Done": false,
   "step2AtActual": null,
-  "lastError": null,
-  "retryCount": 1
+  "lastError": "Repo still private at Step 2 (2026-12-26T13:00:37.946Z)",
+  "retryCount": 2
 }
