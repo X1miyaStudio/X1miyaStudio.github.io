@@ -15,8 +15,8 @@
   "triggerPublicFlip": true,
   "step1Done": true,
   "step1AtActual": "2026-12-26T12:55:37Z",
-  "step2Done": false,
-  "step2AtActual": null,
-  "lastError": "Repo still private at Step 2 (2026-12-26T13:10:38.273Z)",
+  "step2Done": true,
+  "step2AtActual": "2026-12-26T13:15:39Z",
+  "lastError": null,
   "retryCount": 4
 }
