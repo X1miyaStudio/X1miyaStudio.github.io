@@ -12,10 +12,11 @@
   "step1At": "2026-12-26T12:55:00Z",
   "step2At": "2026-12-26T13:00:00Z",
   "cancelled": false,
-  "triggerPublicFlip": false,
-  "step1Done": false,
-  "step1AtActual": null,
+  "triggerPublicFlip": true,
+  "step1Done": true,
+  "step1AtActual": "2026-12-26T12:55:37Z",
   "step2Done": false,
   "step2AtActual": null,
-  "lastError": null
+  "lastError": null,
+  "retryCount": 1
 }
