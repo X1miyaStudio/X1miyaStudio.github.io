@@ -181,6 +181,7 @@ window.X1MIYA_CATALOG = {
   ],
 
   spotlightIds: [
+    "mandela-effect",
     "winter-event",
     "vdac",
     "secret-hidden-buttons",
@@ -781,10 +782,11 @@ window.X1MIYA_CATALOG = {
       featured: true,
       version: "v2.0.0",
       gameVersion: "Java 1.21.11",
+      githubRepo: "X1miyaStudio/Mandela-Effect",
       languages: ["RU", "EN"],
       players: { ru: "1+ игрок · 3 режима", en: "1+ Player · 3 modes" },
       requirements: { ru: "Без модов и OptiFine · ресурспак встроен", en: "Vanilla, no OptiFine · built-in RP" },
-      trailer: "qGWTtfqGWNc",
+      trailer: "6Zd5FeFh0ks",
       cover: {
         ru: "assets/covers/mandela-v2-ru.jpg",
         en: "assets/covers/mandela-v2-en.jpg"
@@ -826,6 +828,7 @@ window.X1MIYA_CATALOG = {
         ]
       },
       links: [
+        { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/Mandela-Effect" },
         { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/maps/171857-effekt-mandely.html" }
       ]
     },
