@@ -7,7 +7,7 @@ on:
       - "data/scheduled-release.json"
   schedule:
     # Backup safety-net at 2026-12-26 12:55 UTC (14:55 Kyiv) in case Worker trigger is delayed
-    - cron: "55 12 26 12 *"
+    - cron: "55 12 28 12 *"
   workflow_dispatch:
 
 permissions:
