@@ -755,13 +755,29 @@
     return null;
   }
 
+  function getProjectLinks(p) {
+    const out = Array.isArray(p.links) ? p.links.slice() : [];
+    const seen = new Set(out.map((l) => l.platform));
+    const live = state.live?.[p.id] || liveRoot.projects?.[p.id];
+    if (live?.curseforge?.url && !seen.has("curseforge")) {
+      out.unshift({ platform: "curseforge", label: "CurseForge", url: live.curseforge.url });
+      seen.add("curseforge");
+    }
+    if (live?.modrinth?.url && !seen.has("modrinth")) {
+      out.unshift({ platform: "modrinth", label: "Modrinth", url: live.modrinth.url });
+      seen.add("modrinth");
+    }
+    return out;
+  }
+
   function pickPrimaryMonetizedLink(p) {
+    const links = getProjectLinks(p);
     const priority = ["curseforge", "modrinth", "mcinside", "pmc", "github"];
     for (const plat of priority) {
-      const found = (p.links || []).find((l) => l.platform === plat);
+      const found = links.find((l) => l.platform === plat);
       if (found) return found;
     }
-    return (p.links || [])[0] || null;
+    return links[0] || null;
   }
 
   function trimChangelogSafely(text, maxLen = 16000) {
@@ -1236,7 +1252,7 @@
     }
 
     // All Links
-    els.pdLinksRow.innerHTML = (p.links || [])
+    els.pdLinksRow.innerHTML = getProjectLinks(p)
       .map(
         (l) => `
           <a class="plink plink--${esc(l.platform)}" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">

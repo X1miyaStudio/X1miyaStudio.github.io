@@ -229,9 +229,12 @@ def fetch_modrinth_project(slug: str):
     except Exception:
         pass
 
+    ptype = proj.get("project_type") or "project"
+    pslug = proj.get("slug") or slug
     return {
         "downloads": int(proj.get("downloads", 0) or 0),
         "followers": int(proj.get("followers", 0) or 0),
+        "url": f"https://modrinth.com/{ptype}/{pslug}",
         "iconUrl": proj.get("icon_url") or "",
         "gallery": gallery,
         "latest": latest_ver,
@@ -239,28 +242,59 @@ def fetch_modrinth_project(slug: str):
 
 
 def fetch_curseforge_stats(cf_ids):
-    """Fetch live CurseForge total download count across one or more project IDs via cfwidget.com."""
+    """Fetch live CurseForge total download count and canonical URL across one or more project IDs."""
     if not cf_ids:
         return None
     cf_headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
         "Accept": "application/json",
     }
+    cf_api_key = os.environ.get("CURSEFORGE_API_KEY", "").strip()
     total_dl = 0
     found = 0
+    primary_url = ""
+    urls = []
     for cid in cf_ids:
+        dl = None
+        proj_url = ""
         try:
             req = urllib.request.Request(f"https://api.cfwidget.com/{cid}", headers=cf_headers)
             with urllib.request.urlopen(req, timeout=12) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
             dl = int(((data.get("downloads") or {}).get("total")) or 0)
-            total_dl += dl
-            found += 1
+            proj_url = ((data.get("urls") or {}).get("curseforge") or "").strip()
         except Exception:
+            if cf_api_key:
+                try:
+                    api_headers = {
+                        "x-api-key": cf_api_key,
+                        "Accept": "application/json",
+                        "User-Agent": "X1miyaStudio-SiteSync/1.0",
+                    }
+                    req = urllib.request.Request(f"https://api.curseforge.com/v1/mods/{cid}", headers=api_headers)
+                    with urllib.request.urlopen(req, timeout=12) as resp:
+                        payload = json.loads(resp.read().decode("utf-8")).get("data") or {}
+                    dl = int(payload.get("downloadCount") or 0)
+                    proj_url = ((payload.get("links") or {}).get("websiteUrl") or "").strip()
+                except Exception:
+                    pass
+        if dl is None:
             continue
+        total_dl += dl
+        found += 1
+        if proj_url:
+            if not primary_url:
+                primary_url = proj_url
+            if proj_url not in urls:
+                urls.append(proj_url)
     if found == 0:
         return None
-    return {"downloads": total_dl, "ids": list(cf_ids)}
+    out = {"downloads": total_dl, "ids": list(cf_ids)}
+    if primary_url:
+        out["url"] = primary_url
+    if urls:
+        out["urls"] = urls
+    return out
 
 
 def fetch_mci_stats(url: str):

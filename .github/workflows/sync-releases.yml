@@ -24,9 +24,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Sync GitHub, Modrinth, YouTube & Roadmap Milestones
+      - name: Sync GitHub, Modrinth, CurseForge, YouTube & Roadmap Milestones
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: python scripts/sync_releases.py
 
       - name: Commit updated live data if changed
