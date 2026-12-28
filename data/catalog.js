@@ -567,6 +567,7 @@ window.X1MIYA_CATALOG = {
         ]
       },
       links: [
+        { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/bukkit-plugins/winterevent" },
         { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/WinterEvent/releases/tag/v1.0.0" }
       ]
     },
@@ -828,9 +829,10 @@ window.X1MIYA_CATALOG = {
         ]
       },
       links: [
-        { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/Mandela-Effect" },
+        { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/worlds/mandela-effect" },
+        { platform: "pmc", label: "Planet Minecraft", url: "https://www.planetminecraft.com/project/mandela-effect-v2-0-remaster-anomaly-amp-memory-map/" },
         { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/maps/171857-effekt-mandely.html" },
-        { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/worlds/mandela-effect" }
+        { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/Mandela-Effect" }
       ]
     },
     {
