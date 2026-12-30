@@ -168,19 +168,19 @@ PROJECT_INFO = {
     },
     "better-blast-furnace": {
         "title": "Better Blast Furnace",
-        "hint": "Датапак на Modrinth и Minecraft Inside.",
+        "hint": "Датапак на CurseForge и Minecraft Inside.",
     },
     "vdac": {
         "title": "Visual Drops & Cosmetics",
-        "hint": "Датапак + ресурспак на Modrinth и Minecraft Inside.",
+        "hint": "Датапак + ресурспак на CurseForge и Minecraft Inside.",
     },
     "explosion-item": {
         "title": "Explosion Item",
-        "hint": "Датапак/мод на Modrinth и Minecraft Inside (также есть версия для Bedrock).",
+        "hint": "Датапак/мод на CurseForge и Minecraft Inside (также есть версия для Bedrock).",
     },
     "lactose": {
         "title": "Lactose Intolerance",
-        "hint": "Датапак/мод на Modrinth и Minecraft Inside (также есть версия для Bedrock).",
+        "hint": "Датапак/мод на CurseForge и Minecraft Inside (также есть версия для Bedrock).",
     },
     "acid-rain": {
         "title": "Acid Rain (Кислотный дождь)",

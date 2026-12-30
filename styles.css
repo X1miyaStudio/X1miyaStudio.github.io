@@ -1030,8 +1030,6 @@ a {
   border-color: currentColor;
   background: rgba(255, 255, 255, 0.08);
 }
-
-.plink--modrinth { color: #4ade80; }
 .plink--curseforge { color: #fb923c; }
 .plink--pmc { color: #38bdf8; }
 .plink--mcinside { color: #86efac; }
@@ -1430,13 +1428,6 @@ a {
   box-shadow: 0 3px 0 #9a3412;
   transition: transform 0.14s ease, filter 0.16s ease;
 }
-
-.pd-dl-primary--modrinth {
-  background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
-  color: #03150a;
-  box-shadow: 0 3px 0 #166534;
-}
-
 .pd-dl-primary--mcinside {
   background: linear-gradient(135deg, #00ff88 0%, #10b981 100%);
   color: #03150c;
@@ -2197,7 +2188,6 @@ a {
 .accent-tg { --accent-color: #38bdf8; }
 .accent-discord { --accent-color: #818cf8; }
 .accent-tiktok { --accent-color: #f472b6; }
-.accent-modrinth { --accent-color: #4ade80; }
 .accent-curseforge { --accent-color: #fb923c; }
 .accent-pmc { --accent-color: #38bdf8; }
 .accent-mcinside { --accent-color: #00ff88; }

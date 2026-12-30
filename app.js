@@ -165,7 +165,7 @@
       "detail.downloadOn": "Скачать на",
       "detail.liveDownloads": "загрузок",
       "detail.newRelease": "Свежий релиз",
-      "detail.cfNote": "Статистика обновляется автоматически (GitHub, Modrinth, CurseForge, MC Inside). Монетизация засчитывается при переходе по главной кнопке.",
+      "detail.cfNote": "Статистика обновляется автоматически (GitHub, CurseForge, MC Inside). Монетизация засчитывается при переходе по главной кнопке.",
       "detail.specVersion": "Версия игры",
       "detail.specRelease": "Релиз",
       "detail.specPlayers": "Формат / игроки",
@@ -333,7 +333,7 @@
       "detail.downloadOn": "Download on",
       "detail.liveDownloads": "downloads",
       "detail.newRelease": "Fresh Release",
-      "detail.cfNote": "Live stats sync automatically (GitHub, Modrinth, CurseForge, MC Inside). Creator revenue applies via the primary platform button.",
+      "detail.cfNote": "Live stats sync automatically (GitHub, CurseForge, MC Inside). Creator revenue applies via the primary platform button.",
       "detail.specVersion": "Game Version",
       "detail.specRelease": "Release",
       "detail.specPlayers": "Mode / Players",
@@ -442,7 +442,6 @@
     discord: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3c-.2.4-.4.9-.6 1.3a18.3 18.3 0 0 0-5.6 0C9 3.9 8.8 3.4 8.6 3a19.8 19.8 0 0 0-4.9 1.4C.6 9-.3 13.5.2 18a19.9 19.9 0 0 0 6 3c.5-.7.9-1.4 1.3-2.1-.7-.3-1.4-.6-2-.9l.5-.4c3.9 1.8 8.2 1.8 12 0l.5.4c-.6.3-1.3.6-2 .9.4.7.8 1.4 1.3 2.1a19.9 19.9 0 0 0 6-3c.5-5.2-.9-9.7-3.5-13.6ZM8.2 15.2c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4c1.2 0 2.1 1.1 2.1 2.4s-.9 2.4-2.1 2.4Zm7.6 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4c1.2 0 2.1 1.1 2.1 2.4s-.9 2.4-2.1 2.4Z"/></svg>`,
     tiktok: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 6.7a4.9 4.9 0 0 1-3.9-4.7h-3.4v13.2a2.9 2.9 0 1 1-2-2.8V8.9a6.4 6.4 0 1 0 5.4 6.3V8.7a8.2 8.2 0 0 0 4.8 1.5V6.8c-.3 0-.6 0-.9-.1Z"/></svg>`,
     github: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17 5.2 18 5.5 18 5.5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>`,
-    modrinth: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/><path d="M8 14v-4l4 3 4-3v4"/></svg>`,
     curseforge: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.9 9.1c0-.3.2-.5.5-.6l2.4-.5c.4-.1.7-.4.7-.8V5.5c0-.4-.3-.7-.7-.7H4.2c-.5 0-.8.4-.7.9l.8 2.5c.1.3.4.5.7.5h1.8c.4 0 .7.3.7.7v.8c0 2.3 1.5 4.2 3.6 4.9L9.8 18c-.2.5.1 1 .7 1h6.1c.6 0 .9-.6.7-1.1l-1.2-2.7c1.1-.9 1.8-2.3 1.8-3.8V9.1Z"/></svg>`,
     pmc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/></svg>`,
     mcinside: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>`
@@ -676,7 +675,6 @@
     if (!live) return 0;
     return (
       (live.mci?.downloads || 0) +
-      (live.modrinth?.downloads || 0) +
       (live.curseforge?.downloads || 0) +
       (live.github?.downloads || 0)
     );
@@ -732,7 +730,7 @@
 
   function getEffectiveVersion(p) {
     const live = getLive(p.id);
-    return live?.github?.tag || live?.modrinth?.latest?.version || p.version;
+    return live?.github?.tag || p.version;
   }
 
   function getTrailerId(p) {
@@ -751,7 +749,6 @@
       return live.github.directAsset || assets[0];
     }
     if (live?.github?.directAsset) return live.github.directAsset;
-    if (live?.modrinth?.latest?.file) return live.modrinth.latest.file;
     return null;
   }
 
@@ -763,16 +760,12 @@
       out.unshift({ platform: "curseforge", label: "CurseForge", url: live.curseforge.url });
       seen.add("curseforge");
     }
-    if (live?.modrinth?.url && !seen.has("modrinth")) {
-      out.unshift({ platform: "modrinth", label: "Modrinth", url: live.modrinth.url });
-      seen.add("modrinth");
-    }
     return out;
   }
 
   function pickPrimaryMonetizedLink(p) {
     const links = getProjectLinks(p);
-    const priority = ["curseforge", "modrinth", "mcinside", "pmc", "github"];
+    const priority = ["curseforge", "mcinside", "pmc", "github"];
     for (const plat of priority) {
       const found = links.find((l) => l.platform === plat);
       if (found) return found;
@@ -840,7 +833,7 @@
   }
 
   async function lazyRefreshProject(p, force = false) {
-    if (!p.githubRepo && !p.modrinthSlug) return;
+    if (!p.githubRepo) return;
     const cacheKey = `x1miya_live_v2_${p.id}`;
     if (!force) {
       try {
@@ -883,26 +876,6 @@
               downloads: totalDl,
               directAsset: assets[0] || null,
               assets: assets.slice(0, 6)
-            };
-          })
-          .catch(() => {})
-      );
-    }
-
-    if (p.modrinthSlug) {
-      tasks.push(
-        fetch(`https://api.modrinth.com/v2/project/${p.modrinthSlug}`)
-          .then((r) => (r.ok ? r.json() : null))
-          .then((proj) => {
-            if (!proj) return;
-            updated.modrinth = {
-              ...(updated.modrinth || {}),
-              downloads: proj.downloads || 0,
-              followers: proj.followers || 0,
-              gallery: (proj.gallery || []).slice(0, 6).map((g) => ({
-                url: g.url,
-                title: g.title || ""
-              }))
             };
           })
           .catch(() => {})
@@ -974,8 +947,8 @@
     els.overlay.classList.remove("hidden");
     document.body.style.overflow = "hidden";
 
-    // Quietly check GitHub/Modrinth (uses 30-min localStorage cache) so newly published releases appear automatically
-    if (p.githubRepo || p.modrinthSlug) {
+    // Quietly check GitHub (uses 30-min localStorage cache) so newly published releases appear automatically
+    if (p.githubRepo) {
       lazyRefreshProject(p, false).then(() => {
         if (state.activeProjectId === pid) renderProjectOverlay(p);
         renderProjects();
@@ -1121,7 +1094,7 @@
     const catLabel = CAT_SHORT[p.category]?.[state.lang] || p.category;
     const cov = getCover(p);
 
-    // Media gallery (cover + local screenshots/infographics + Modrinth gallery)
+    // Media gallery (cover + local screenshots/infographics)
     const mediaItems = [];
     const seenUrls = new Set();
     const pushMedia = (src, title) => {
@@ -1132,10 +1105,6 @@
     if (cov) pushMedia(cov, `${p.title[state.lang]} (${ver})`);
     const localGallery = p.gallery || [];
     localGallery.forEach((g, idx) => pushMedia(g, `${p.title[state.lang]} · #${idx + 1}`));
-    // Only fall back to Modrinth CDN gallery when no curated local gallery exists (prevents duplicates!)
-    if (!localGallery.length) {
-      (live?.modrinth?.gallery || []).forEach((g) => pushMedia(g.url, g.title || p.title[state.lang]));
-    }
 
     const renderMainStage = (idx) => {
       const m = mediaItems[idx] || mediaItems[0];
@@ -1168,7 +1137,7 @@
     // Badges
     const totalDl = getTotalDownloads(p.id);
     const ratingSum = getProjectRatingSummary(p.id);
-    const pubDate = live?.github?.publishedAt || live?.modrinth?.latest?.publishedAt || "";
+    const pubDate = live?.github?.publishedAt || "";
     els.pdBadges.innerHTML = `
       <span class="vbadge vbadge--cat">${esc(catLabel)}</span>
       <span class="pill pill--game">${esc(p.gameVersion)}</span>
@@ -1228,9 +1197,6 @@
     const chips = [];
     if (live?.mci?.downloads > 0) {
       chips.push(`<span class="pd-stat-chip">MC Inside: <strong>${live.mci.downloads.toLocaleString()}</strong></span>`);
-    }
-    if (live?.modrinth?.downloads > 0) {
-      chips.push(`<span class="pd-stat-chip">Modrinth: <strong>${live.modrinth.downloads.toLocaleString()}</strong></span>`);
     }
     if (live?.curseforge?.downloads > 0) {
       chips.push(`<span class="pd-stat-chip">CurseForge: <strong>${live.curseforge.downloads.toLocaleString()}</strong></span>`);
@@ -1314,7 +1280,7 @@
     `;
 
     // Changelog
-    const changelog = live?.github?.changelog || live?.modrinth?.latest?.changelog || "";
+    const changelog = live?.github?.changelog || "";
     if (changelog) {
       els.pdChangelogSection.classList.remove("hidden");
       els.pdChangelogTitle.textContent = `${live?.github?.name || ver}`;
@@ -1327,7 +1293,7 @@
       els.pdChangelogSection.classList.add("hidden");
     }
 
-    els.pdRefresh.classList.toggle("hidden", !p.githubRepo && !p.modrinthSlug);
+    els.pdRefresh.classList.toggle("hidden", !p.githubRepo);
 
     // Per-project Community Playthroughs & Reviews
     renderProjectCommunity(p);

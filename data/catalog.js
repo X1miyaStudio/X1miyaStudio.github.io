@@ -128,12 +128,12 @@ window.X1MIYA_CATALOG = {
         ru: [
           "Только ручной пиксель-арт и рендеры: никакого ИИ-арта на обложках, иконках и инфографиках",
           "Ванильная совместимость: 3D-модели и текстуры работают из коробки без OptiFine",
-          "Единый визуальный стандарт для Modrinth, CurseForge, Minecraft Inside и GitHub"
+          "Единый визуальный стандарт для CurseForge, Planet Minecraft, Minecraft Inside и GitHub"
         ],
         en: [
           "100% handcrafted pixel art and renders: no AI-generated art on covers, icons, or graphics",
           "Vanilla-first compatibility: all 3D models and textures work out of the box without OptiFine",
-          "Consistent visual identity across Modrinth, CurseForge, Minecraft Inside & GitHub"
+          "Consistent visual identity across CurseForge, Planet Minecraft, Minecraft Inside & GitHub"
         ]
       },
       showcaseIds: ["guess-photo-1", "secret-hidden-buttons", "pvp-colors-64", "warden-to-lukas"]
@@ -257,15 +257,6 @@ window.X1MIYA_CATALOG = {
   ],
 
   platforms: [
-    {
-      id: "modrinth",
-      icon: "modrinth",
-      name: "Modrinth",
-      tag: "DATA PACKS",
-      desc: { ru: "Официальная организация и все датапаки", en: "Official organization & all data packs" },
-      url: "https://modrinth.com/organization/x1miyastudio",
-      accent: "modrinth"
-    },
     {
       id: "curseforge",
       icon: "curseforge",
@@ -527,7 +518,6 @@ window.X1MIYA_CATALOG = {
       players: { ru: "Сервер (Java & Bedrock)", en: "Server (Java & Bedrock)" },
       requirements: { ru: "Paper / Spigot / Purpur 1.21+ · без модов", en: "Paper / Spigot / Purpur 1.21+ · zero mods" },
       githubRepo: "X1miyaStudio/WinterEvent",
-      modrinthSlug: "winterevent",
       trailer: "PdjNDVZCEjs",
       cover: {
         ru: "assets/covers/winter-event-ru.jpg",
@@ -1096,7 +1086,6 @@ window.X1MIYA_CATALOG = {
       players: { ru: "Одиночка и серверы", en: "Singleplayer & Servers" },
       requirements: { ru: "Датапак (.zip) и Мод (.jar · Fabric/NeoForge/Forge/Quilt)", en: "Datapack (.zip) & Mod (.jar · Fabric/NeoForge/Forge/Quilt)" },
       githubRepo: "X1miyaStudio/Visual-Drops-and-Cosmetics",
-      modrinthSlug: "visual-drops-and-cosmetics",
       cover: {
         ru: "assets/covers/vdac-ru.jpg",
         en: "assets/covers/vdac-en.jpg"
@@ -1135,7 +1124,6 @@ window.X1MIYA_CATALOG = {
       links: [
         { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/data-packs/visual-drops-cosmetics" },
         { platform: "curseforge", label: "CF Mod (.jar)", url: "https://www.curseforge.com/minecraft/mc-mods/visual-drops-cosmetics-vdac" },
-        { platform: "modrinth", label: "Modrinth", url: "https://modrinth.com/datapack/visual-drops-and-cosmetics" },
         { platform: "pmc", label: "PMC", url: "https://www.planetminecraft.com/data-pack/visual-drops-amp-cosmetics-1-21-11/" },
         { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/data-packs/194873-visual-drops-cosmetics.html" },
         { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/Visual-Drops-and-Cosmetics" }
@@ -1151,7 +1139,6 @@ window.X1MIYA_CATALOG = {
       players: { ru: "Одиночка и серверы", en: "Singleplayer & Servers" },
       requirements: { ru: "Датапак (.zip) + Мод (.jar · Fabric/NeoForge/Forge/Quilt) · Legacy 1.16.5+", en: "Datapack (.zip) + Mod (.jar · Fabric/NeoForge/Forge/Quilt) · Legacy 1.16.5+" },
       githubRepo: "X1miyaStudio/Lactose",
-      modrinthSlug: "lactose-intolerance",
       cover: {
         ru: "assets/covers/lactose-ru.jpg",
         en: "assets/covers/lactose-en.jpg"
@@ -1188,7 +1175,6 @@ window.X1MIYA_CATALOG = {
       links: [
         { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/data-packs/lactose-digestion-milk-survival-mechanics" },
         { platform: "curseforge", label: "CF Mod (.jar)", url: "https://www.curseforge.com/minecraft/mc-mods/lactose-intolerance-mod" },
-        { platform: "modrinth", label: "Modrinth", url: "https://modrinth.com/datapack/lactose-intolerance" },
         { platform: "pmc", label: "PMC", url: "https://www.planetminecraft.com/data-pack/lactose-intolerance/" },
         { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/abyss/197322-lactose.html" },
         { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/Lactose" }
@@ -1258,7 +1244,6 @@ window.X1MIYA_CATALOG = {
       players: { ru: "Челлендж · Одиночка / Сервер", en: "Challenge · Solo / Server" },
       requirements: { ru: "Датапак (.zip) и Мод (.jar · Fabric/NeoForge/Forge/Quilt)", en: "Datapack (.zip) & Mod (.jar · Fabric/NeoForge/Forge/Quilt)" },
       githubRepo: "X1miyaStudio/Explosion-Item",
-      modrinthSlug: "explosion-item",
       cover: {
         ru: "assets/covers/explosion-item.jpg",
         en: "assets/covers/explosion-item.jpg"
@@ -1285,7 +1270,6 @@ window.X1MIYA_CATALOG = {
       links: [
         { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/data-packs/explosion-item" },
         { platform: "curseforge", label: "CF Mod (.jar)", url: "https://www.curseforge.com/minecraft/mc-mods/explosion-item-v2-mod" },
-        { platform: "modrinth", label: "Modrinth", url: "https://modrinth.com/datapack/explosion-item" },
         { platform: "pmc", label: "PMC", url: "https://www.planetminecraft.com/data-pack/explosion-item-v2-1-21-11/" },
         { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/197780/" },
         { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/Explosion-Item" }
@@ -1382,7 +1366,6 @@ window.X1MIYA_CATALOG = {
       players: { ru: "Выживание · QoL", en: "Survival · QoL" },
       requirements: { ru: "Датапак (.zip) и Мод (.jar · Fabric/NeoForge/Forge/Quilt)", en: "Datapack (.zip) & Mod (.jar · Fabric/NeoForge/Forge/Quilt)" },
       githubRepo: "X1miyaStudio/Better-Blast-Furnuce",
-      modrinthSlug: "better-blast-furnace",
       cover: {
         ru: "assets/covers/bbf-ru.jpg",
         en: "assets/covers/bbf-en.jpg"
@@ -1402,7 +1385,6 @@ window.X1MIYA_CATALOG = {
       links: [
         { platform: "curseforge", label: "CurseForge", url: "https://www.curseforge.com/minecraft/data-packs/better-blast-furnace-x1miyastudio" },
         { platform: "curseforge", label: "CF Mod (.jar)", url: "https://www.curseforge.com/minecraft/mc-mods/better-blast-furnace-universal-mod" },
-        { platform: "modrinth", label: "Modrinth", url: "https://modrinth.com/datapack/better-blast-furnace" },
         { platform: "pmc", label: "PMC", url: "https://www.planetminecraft.com/data-pack/better-blast-furnace-6972464/" },
         { platform: "mcinside", label: "MC Inside", url: "https://minecraft-inside.ru/data-packs/179066-better-blast-furnace.html" },
         { platform: "github", label: "GitHub", url: "https://github.com/X1miyaStudio/Better-Blast-Furnuce" }
