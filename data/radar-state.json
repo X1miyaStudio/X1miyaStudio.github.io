@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRunAt": "2026-12-29T16:32:45Z",
+  "lastRunAt": "2026-12-30T01:21:07Z",
   "seen": {
     "KajzgAb9Jac": {
       "status": "commented",
@@ -295,29 +295,20 @@
       "commentId": "UgwyJVG_6FLT2aJWv1J4AaABAg"
     },
     "2mGyo50qdmk": {
-      "status": "queued_comment",
+      "status": "commented",
       "confidence": "MEDIUM",
       "projectId": "guess-voice-1",
       "channel": "PollyZavr",
       "title": "🔊 Угадай ЮТУБЕРА По Голосу в Майнкрафте! (Ошибка = Наказание)",
       "publishedAt": "2026-12-29",
-      "commented": false,
+      "commented": true,
       "draft": "Ого, было очень круто послушать, как ты справляешься с наказаниями за ошибки! Рады, что наша карта попала к тебе на обзор. Приходи проходить новые уровни, когда захочешь ещё порцию голосов!",
       "foundAt": "2026-12-29T16:32:45Z",
       "queuedAt": "2026-12-29T17:11:37Z",
       "addedToSite": true,
-      "addedAt": "2026-12-29T17:11:37Z"
+      "addedAt": "2026-12-29T17:11:37Z",
+      "commentedBy": "@X1miyaStudio"
     }
   },
-  "commentQueue": [
-    {
-      "videoId": "2mGyo50qdmk",
-      "projectId": "guess-voice-1",
-      "title": "🔊 Угадай ЮТУБЕРА По Голосу в Майнкрафте! (Ошибка = Наказание)",
-      "channel": "PollyZavr",
-      "createdAt": "2026-12-29",
-      "draft": "Ого, было очень круто послушать, как ты справляешься с наказаниями за ошибки! Рады, что наша карта попала к тебе на обзор. Приходи проходить новые уровни, когда захочешь ещё порцию голосов!",
-      "queuedAt": "2026-12-29T17:11:37Z"
-    }
-  ]
+  "commentQueue": []
 }
