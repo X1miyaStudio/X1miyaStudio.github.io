@@ -4,11 +4,10 @@ window.X1MIYA_LIVE = {
   "syncedAt": "2026-12-30T13:32:41Z",
   "totals": {
     "githubDownloads": 112,
-    "modrinthDownloads": 1583,
     "curseforgeDownloads": 1869,
     "mciDownloads": 0,
     "mciViews": 0,
-    "combinedDownloads": 3564
+    "combinedDownloads": 1981
   },
   "youtube": {
     "studio": [
@@ -420,48 +419,6 @@ window.X1MIYA_LIVE = {
           }
         ]
       },
-      "modrinth": {
-        "downloads": 380,
-        "followers": 0,
-        "url": "https://modrinth.com/mod/visual-drops-and-cosmetics",
-        "iconUrl": "https://cdn.modrinth.com/data/s4t19Ixe/52de73c1cffc6529c9bcb247e3893ca8b63a9494_96.webp",
-        "gallery": [
-          {
-            "url": "https://cdn.modrinth.com/data/s4t19Ixe/images/03da85d78f2cc4904abbe1e63f31a825feed81c3_350.webp",
-            "title": "Lock Item"
-          },
-          {
-            "url": "https://cdn.modrinth.com/data/s4t19Ixe/images/557072dd8a9ba2696969c98aede20b044ee29da3_350.webp",
-            "title": "The item is lying down"
-          },
-          {
-            "url": "https://cdn.modrinth.com/data/s4t19Ixe/images/acf6cd32d63e8a3ce1edc0584f7317f7da968550_350.webp",
-            "title": "Item is unlock"
-          },
-          {
-            "url": "https://cdn.modrinth.com/data/s4t19Ixe/images/e656386b4adba3cbd300eb80ca070fa71b90730e_350.webp",
-            "title": "Lock Key"
-          },
-          {
-            "url": "https://cdn.modrinth.com/data/s4t19Ixe/images/d543ac789d3f7caf0c889ff54c9d6325c6e06616_350.webp",
-            "title": "Visual Drops & Cosmetics overview"
-          },
-          {
-            "url": "https://cdn.modrinth.com/data/s4t19Ixe/images/19b5724c6bd68e8afb2c506e4ef4326a36a211e5_350.webp",
-            "title": "How interactive drops work"
-          }
-        ],
-        "latest": {
-          "version": "2.0.2+mod",
-          "publishedAt": "2026-12-13",
-          "changelog": "Universal Multi-Loader Mod JAR (Fabric, NeoForge, Forge, Quilt) for Minecraft 1.20.5 - 26.4+! Drop directly into mods/ — includes EN & RU builds.",
-          "file": {
-            "name": "Visual_Drops_and_Cosmetics_v2.0.2_1.20.5-26.3+_MOD_EN.jar",
-            "url": "https://cdn.modrinth.com/data/s4t19Ixe/versions/HzTtCUjh/Visual_Drops_and_Cosmetics_v2.0.2_1.20.5-26.3%2B_MOD_EN.jar",
-            "size": 210545
-          }
-        }
-      },
       "curseforge": {
         "downloads": 307,
         "ids": [
@@ -516,48 +473,6 @@ window.X1MIYA_LIVE = {
             "downloads": 2
           }
         ]
-      },
-      "modrinth": {
-        "downloads": 186,
-        "followers": 1,
-        "url": "https://modrinth.com/mod/lactose-intolerance",
-        "iconUrl": "https://cdn.modrinth.com/data/OfAW3PNm/b27f6b7cdc6cffe8fb17f767d04728b863ac29d5_96.webp",
-        "gallery": [
-          {
-            "url": "https://cdn.modrinth.com/data/OfAW3PNm/images/a1df370c478e40ebe26a98d445d521adfe2de64a_350.webp",
-            "title": "Lactose survival system overview"
-          },
-          {
-            "url": "https://cdn.modrinth.com/data/OfAW3PNm/images/587d91d5bb6448e79e8b4cf76b466b9eaf63acb6_350.webp",
-            "title": "How Lactose works"
-          },
-          {
-            "url": "https://cdn.modrinth.com/data/OfAW3PNm/images/d3d54e7d1ccebe988e519a5b917d5894a648d6e5_350.webp",
-            "title": "Lactose modes and compatibility"
-          },
-          {
-            "url": "https://cdn.modrinth.com/data/OfAW3PNm/images/6be15029ae41c031eae317c1eb5721064c17e418_350.webp",
-            "title": "Lactose-free crafting recipes"
-          },
-          {
-            "url": "https://cdn.modrinth.com/data/OfAW3PNm/images/08e688412317fc02d776cbf64c49ad78aa855e8f_350.webp",
-            "title": "Lactose — Alpine Dairy Homestead"
-          },
-          {
-            "url": "https://cdn.modrinth.com/data/OfAW3PNm/images/8210dbb37d5ab858d6bebeab15f2a8fcfc3a14b8_350.webp",
-            "title": "Lactose — Dairy Bakery Veranda"
-          }
-        ],
-        "latest": {
-          "version": "2.0.3+mod",
-          "publishedAt": "2026-12-13",
-          "changelog": "Universal Multi-Loader Mod JAR (Fabric, NeoForge, Forge, Quilt) for Minecraft 1.20.5 - 26.4+! Drop directly into mods/ — includes EN & RU builds.",
-          "file": {
-            "name": "Lactose_v2.0.3_1.20.5-26.3+_MOD_EN.jar",
-            "url": "https://cdn.modrinth.com/data/OfAW3PNm/versions/L7goFvOE/Lactose_v2.0.3_1.20.5-26.3%2B_MOD_EN.jar",
-            "size": 206561
-          }
-        }
       },
       "curseforge": {
         "downloads": 92,
@@ -656,48 +571,6 @@ window.X1MIYA_LIVE = {
             "downloads": 1
           }
         ]
-      },
-      "modrinth": {
-        "downloads": 203,
-        "followers": 1,
-        "url": "https://modrinth.com/mod/explosion-item",
-        "iconUrl": "https://cdn.modrinth.com/data/t5zNieps/1470e6596805f602d6da908e107f043c581a4336_96.webp",
-        "gallery": [
-          {
-            "url": "https://cdn.modrinth.com/data/t5zNieps/images/5ac89efb5272c3ca48bedb770802423c2e01454a_350.webp",
-            "title": "Explosion Item v2 feature overview"
-          },
-          {
-            "url": "https://cdn.modrinth.com/data/t5zNieps/images/0c5329e4e843a0b66f1aca7de125bb60de350f3e_350.webp",
-            "title": "How armed drops work"
-          },
-          {
-            "url": "https://cdn.modrinth.com/data/t5zNieps/images/69394e862a47fce5e3f8574d38fa30dc9cb0a62b_350.webp",
-            "title": "Explosion Item v2 safety details"
-          },
-          {
-            "url": "https://cdn.modrinth.com/data/t5zNieps/images/fd4753d25749e127602d9da83b1eae1888ec5518_350.webp",
-            "title": "Explosion Item v2 — Live Chain Detonation"
-          },
-          {
-            "url": "https://cdn.modrinth.com/data/t5zNieps/images/cbcb002db03b4ca1b4a166d302961a31ffe16421_350.webp",
-            "title": "Explosion Item v2 — Armed Valuable Drops"
-          },
-          {
-            "url": "https://cdn.modrinth.com/data/t5zNieps/images/dcd2d1ea0f9a510240d8b216cf6c6c281e93fe9a_350.webp",
-            "title": "Explosion Item v2 — Post-Blast Impact Crater"
-          }
-        ],
-        "latest": {
-          "version": "2.1.0+mod",
-          "publishedAt": "2026-12-13",
-          "changelog": "Universal Multi-Loader Mod JAR (Fabric, NeoForge, Forge, Quilt) for Minecraft 1.20.2 - 26.4+! Drop directly into mods/ — includes EN & RU builds.",
-          "file": {
-            "name": "Explosion_Item_v2.1.0_1.20.2-26.3+_MOD_EN.jar",
-            "url": "https://cdn.modrinth.com/data/t5zNieps/versions/yKD8PAeb/Explosion_Item_v2.1.0_1.20.2-26.3%2B_MOD_EN.jar",
-            "size": 213588
-          }
-        }
       },
       "curseforge": {
         "downloads": 58,
@@ -851,44 +724,6 @@ window.X1MIYA_LIVE = {
             "downloads": 1
           }
         ]
-      },
-      "modrinth": {
-        "downloads": 814,
-        "followers": 3,
-        "url": "https://modrinth.com/mod/better-blast-furnace",
-        "iconUrl": "https://cdn.modrinth.com/data/BkzHYEH7/73dc6043ece089b914f514d20c158cfcf89e3901_96.webp",
-        "gallery": [
-          {
-            "url": "https://cdn.modrinth.com/data/BkzHYEH7/images/24b31e3e7971b52326b9e3ba96e07f1541603201.png",
-            "title": ""
-          },
-          {
-            "url": "https://cdn.modrinth.com/data/BkzHYEH7/images/705509a5842b7e69c775c813df2cb4b49dc9ba34.png",
-            "title": ""
-          },
-          {
-            "url": "https://cdn.modrinth.com/data/BkzHYEH7/images/896ea7c538ee331fc6fa2f1e048c99f3be653b18.png",
-            "title": ""
-          },
-          {
-            "url": "https://cdn.modrinth.com/data/BkzHYEH7/images/ec96f19961dba553eee1292e31bd174627a54a06.png",
-            "title": ""
-          },
-          {
-            "url": "https://cdn.modrinth.com/data/BkzHYEH7/images/f1d32be5a7ada660eebc38734312227c529cfb91_350.webp",
-            "title": "Better Blast Furnace — 47 New Recipes"
-          }
-        ],
-        "latest": {
-          "version": "2.0.2+mod",
-          "publishedAt": "2026-12-13",
-          "changelog": "Universal Multi-Loader Mod JAR (Fabric, NeoForge, Forge, Quilt) for Minecraft 1.14 - 26.4+! Drop directly into mods/ for 45 balanced 2x-speed Blast Furnace recipes.",
-          "file": {
-            "name": "Better_Blast_Furnace_v2.0.2_1.14-26.3+_MOD.jar",
-            "url": "https://cdn.modrinth.com/data/BkzHYEH7/versions/vvVlZxf6/Better_Blast_Furnace_v2.0.2_1.14-26.3%2B_MOD.jar",
-            "size": 211820
-          }
-        }
       },
       "curseforge": {
         "downloads": 576,
